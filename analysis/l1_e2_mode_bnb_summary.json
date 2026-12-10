@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "mizan_score": -78438.2628135701,
+    "e1_net_daily_usd": -11325.677613557982,
+    "e1_markout_bps": -24.855624967341974,
+    "e2_net_daily_usd": 141.31178520283297,
+    "e2_opt_capture_pct": 99.99999999999994,
+    "max_drawdown_pct": 70.58446279242706,
+    "exploit_leak_usd": 866.3305686808349,
+    "e2_p95_latency_ms": 0.18768419961361332
+  },
+  "ablation_claims": {
+    "e2_pure_lag_net_daily_usd": "C-c66ceaeb456b",
+    "e2_pure_lag_opt_capture_pct": "C-7b0393c6967a",
+    "e2_pure_lag_p95_ms": "C-41b215d8d0fe",
+    "e2_bnb_mean_gross_usd": "C-323afadd3da6",
+    "e2_bnb_max_latency_ms": "C-5ba021ad7f45",
+    "e2_bnb_beat_legacy_pct": "C-5e0672e2a909",
+    "e2_bnb_beat_oracle_count": "C-9997b1a0b0ae",
+    "e2_bnb_duality_gap_improved_count": "C-04968e152da7",
+    "e2_bnb_max_duality_gap_gain_usd": "C-f65f3344d819",
+    "e2_bnb_root_exact_count": "C-87b4ecc34d5c",
+    "e2_bnb_p95_leaves": "C-cfa1767ec01e",
+    "e2_bnb_max_leaves": "C-a1806231767f"
+  },
+  "pure_lag": {
+    "e2_net_daily_usd": 136.58323019772521,
+    "e2_opt_capture_pct": 94.63569695027238,
+    "e2_p95_latency_ms": 0.1264065000896152,
+    "e2_mean_gross_usd": 28.481207334195197
+  },
+  "bnb_diagnostics": {
+    "mean_gross_usd": 29.077077746976553,
+    "max_latency_ms": 0.5143759999555186,
+    "beat_legacy_pct": 98.75,
+    "beat_oracle_count": 340,
+    "duality_gap_improved_count": 48,
+    "max_duality_gap_gain_usd": 26.64924636611926,
+    "root_exact_count": 207,
+    "p95_leaves": 3.0,
+    "max_leaves": 60
+  }
+}

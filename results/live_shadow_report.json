@@ -1,0 +1,38 @@
+{
+  "mode": "read_only_no_broadcast_live_shadow",
+  "elapsed_s": 2.0,
+  "unichain_10blk": {
+    "chain": "Unichain",
+    "rpc_url": "https://mainnet.unichain.org",
+    "pool_manager": "0x1F98400000000000000000000000000000000004",
+    "block_range": [
+      66182618,
+      66182627
+    ],
+    "blocks_sampled": 10,
+    "v4_swap_events": 4,
+    "total_txs": 114,
+    "median_base_fee_gwei": 0.0005,
+    "median_max_tip_gwei": 0.000100001,
+    "max_observed_tip_gwei": 0.006,
+    "max_priority_rent_220k_usd": 0.00396
+  },
+  "base_10blk": {
+    "chain": "Base",
+    "status": "rate_limited_public_rpc: HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "hyperevm_live_0x808": {
+    "chain": "HyperEVM",
+    "rpc_url": "https://rpc.hyperliquid.xyz/evm",
+    "block": 53552176,
+    "spotPx_0x808_raw": {
+      "0": 5873900,
+      "1": 6060300,
+      "3": 100210,
+      "107": 61068000,
+      "142": 47403000
+    }
+  },
+  "rust_release_smoke": "MIZAN Engine 2 Rust HookModeBnBSolver: gross=$2.5712, avg=0.42 us, alloc=[1126.1202317686693, 0.0]",
+  "scope_note": "Read-only no-broadcast live telemetry over Unichain/Base PoolManager blocks + live HyperEVM 0x808 spotPx precompile. Full live non-convex pool-reserve decoding across specific third-party v4 hook contracts still requires a dedicated tycho-simulation / archive-RPC indexer."
+}

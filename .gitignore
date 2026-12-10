@@ -1,0 +1,23 @@
+# Build outputs & compiler caches
+out/
+cache/
+broadcast/
+rust_engine2/target/
+rust_engine2/*.so
+rust_engine2/*.dylib
+rust_engine2/*.dll
+
+# Python caches & runtime logs
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+sim/cache/
+.bg-logs/
+*.log
+
+# Environment & local secrets
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,20 @@
+[package]
+name = "mizan-engine2-bnb"
+version = "2.1.0"
+edition = "2021"
+description = "Zero-allocation Upper-Concave Envelope + Exact Discrete Hook-Mode Branch-and-Bound solver for Project MIZAN Engine 2 (0%-fee Uniswap v4 Flash-Accounting Non-Convex Arbitrage)"
+license = "MIT"
+
+[lib]
+name = "mizan_engine2_bnb"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mizan-e2-bench"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
