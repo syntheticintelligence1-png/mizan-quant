@@ -52,9 +52,9 @@ Self-funded with `$510` on native `ETH(0)/USDC` (`tickSpacing = 10`) competing h
    - Fork-proven at **`$5.10M` TVL** (`$8.67B` active depth, beating `CanonV4 5bp` by **`+188.7 bps`** on a `$50k` swap, defeating `$100k` donation inflation and same-block vault-share JIT).
 4. **V3-Anchored ERC-6909 Phantom Omnibus (`contracts/MizanPhantomOmnibusHook.sol`)**
    - Multiplexes one shared ERC-6909 treasury across multiple `30 bp` pure-spot pools (`ETH/PAXG`, `ETH/LINK`, `ETH/UNI`, `ETH/WBTC`, `ETH/USDC`) with 4-layer pre/post-swap V3-anchor anti-drag protection.
-5. **MIZAN v4 Research — Inverse Routing & Endogenous Fee Optimization (`contracts/libs/MizanInverseRoutingMath.sol`)**
-   - Additive-above-LVR-floor piecewise exact-input fee (`< 200 gas`, stateless `sEq` repair budget with `0` extra `SSTORE`s) + two-regime endogenous minimum overshoot boundary (`f_over*`) solved against live competing venue curves (`Uni v3 1bp` / `5bp` / `CanonV4 5bp`).
-   - Verified in [`contracts/test/MizanV4InverseRouting.t.sol`](contracts/test/MizanV4InverseRouting.t.sol) (`5/5 PASS`, `10,000` fuzz runs) and replayed against all 42 historical Ethereum Mainnet competing-venue states in [`scripts/v4_inverse_shadow_replay.py`](scripts/v4_inverse_shadow_replay.py) ([`results/v4_inverse_shadow_replay.json`](results/v4_inverse_shadow_replay.json)).
+5. **MIZAN v4 Research — Router-Aware Discrete Inverse Routing (`contracts/libs/MizanInverseRoutingMath.sol`)**
+   - Additive-above-LVR-floor piecewise exact-input fee (`< 200 gas`, stateless `sEq` repair budget with `0` extra `SSTORE`s), dedicated exact-input endogenous fee boundary (`computeExactInEndogenousBounds`), and discrete multi-grid minimax optimizer (`computeDiscreteGridMinOvershootFee` across `{10%, 5%, 2%}` sampling ladders).
+   - Verified in [`contracts/test/MizanV4InverseRouting.t.sol`](contracts/test/MizanV4InverseRouting.t.sol) (`7/7 PASS`, including the State #4 `$165` `4541 vs 4547` exact-input regression and Fill #4/#13 non-monotonic discrete-grid tests) and replayed against both the 42 won fills (same-block `#30->#31` chained) and 40 real unwon Mainnet swaps ([`results/unwon_mainnet_opportunity_set.json`](results/unwon_mainnet_opportunity_set.json), full per-order ledger in [`results/v4_inverse_shadow_replay.json`](results/v4_inverse_shadow_replay.json)).
 6. **Rust Production Keeper & `HookModeBnBSolver` (`rust_engine2/`)**
    - `mizan-eth-keeper`: Multi-exchange spot + Stoikov microprice/OBI + BTC->ETH lead-lag oracle & Flashbots Protect Split-Book teleportation engine (`604/604` live txs, `0` reverts).
    - `mizan-engine2-bnb`: Zero-allocation stack-only global non-convex arbitrage solver (`p50 = 3.74 us`, `p95 = 6.38 us` across 800 shocks, `max_diff = $2.72e-8`).
@@ -75,7 +75,7 @@ Self-funded with `$510` on native `ETH(0)/USDC` (`tickSpacing = 10`) competing h
 ## Quickstart Verification
 
 ```bash
-# 1. Run Foundry local unit & fuzz tests (Solc 0.8.26, Cancun EVM — 24/24 PASS)
+# 1. Run Foundry local unit & fuzz tests (Solc 0.8.26, Cancun EVM — 26/26 PASS)
 forge test --match-contract "MizanDynamicFeeHookTest|MizanV2HookTest|MizanV4InverseRoutingTest" -vv
 
 # 2. Run live Ethereum Mainnet fork suites (requires ETH_RPC_URL)

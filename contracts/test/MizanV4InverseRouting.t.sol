@@ -178,4 +178,88 @@ contract MizanV4InverseRoutingTest {
         // Larger exact-input swaps NEVER pay a lower blended fee rate than smaller swaps!
         require(fB >= fA, "blended fee must be non-decreasing in size");
     }
+
+    /// @notice Exact State #4 regression with $165 parent, 27 bp repair fee, 5 bp rival, 3c/2c activation costs.
+    /// @dev Proves:
+    ///   - Fixed-output formula (~4,541 pips) FAILS in integer exact-input model (router selects $165 unsplit!).
+    ///   - Exact-input `computeExactInEndogenousBounds` + 4,547 pips cleanly induce the $152.632702 interior split!
+    function test_State4_165Parent_FixedOut4541VsFixedIn4547Regression() public pure {
+        uint256 parentMicro = 165_000_000; // $165.00 USDC exactInput
+        uint256 xKMicro = 152_632_702;     // Exact State #4 repair budget at fRep=27bp ($152.632702)
+        uint24 fRep = 2700;
+
+        uint256 pRef1e18 = P_FILL4_1E4 * 1e14;              // $1,462.5632 in 1e18
+        uint256 rivalAsk1e18 = (pRef1e18 * 10005) / 10000;  // +5 bp rival ask
+        uint256 gmWei = MizanInverseRoutingMath.mulDiv(30_000, 1e30, pRef1e18); // $0.03 in ETH wei
+        uint256 grWei = MizanInverseRoutingMath.mulDiv(20_000, 1e30, pRef1e18); // $0.02 in ETH wei
+
+        uint256 tailMicro = parentMicro - xKMicro;
+        uint256 rivalTailOut = MizanInverseRoutingMath.mulDiv(tailMicro, 1e30, rivalAsk1e18);
+        uint256 rivalAllOut = MizanInverseRoutingMath.mulDiv(parentMicro, 1e30, rivalAsk1e18);
+
+        // 1. At 4,541 pips (fixed-output formula): router prefers MIZAN-only ($165.00) over splitting at $152.632702!
+        (, uint256 outSplitK) = _v4ExactInStep(S0_FILL4, L_FILL4, xKMicro, fRep);
+        uint256 splitNet = outSplitK + rivalTailOut - gmWei - grWei;
+
+        uint24 fAll4541 = MizanInverseRoutingMath.computePiecewiseExactInFeePips(parentMicro, xKMicro, fRep, 4541);
+        (, uint256 outAll4541) = _v4ExactInStep(S0_FILL4, L_FILL4, parentMicro, fAll4541);
+        uint256 mizanOnlyNet4541 = outAll4541 - gmWei;
+        require(mizanOnlyNet4541 >= splitNet, "4541 pips should select $165 unsplit in exactInput");
+
+        // 2. At 4,547 pips: router strictly prefers splitting at $152.632702 over $165 unsplit AND rival-only!
+        uint24 fAll4547 = MizanInverseRoutingMath.computePiecewiseExactInFeePips(parentMicro, xKMicro, fRep, 4547);
+        (, uint256 outAll4547) = _v4ExactInStep(S0_FILL4, L_FILL4, parentMicro, fAll4547);
+        uint256 mizanOnlyNet4547 = outAll4547 - gmWei;
+        require(splitNet > mizanOnlyNet4547, "4547 pips must beat $165 unsplit");
+        require(splitNet > rivalAllOut - grWei, "4547 pips must beat rival-only");
+
+        // 3. Dedicated exact-input Solidity boundary guarantees strict split induction automatically!
+        MizanInverseRoutingMath.EndogenousBounds memory eb = MizanInverseRoutingMath.computeExactInEndogenousBounds(
+            S0_FILL4, L_FILL4, parentMicro, xKMicro, fRep, rivalTailOut, rivalAllOut, rivalAsk1e18, gmWei, grWei, 50_000
+        );
+        require(eb.splitFeasible, "exactIn split should be feasible");
+        require(eb.fOverStarPips > 4541 && eb.fOverStarPips <= 4560, "exactIn fOver* out of expected 4542..4560 range");
+        uint24 fAllStar = MizanInverseRoutingMath.computePiecewiseExactInFeePips(parentMicro, xKMicro, fRep, eb.fOverStarPips);
+        (, uint256 outAllStar) = _v4ExactInStep(S0_FILL4, L_FILL4, parentMicro, fAllStar);
+        require(splitNet > outAllStar - gmWei, "computeExactInEndogenousBounds must strictly induce split");
+    }
+
+    /// @notice Verifies discrete multi-grid minimum whole-pip fees on Fill #4 and Fill #13 ($200 parent),
+    ///         including the non-monotonicity where a finer 2% grid requires a HIGHER fee (10.45 bp) than 5% (6.22 bp)!
+    function test_DiscreteMultiGridNonMonotonicityFill4AndFill13() public pure {
+        // --- State #4 ($200, fRep=2700, 5bp rival, 3c/2c gas): 10%=3385, 5%=3330, 2%=3317 ---
+        {
+            uint256 p4 = P_FILL4_1E4 * 1e14;
+            uint256 r4 = (p4 * 10005) / 10000;
+            uint256 gm4 = MizanInverseRoutingMath.mulDiv(30_000, 1e30, p4);
+            uint256 gr4 = MizanInverseRoutingMath.mulDiv(20_000, 1e30, p4);
+
+            (uint24 g10, bool ok10) = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL4, L_FILL4, 200_000_000, 152_632_702, 2700, r4, gm4, gr4, 10, 50_000);
+            (uint24 g5,  bool ok5)  = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL4, L_FILL4, 200_000_000, 152_632_702, 2700, r4, gm4, gr4, 20, 50_000);
+            (uint24 g2,  bool ok2)  = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL4, L_FILL4, 200_000_000, 152_632_702, 2700, r4, gm4, gr4, 50, 50_000);
+
+            require(ok10 && ok5 && ok2, "Fill4 discrete grids feasible");
+            require(g10 >= 3384 && g10 <= 3386, "Fill4 10% grid != 33.85bp");
+            require(g5  >= 3329 && g5  <= 3331, "Fill4 5% grid != 33.30bp");
+            require(g2  >= 3316 && g2  <= 3318, "Fill4 2% grid != 33.17bp");
+        }
+
+        // --- State #13 ($200, fRep=206, 5bp rival, 3c/2c gas): 10%=1041, 5%=622, 2%=1045 (NON-MONOTONIC: 2% > 5%!) ---
+        {
+            uint256 p13 = P_FILL13_1E4 * 1e14;
+            uint256 r13 = (p13 * 10005) / 10000;
+            uint256 gm13 = MizanInverseRoutingMath.mulDiv(30_000, 1e30, p13);
+            uint256 gr13 = MizanInverseRoutingMath.mulDiv(20_000, 1e30, p13);
+
+            (uint24 g10, bool ok10) = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL13, L_FILL13, 200_000_000, 70_024_612, 206, r13, gm13, gr13, 10, 50_000);
+            (uint24 g5,  bool ok5)  = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL13, L_FILL13, 200_000_000, 70_024_612, 206, r13, gm13, gr13, 20, 50_000);
+            (uint24 g2,  bool ok2)  = MizanInverseRoutingMath.computeDiscreteGridMinOvershootFee(S0_FILL13, L_FILL13, 200_000_000, 70_024_612, 206, r13, gm13, gr13, 50, 50_000);
+
+            require(ok10 && ok5 && ok2, "Fill13 discrete grids feasible");
+            require(g10 >= 1040 && g10 <= 1042, "Fill13 10% grid != 10.41bp");
+            require(g5  >= 621  && g5  <= 623,  "Fill13 5% grid != 6.22bp");
+            require(g2  >= 1044 && g2  <= 1046, "Fill13 2% grid != 10.45bp");
+            require(g2 > g5, "Must exhibit non-monotonicity: 2% grid fee > 5% grid fee!");
+        }
+    }
 }

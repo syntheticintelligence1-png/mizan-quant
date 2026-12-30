@@ -252,4 +252,159 @@ library MizanInverseRoutingMath {
 
         out.splitFeasible = withinCap && (uint256(fRepPips) < uint256(out.fRepMaxPips));
     }
+
+    /// @notice Exact-input (`amountSpecified < 0`, `oneForZero` USDC -> ETH) endogenous minimum overshoot fee boundary.
+    /// @dev Solves directly in exact-input output space (avoiding fixed-output unit-conversion underestimation such as
+    ///      the State #4 $165 parent regression where fixed-output yields 4,541 pips [fails to split] vs exact-input >= 4,542-4,547 pips!).
+    ///      Guarantees `Out_MIZAN(Q; f_blend(fOverStar)) < Out_MIZAN(X_k; fRep) + Out_Rival(Q - X_k) - grOutWei`.
+    function computeExactInEndogenousBounds(
+        uint160 s0,
+        uint128 L,
+        uint256 parentGrossIn,
+        uint256 repairGrossBudget,
+        uint24 fRepPips,
+        uint256 rivalTailOutWei,
+        uint256 rivalAllOutWei,
+        uint256 rivalMargPx1e18,
+        uint256 gmOutWei,
+        uint256 grOutWei,
+        uint24 maxFeePips
+    ) internal pure returns (EndogenousBounds memory out) {
+        if (parentGrossIn <= repairGrossBudget || repairGrossBudget == 0 || L == 0) {
+            out.fOverStarPips = fRepPips;
+            return out;
+        }
+        uint256 tailGrossIn = parentGrossIn - repairGrossBudget;
+
+        // 1. Exact MIZAN repair-leg output z_k & net input N_1
+        uint256 net1 = mulDiv(repairGrossBudget, PIP_DENOM - uint256(fRepPips), PIP_DENOM);
+        uint160 sK = nextSqrtPFromAmount1In(s0, L, net1);
+        uint256 zK = amount0OutFromSqrtP(s0, sK, L);
+
+        // 2. Global exact-input veto: split total net output = zK + rivalTailOutWei - grOutWei
+        uint256 zSplit = zK + rivalTailOutWei > grOutWei ? (zK + rivalTailOutWei - grOutWei) : 0;
+        uint160 sTarget = nextSqrtPFromAmount0Out(s0, L, zSplit);
+        uint256 netTarget = nativeAmount1DeltaUp(s0, sTarget, L);
+
+        // Need MIZAN-only net input N_1 + tailGrossIn * (1 - fOver) < netTarget
+        uint256 allowedTailNet = netTarget > net1 ? (netTarget - net1) : 0;
+        uint256 fg = 0;
+        if (tailGrossIn > allowedTailNet) {
+            fg = mulDivUp(tailGrossIn - allowedTailNet, PIP_DENOM, tailGrossIn);
+            if (fg > PIP_DENOM) fg = PIP_DENOM;
+        }
+        // Integer whole-pip sufficiency check: bump by +1 pip if blended whole-pip discount still ties zSplit
+        if (fg < maxFeePips) {
+            uint24 cand = fg < fRepPips ? fRepPips : uint24(fg);
+            uint24 fAll = computePiecewiseExactInFeePips(parentGrossIn, repairGrossBudget, fRepPips, cand);
+            uint256 netAll = mulDiv(parentGrossIn, PIP_DENOM - uint256(fAll), PIP_DENOM);
+            uint256 zAll = amount0OutFromSqrtP(s0, nextSqrtPFromAmount1In(s0, L, netAll), L);
+            if (zAll >= zSplit) {
+                // Step to the exact next pip where blended fee increases and zAll < zSplit
+                uint256 step = mulDivUp(parentGrossIn, 1, tailGrossIn);
+                uint256 bumped = uint256(cand) + step;
+                fg = bumped > maxFeePips ? maxFeePips : bumped;
+            }
+        }
+        out.fOverGlobalPips = uint24(fg > PIP_DENOM ? PIP_DENOM : fg);
+
+        // 3. Local marginal convexity at sK+: 1 - N'(sK+) / R'(tail)
+        uint256 sK_1e18 = mulDiv(uint256(sK), 1e18, Q96);
+        uint256 natMarg1e18 = mulDiv(sK_1e18, sK_1e18, 1e6);
+        if (rivalMargPx1e18 > natMarg1e18 && rivalMargPx1e18 > 0) {
+            uint256 loc = mulDivUp(rivalMargPx1e18 - natMarg1e18, PIP_DENOM, rivalMargPx1e18);
+            out.fOverLocalPips = loc > PIP_DENOM ? uint24(PIP_DENOM) : uint24(loc);
+        }
+
+        uint256 star = out.fOverGlobalPips > out.fOverLocalPips ? out.fOverGlobalPips : out.fOverLocalPips;
+        if (star < fRepPips) star = fRepPips;
+        bool withinCap = star <= maxFeePips;
+        if (star > maxFeePips) star = maxFeePips;
+        out.fOverStarPips = uint24(star);
+
+        // 4. Split beats rival-only check: zK + rivalTailOutWei - gmOutWei - grOutWei > rivalAllOutWei - grOutWei
+        //    <=> zK + rivalTailOutWei > rivalAllOutWei + gmOutWei
+        out.splitFeasible = withinCap && (zK + rivalTailOutWei > rivalAllOutWei + gmOutWei);
+    }
+
+    /// @notice Exact discrete-grid minimum whole-pip overshoot fee for a single router sampling ladder (`gridSteps`, e.g. 10, 20, 50).
+    /// @dev Finds the smallest `fOver in [fRepPips, maxFeePips]` such that the best repair-side sample (`0 < x <= repairGrossBudget`)
+    ///      strictly beats every non-repair sample (`x == 0` and all `x > repairGrossBudget`) on exact SwapMath integer output.
+    function computeDiscreteGridMinOvershootFee(
+        uint160 s0,
+        uint128 L,
+        uint256 parentGrossIn,
+        uint256 repairGrossBudget,
+        uint24 fRepPips,
+        uint256 rivalAskPx1e18,
+        uint256 gmOutWei,
+        uint256 grOutWei,
+        uint16 gridSteps,
+        uint24 maxFeePips
+    ) internal pure returns (uint24 minFeePips, bool feasible) {
+        if (gridSteps == 0 || parentGrossIn == 0 || repairGrossBudget == 0 || L == 0) {
+            return (fRepPips, false);
+        }
+        // Compute best repair-side net output (independent of fOver since x <= repairGrossBudget pays fRepPips!)
+        int256 bestRepairNet = type(int256).min;
+        uint256 rivalOnlyOut = mulDiv(parentGrossIn, 1e30, rivalAskPx1e18);
+        int256 rivalOnlyNet = int256(rivalOnlyOut) - int256(grOutWei);
+
+        for (uint256 j = 1; j <= gridSteps; j++) {
+            uint256 x = mulDiv(parentGrossIn, j, gridSteps);
+            if (x == 0 || x > repairGrossBudget) continue;
+            uint256 netIn = mulDiv(x, PIP_DENOM - uint256(fRepPips), PIP_DENOM);
+            uint256 mOut = amount0OutFromSqrtP(s0, nextSqrtPFromAmount1In(s0, L, netIn), L);
+            uint256 y = parentGrossIn - x;
+            uint256 rOut = y > 0 ? mulDiv(y, 1e30, rivalAskPx1e18) : 0;
+            int256 net = int256(mOut + rOut) - int256(gmOutWei) - (y > 0 ? int256(grOutWei) : int256(0));
+            if (net > bestRepairNet) bestRepairNet = net;
+        }
+        if (bestRepairNet <= rivalOnlyNet) {
+            return (maxFeePips, false);
+        }
+
+        // Binary search smallest whole pip fOver in [fRepPips, maxFeePips] so bestRepairNet > all x > repairGrossBudget
+        if (!_discreteRepairStrictlyWins(s0, L, parentGrossIn, repairGrossBudget, fRepPips, maxFeePips, rivalAskPx1e18, gmOutWei, grOutWei, gridSteps, bestRepairNet)) {
+            return (maxFeePips, false);
+        }
+        uint24 lo = fRepPips;
+        uint24 hi = maxFeePips;
+        while (lo < hi) {
+            uint24 mid = uint24((uint256(lo) + uint256(hi)) / 2);
+            if (_discreteRepairStrictlyWins(s0, L, parentGrossIn, repairGrossBudget, fRepPips, mid, rivalAskPx1e18, gmOutWei, grOutWei, gridSteps, bestRepairNet)) {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        return (lo, true);
+    }
+
+    function _discreteRepairStrictlyWins(
+        uint160 s0,
+        uint128 L,
+        uint256 parentGrossIn,
+        uint256 repairGrossBudget,
+        uint24 fRepPips,
+        uint24 fOverPips,
+        uint256 rivalAskPx1e18,
+        uint256 gmOutWei,
+        uint256 grOutWei,
+        uint16 gridSteps,
+        int256 bestRepairNet
+    ) private pure returns (bool) {
+        for (uint256 j = 1; j <= gridSteps; j++) {
+            uint256 x = mulDiv(parentGrossIn, j, gridSteps);
+            if (x <= repairGrossBudget) continue;
+            uint24 fx = computePiecewiseExactInFeePips(x, repairGrossBudget, fRepPips, fOverPips);
+            uint256 netIn = mulDiv(x, PIP_DENOM - uint256(fx), PIP_DENOM);
+            uint256 mOut = amount0OutFromSqrtP(s0, nextSqrtPFromAmount1In(s0, L, netIn), L);
+            uint256 y = parentGrossIn - x;
+            uint256 rOut = y > 0 ? mulDiv(y, 1e30, rivalAskPx1e18) : 0;
+            int256 net = int256(mOut + rOut) - int256(gmOutWei) - (y > 0 ? int256(grOutWei) : int256(0));
+            if (net >= bestRepairNet) return false;
+        }
+        return true;
+    }
 }
