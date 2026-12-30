@@ -4,6 +4,8 @@
 
 > **Full Live Ethereum Mainnet Performance & 42-Fill Forensic Ledger:** [`PERFORMANCE.md`](PERFORMANCE.md)  
 > **Machine-Readable Mainnet Telemetry Dataset:** [`results/canary_v31_final_report.json`](results/canary_v31_final_report.json)
+>
+> **Offline routing research** [Continuation policies, fee ceilings and direct output](research/continuation/README.md)
 
 ---
 
