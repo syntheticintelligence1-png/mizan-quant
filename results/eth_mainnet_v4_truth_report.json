@@ -1,0 +1,41 @@
+{
+  "chain": "Ethereum Mainnet",
+  "blocks": [
+    26602476,
+    26602505
+  ],
+  "window_minutes": 6.0,
+  "seed_mode": "exact_historical_26602475",
+  "v4_pools_discovered_live": [
+    "WBTC/WETH:v4:0x3d8a4e3c8(uni_v4(125p))",
+    "WBTC/WETH:v4:0x599326d9c(uni_v4(625p))",
+    "WBTC/WETH:v4:0x8bf57a4df(uni_v4(375p))",
+    "WETH/USDC:v4:0x00b9edc15(uni_v4(125p))",
+    "WETH/USDC:v4:0x21c67e770(uni_v4(625p))",
+    "WETH/USDC:v4:0x98316e840(uni_v4(144p))",
+    "WETH/USDC:v4:0x98316e840(uni_v4(307p))",
+    "WETH/USDC:v4:0x98316e840(uni_v4(440p))",
+    "WETH/USDC:v4:0x98316e840(uni_v4(484p))",
+    "WETH/USDC:v4:0x98316e840(uni_v4(60p))",
+    "WETH/USDC:v4:0xe74394bc4(uni_v4(430p))",
+    "WETH/USDC:v4:0xe74394bc4(uni_v4(441p))",
+    "WETH/USDC:v4:0xe74394bc4(uni_v4(447p))",
+    "WETH/USDT:v4:0x72331fcb6(uni_v4(625p))"
+  ],
+  "tracked_swaps_replayed": 208,
+  "pre_backrun_opps_gt_25c": 0,
+  "opps_involving_v4_hooks": 0,
+  "multi_pool_split_opps_gte_2_fronts": 0,
+  "cum_bnb_gross_usd": 0.0,
+  "cum_bnb_incremental_alpha_over_2pool_usd": 0.0,
+  "cum_net_searcher_after_85pct_builder_bid_usd": 0.0,
+  "cum_naive_2pool_net_after_85pct_bid_usd": 0.0,
+  "annualized_daily_bnb_gross_usd": 0.0,
+  "annualized_daily_net_searcher_after_85pct_bid_usd": 0.0,
+  "annualized_daily_incremental_bnb_alpha_usd": 0.0,
+  "per_pair_net_usd": {},
+  "native_solve_p50_us": 8.7,
+  "native_solve_p95_us": 47.54,
+  "top_12_opps": [],
+  "top_10_multi_pool_alpha_opps": []
+}

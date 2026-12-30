@@ -1,0 +1,110 @@
+{
+  "blocks_analyzed": [
+    68738088,
+    68738187
+  ],
+  "window_seconds": 200.0,
+  "seed_mode": "exact_historical_block_68738087",
+  "chainwide_base_mev_profile": {
+    "total_dex_swaps": 311,
+    "multi_pool_atomic_txs": 52,
+    "multi_pool_txs_per_day_est": 22464,
+    "by_dex_combo": {
+      "v2/aero_v2": 18,
+      "uni_v4": 11,
+      "uni_v3/aero_cl+uni_v4": 7,
+      "uni_v3/aero_cl": 4,
+      "uni_v3/aero_cl+v2/aero_v2": 4,
+      "uni_v3/aero_cl+uni_v4+v2/aero_v2": 3,
+      "uni_v4+v2/aero_v2": 2,
+      "pcs_v3+uni_v3/aero_cl+uni_v4+v2/aero_v2": 1,
+      "pcs_v3": 1,
+      "pcs_v3+uni_v4": 1
+    },
+    "top_10_chainwide_active_pools": [
+      [
+        "v4:0x4516ea592295",
+        24
+      ],
+      [
+        "v2:0xcdac0d6c6c59727a65f871236188350531885c43",
+        18
+      ],
+      [
+        "v2:0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce",
+        18
+      ],
+      [
+        "v4:0x727b2741ac2b",
+        12
+      ],
+      [
+        "pcs3:0x72ab388e2e2f6facef59e3c3fa2c4e29011c2d38",
+        11
+      ],
+      [
+        "v3:0x41e21950362b1014bc629252ecfff8fca5f1646c",
+        10
+      ],
+      [
+        "v3:0xec3c3755b9ded4a2960ef50c9b48c1694ce274c2",
+        9
+      ],
+      [
+        "v4:0xa66914111ef7",
+        8
+      ],
+      [
+        "v2:0xd9edc75a3a797ec92ca370f19051babebfb2edee",
+        7
+      ],
+      [
+        "v3:0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+        6
+      ]
+    ],
+    "top_5_v4_pool_ids": [
+      [
+        "0x4516ea59229553bf",
+        24
+      ],
+      [
+        "0x727b2741ac2b2df8",
+        12
+      ],
+      [
+        "0xa66914111ef76a44",
+        8
+      ],
+      [
+        "0x272e0968e2fb3472",
+        4
+      ],
+      [
+        "0x7b396ddad1d70ce7",
+        3
+      ]
+    ]
+  },
+  "tracked_64pool_intrablock_pre_backrun": {
+    "tracked_swaps_replayed": 37,
+    "same_tx_multi_pool_arbs_observed": 1,
+    "subsequent_backrun_txs_observed": 0,
+    "pre_backrun_opps_detected": 0,
+    "multi_pool_split_opps_gte_2_fronts": 0,
+    "cum_bnb_gross_usd": 0.0,
+    "cum_bnb_net_usd": 0.0,
+    "cum_naive_2pool_net_usd": 0.0,
+    "cum_bnb_incremental_alpha_usd": 0.0,
+    "best_single_opp_net_usd": 0.0,
+    "annualized_daily_bnb_net_usd": 0.0,
+    "annualized_daily_bnb_inc_alpha_usd": 0.0,
+    "per_pair_net_usd": {},
+    "triangular_3hop_opps": 0,
+    "triangular_3hop_net_usd": 0.0,
+    "triangular_daily_est_usd": 0.0,
+    "native_solve_p50_us": 35.1,
+    "native_solve_p95_us": 52.47
+  },
+  "top_10_pre_backrun_opps": []
+}

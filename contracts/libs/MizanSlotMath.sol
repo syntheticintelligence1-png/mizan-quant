@@ -35,10 +35,11 @@ library MizanSlotMath {
         }
     }
 
-    /// @notice Unpack Slot 1 (211 of 256 bits used — combines Hawkes, rebate, block lock, AND 5x11b cross-tx SLAC!):
+    /// @notice Unpack Slot 1 (255 of 256 bits used — Hawkes, rebate, block lock, 5x11b SLAC, AND 4x11b jump shield!):
     ///   [216..255] tLastMs(u40, 34.8yr) | [196..215] lamBuy(u20) | [176..195] lamSell(u20)
     ///   [152..175] imb(s24)             | [132..151] rebateE4(u20) | [100..131] lastBlock(u32)
     ///   [45..99]   5x11b cumulative same-block cross-tx SLAC outflow per-mille (55b)
+    ///   [0..43]    4x11b signed single-block Kalman jump returns in 0.1 bps units (44b, +/-102.3 bps)
     function unpackSlot1State(uint256 slot1)
         internal
         pure
@@ -64,6 +65,12 @@ library MizanSlotMath {
         }
     }
 
+    function unpackSlot1JumpBits(uint256 slot1) internal pure returns (uint48 jumpBits44) {
+        assembly ("memory-safe") {
+            jumpBits44 := and(slot1, 0xfffffffffff) // 44 bits [0..43]
+        }
+    }
+
     function packSlot1State(
         uint40 tLastMs,
         uint24 lamBuy,
@@ -84,6 +91,28 @@ library MizanSlotMath {
         }
     }
 
+    function packSlot1StateWithJump(
+        uint40 tLastMs,
+        uint24 lamBuy,
+        uint24 lamSell,
+        int24 imbSigned,
+        uint24 rebateAccumE4,
+        uint32 lastBlock,
+        uint64 slacBits55,
+        uint48 jumpBits44
+    ) internal pure returns (uint256 slot1) {
+        assembly ("memory-safe") {
+            let m20 := 0xfffff
+            slot1 := or(shl(216, tLastMs), shl(196, and(lamBuy, m20)))
+            slot1 := or(slot1, shl(176, and(lamSell, m20)))
+            slot1 := or(slot1, shl(152, and(imbSigned, 0xffffff)))
+            slot1 := or(slot1, shl(132, and(rebateAccumE4, m20)))
+            slot1 := or(slot1, shl(100, and(lastBlock, 0xffffffff)))
+            slot1 := or(slot1, shl(45, and(slacBits55, 0x7fffffffffffff)))
+            slot1 := or(slot1, and(jumpBits44, 0xfffffffffff))
+        }
+    }
+
     function packSlot2Anchors(int64[4] memory logPQ24) internal pure returns (uint256 slot2) {
         assembly ("memory-safe") {
             let m48 := 0xffffffffffff
@@ -91,6 +120,30 @@ library MizanSlotMath {
                 or(shl(144, and(mload(logPQ24), m48)), shl(96, and(mload(add(logPQ24, 32)), m48))),
                 or(shl(48, and(mload(add(logPQ24, 64)), m48)), and(mload(add(logPQ24, 96)), m48))
             )
+        }
+    }
+
+    /// @notice Pack 4 x uint64 prices scaled at 1e8 USD precision into Slot 2 (exact 256 bits) for once-per-block Kalman.
+    function packSlot2Prices1e8(uint64 p1, uint64 p2, uint64 p3, uint64 p4) internal pure returns (uint256 slot2) {
+        assembly ("memory-safe") {
+            slot2 := or(
+                or(shl(192, p1), shl(128, p2)),
+                or(shl(64, p3), p4)
+            )
+        }
+    }
+
+    function unpackSlot2Prices1e8(uint256 slot2)
+        internal
+        pure
+        returns (uint64 p1, uint64 p2, uint64 p3, uint64 p4)
+    {
+        assembly ("memory-safe") {
+            let m64 := 0xffffffffffffffff
+            p1 := and(shr(192, slot2), m64)
+            p2 := and(shr(128, slot2), m64)
+            p3 := and(shr(64, slot2), m64)
+            p4 := and(slot2, m64)
         }
     }
 

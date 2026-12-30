@@ -1,0 +1,871 @@
+{
+  "window_blocks": [
+    26602013,
+    26602612
+  ],
+  "window_hours": 2.0,
+  "total_v4_swaps_2h": 12069,
+  "unique_active_v4_pools_2h": 1080,
+  "dissected_pools": [
+    {
+      "poolId": "0xeac67949b6a6ebb9838cce11dd566f9583d96bde07d12f5f66908e2d5e27425f",
+      "is_eth_usd": true,
+      "swaps_2h": 91,
+      "swaps_per_day_est": 1092.0,
+      "vol_2h_usd": 67283299540.0,
+      "vol_24h_est_usd": 807399594479.0,
+      "median_trade_usd": 1366800939.7,
+      "median_active_liq_usd": 1217203880174.0,
+      "observed_fees_pips": [
+        1
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 11.23,
+      "hooks_addr": "0x4eaef8918b917341f185876a216a7858fb231d31",
+      "hooks_name": "Meh (2444B)",
+      "hook_flags": [
+        "AFTER_INITIALIZE",
+        "BEFORE_ADD_LIQ",
+        "AFTER_ADD_LIQ",
+        "AFTER_REMOVE_LIQ",
+        "BEFORE_DONATE",
+        "AFTER_DONATE",
+        "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x0000000000000000000000000000000000000140",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 0,
+        "is_dynamic_fee": false,
+        "tickSpacing": 64,
+        "hooks": "0x4eaef8918b917341f185876a216a7858fb231d31",
+        "hook_flags": [
+          "AFTER_INITIALIZE",
+          "BEFORE_ADD_LIQ",
+          "AFTER_ADD_LIQ",
+          "AFTER_REMOVE_LIQ",
+          "BEFORE_DONATE",
+          "AFTER_DONATE",
+          "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 91
+      },
+      "top_tx_to_routers": {
+        "0x23617e59a5(Unverified(24380B))": 10
+      }
+    },
+    {
+      "poolId": "0xe9a565a014b7e8099840b731c3fd8673a11ff4715711121f84e1d663a7a97880",
+      "is_eth_usd": true,
+      "swaps_2h": 149,
+      "swaps_per_day_est": 1788.0,
+      "vol_2h_usd": 62468567651.0,
+      "vol_24h_est_usd": 749622811810.0,
+      "median_trade_usd": 31330443109.5,
+      "median_active_liq_usd": 1219440061035.0,
+      "observed_fees_pips": [
+        1
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 262.07,
+      "hooks_addr": "0x000000000000000000000000006f520d5fd5365c",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "BEFORE_INITIALIZE",
+        "AFTER_INITIALIZE",
+        "AFTER_ADD_LIQ",
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_SWAP",
+        "AFTER_DONATE",
+        "BEFORE_SWAP_RETURNS_DELTA",
+        "AFTER_SWAP_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x000000000000000000000000000000000000003c",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 0,
+        "is_dynamic_fee": false,
+        "tickSpacing": 1,
+        "hooks": "0x000000000000000000000000006f520d5fd5365c",
+        "hook_flags": [
+          "BEFORE_INITIALIZE",
+          "AFTER_INITIALIZE",
+          "AFTER_ADD_LIQ",
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_SWAP",
+          "AFTER_DONATE",
+          "BEFORE_SWAP_RETURNS_DELTA",
+          "AFTER_SWAP_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 145,
+        "0x0000000061(Unverified(23B))": 2,
+        "0xcaf0beadea(Unverified(6931B))": 2
+      },
+      "top_tx_to_routers": {
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 10
+      }
+    },
+    {
+      "poolId": "0x4cced2a8dc02721979f9d0e19cd7d80863b770e76abf2f2aeaf1c5cefaf35a3a",
+      "is_eth_usd": true,
+      "swaps_2h": 10,
+      "swaps_per_day_est": 120.0,
+      "vol_2h_usd": 19800000000.0,
+      "vol_24h_est_usd": 237600000000.0,
+      "median_trade_usd": 19800000000.0,
+      "median_active_liq_usd": 1224019279414.0,
+      "observed_fees_pips": [
+        75
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 161.01,
+      "hooks_addr": "0x0000000000000000000000000000000000000001",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x62d8fd7ff48301165c5259670afae6efd5bc26f8",
+        "c0_sym": "ETH",
+        "c1_sym": "0x62d8fd",
+        "fee_raw": 0,
+        "is_dynamic_fee": false,
+        "tickSpacing": 75,
+        "hooks": "0x0000000000000000000000000000000000000001",
+        "hook_flags": [
+          "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x8f10b468b0(Unverified(13529B))": 3,
+        "0x4313c378cc(Unverified(2227B))": 2,
+        "0xd2666ef1f1(Unverified(23632B))": 2,
+        "0xba412d8b36(Unverified(24529B))": 2,
+        "0x0005ea6835(Unverified(163B))": 1
+      },
+      "top_tx_to_routers": {
+        "0x4313c378cc(Unverified(2227B))": 5,
+        "0x836b336fca(Unverified(21998B))": 2,
+        "0xba412d8b36(Unverified(24529B))": 2,
+        "0xab830fcccb(Unverified(130B))": 1
+      }
+    },
+    {
+      "poolId": "0x98316e8405502774a5d0a0761276b5d26505a8195c1905169864008d5e7a3eea",
+      "is_eth_usd": true,
+      "swaps_2h": 173,
+      "swaps_per_day_est": 2076.0,
+      "vol_2h_usd": 159876.0,
+      "vol_24h_est_usd": 1918515.0,
+      "median_trade_usd": 652.1,
+      "median_active_liq_usd": 5203942.0,
+      "observed_fees_pips": [
+        0,
+        1,
+        7,
+        19,
+        40,
+        47,
+        53,
+        58,
+        60,
+        74,
+        75,
+        142
+      ],
+      "n_distinct_fees": 100,
+      "zero_fee_swaps": 16,
+      "median_abs_exec_vs_spot_bps": 3.8,
+      "hooks_addr": "0x0000000000000000000000000000000000000300",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_REMOVE_LIQ"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x0000000000000000000000000000000000000004",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 128,
+        "is_dynamic_fee": false,
+        "tickSpacing": 448,
+        "hooks": "0x0000000000000000000000000000000000000300",
+        "hook_flags": [
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_REMOVE_LIQ"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0xe41698520e(Unverified(21582B))": 25,
+        "0x93c30e6e09(Unverified(24313B))": 24,
+        "0x23617e59a5(Unverified(24380B))": 22,
+        "0x131cbfe007(Unverified(24196B))": 14,
+        "0xcaf0beadea(Unverified(6931B))": 12
+      },
+      "top_tx_to_routers": {
+        "0xe41698520e(Unverified(21582B))": 5,
+        "0x43f3c24643(Unverified(24566B))": 2,
+        "0x93c30e6e09(Unverified(24313B))": 2,
+        "0xbc1d9760bd(Unverified(22123B))": 1
+      }
+    },
+    {
+      "poolId": "0x72331fcb696b0151904c03584b66dc8365bc63f8a144d89a773384e3a579ca73",
+      "is_eth_usd": true,
+      "swaps_2h": 298,
+      "swaps_per_day_est": 3576.0,
+      "vol_2h_usd": 83710.0,
+      "vol_24h_est_usd": 1004521.0,
+      "median_trade_usd": 175.0,
+      "median_active_liq_usd": 2528318.0,
+      "observed_fees_pips": [
+        625
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 5.56,
+      "hooks_addr": "0x0000000000000000000000000000000000000001",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x00000000000000000000000000000000000000e0",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 1120,
+        "is_dynamic_fee": false,
+        "tickSpacing": 864,
+        "hooks": "0x0000000000000000000000000000000000000001",
+        "hook_flags": [
+          "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 44,
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 33,
+        "0xe41698520e(Unverified(21582B))": 22,
+        "0x93c30e6e09(Unverified(24313B))": 20,
+        "0x0c8c5891a4(Unverified(23B))": 20
+      },
+      "top_tx_to_routers": {
+        "0x43f3c24643(Unverified(24566B))": 2,
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 2,
+        "0x23617e59a5(Unverified(24380B))": 1,
+        "0x4c82d1fbfe(Unverified(24546B))": 1,
+        "0x000000eea9(Unverified(22220B))": 1
+      }
+    },
+    {
+      "poolId": "0x21c67e77068de97969ba93d4aab21826d33ca12bb9f565d8496e8fda8a82ca27",
+      "is_eth_usd": true,
+      "swaps_2h": 215,
+      "swaps_per_day_est": 2580.0,
+      "vol_2h_usd": 76569.0,
+      "vol_24h_est_usd": 918826.0,
+      "median_trade_usd": 294.4,
+      "median_active_liq_usd": 2738637.0,
+      "observed_fees_pips": [
+        625
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 5.19,
+      "hooks_addr": "0x0000000000000000000000000000000000000001",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x00000000000000000000000000000000000000e0",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 1120,
+        "is_dynamic_fee": false,
+        "tickSpacing": 864,
+        "hooks": "0x0000000000000000000000000000000000000001",
+        "hook_flags": [
+          "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 29,
+        "0xe41698520e(Unverified(21582B))": 22,
+        "0x93c30e6e09(Unverified(24313B))": 22,
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 12,
+        "0xeff6cb8b61(Unverified(22429B))": 11
+      },
+      "top_tx_to_routers": {
+        "0x43f3c24643(Unverified(24566B))": 2,
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 2,
+        "0xe41698520e(Unverified(21582B))": 2,
+        "0x93c30e6e09(Unverified(24313B))": 2,
+        "0xfbe0b30d36(Unverified(24190B))": 1
+      }
+    },
+    {
+      "poolId": "0xe74394bc421835aa4d15dadbae183f7263f890ca7e8c0e35dd57709adfd660db",
+      "is_eth_usd": true,
+      "swaps_2h": 97,
+      "swaps_per_day_est": 1164.0,
+      "vol_2h_usd": 47513.0,
+      "vol_24h_est_usd": 570150.0,
+      "median_trade_usd": 417.9,
+      "median_active_liq_usd": 2101484.0,
+      "observed_fees_pips": [
+        399,
+        401,
+        411,
+        412,
+        418,
+        422,
+        428,
+        429,
+        430,
+        434,
+        437,
+        440
+      ],
+      "n_distinct_fees": 59,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 2.75,
+      "hooks_addr": "UNKNOWN",
+      "hooks_name": "UNKNOWN",
+      "hook_flags": [],
+      "poolKey": null,
+      "top_pm_senders": {
+        "0xfbe0b30d36(Unverified(24190B))": 8,
+        "0xaa700e1ea7(Unverified(19748B))": 7,
+        "0x9520e4bb81(Unverified(5036B))": 6,
+        "0x29c81e5abe(Unverified(9341B))": 5,
+        "0x9c1d540c57(Unverified(23B))": 4
+      },
+      "top_tx_to_routers": {
+        "0x2f2cf8d27e(Unverified(21512B))": 2,
+        "0x9c1d540c57(Unverified(23B))": 1,
+        "0xfbe0b30d36(Unverified(24190B))": 1,
+        "0xe09c11bfee(Unverified(23B))": 1,
+        "0xf873dfcd18(Unverified(182B))": 1
+      }
+    },
+    {
+      "poolId": "0x00b9edc1583bf6ef09ff3a09f6c23ecb57fd7d0bb75625717ec81eed181e22d7",
+      "is_eth_usd": true,
+      "swaps_2h": 570,
+      "swaps_per_day_est": 6840.0,
+      "vol_2h_usd": 47294.0,
+      "vol_24h_est_usd": 567524.0,
+      "median_trade_usd": 47.1,
+      "median_active_liq_usd": 363587.0,
+      "observed_fees_pips": [
+        125
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 1.05,
+      "hooks_addr": "0x000000000000000000000000000000000027935c",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "AFTER_INITIALIZE",
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_REMOVE_LIQ",
+        "AFTER_SWAP",
+        "AFTER_DONATE",
+        "BEFORE_SWAP_RETURNS_DELTA",
+        "AFTER_SWAP_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "c0_sym": "WBTC",
+        "c1_sym": "WETH",
+        "fee_raw": 1,
+        "is_dynamic_fee": false,
+        "tickSpacing": 2,
+        "hooks": "0x000000000000000000000000000000000027935c",
+        "hook_flags": [
+          "AFTER_INITIALIZE",
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_REMOVE_LIQ",
+          "AFTER_SWAP",
+          "AFTER_DONATE",
+          "BEFORE_SWAP_RETURNS_DELTA",
+          "AFTER_SWAP_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 112,
+        "0xd2666ef1f1(Unverified(23632B))": 42,
+        "0x0c8c5891a4(Unverified(23B))": 42,
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 31,
+        "0xb365994145(Unverified(24383B))": 30
+      },
+      "top_tx_to_routers": {
+        "0x43f3c24643(Unverified(24566B))": 1,
+        "0xd015ee97dd(Unverified(24187B))": 1,
+        "0xeff6cb8b61(Unverified(22429B))": 1,
+        "0xe41698520e(Unverified(21582B))": 1,
+        "0x3ec42c4d39(Unverified(23B))": 1
+      }
+    },
+    {
+      "poolId": "0xdce6394339af00981949f5f3baf27e3610c76326a700af57e4b3e3ae4977f78d",
+      "is_eth_usd": true,
+      "swaps_2h": 31,
+      "swaps_per_day_est": 372.0,
+      "vol_2h_usd": 18938.0,
+      "vol_24h_est_usd": 227261.0,
+      "median_trade_usd": 783.9,
+      "median_active_liq_usd": 4039402.0,
+      "observed_fees_pips": [
+        3499
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 33.25,
+      "hooks_addr": "0x0000000000000000000000000000000000000300",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_REMOVE_LIQ"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x0000000000000000000000000000000000000004",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 128,
+        "is_dynamic_fee": false,
+        "tickSpacing": 448,
+        "hooks": "0x0000000000000000000000000000000000000300",
+        "hook_flags": [
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_REMOVE_LIQ"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x93c30e6e09(Unverified(24313B))": 7,
+        "0x6fdb728093(Unverified(23054B))": 4,
+        "0x131cbfe007(Unverified(24196B))": 3,
+        "0x00000000b0(Unverified(20319B))": 3,
+        "0xeff6cb8b61(Unverified(22429B))": 2
+      },
+      "top_tx_to_routers": {
+        "0x00000000b0(Unverified(20319B))": 3,
+        "0x6fdb728093(Unverified(23054B))": 3,
+        "0x43f3c24643(Unverified(24566B))": 2,
+        "0xa2f2305374(Unverified(22812B))": 1,
+        "0xeff6cb8b61(Unverified(22429B))": 1
+      }
+    },
+    {
+      "poolId": "0x50b00c1a5a8e582ec808e97e71598cd135206a9f9c548eab2ed73659e7ee5fa8",
+      "is_eth_usd": true,
+      "swaps_2h": 32,
+      "swaps_per_day_est": 384.0,
+      "vol_2h_usd": 17343.0,
+      "vol_24h_est_usd": 208111.0,
+      "median_trade_usd": 540.9,
+      "median_active_liq_usd": 3652673.0,
+      "observed_fees_pips": [
+        3499
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 33.56,
+      "hooks_addr": "0x0000000000000000000000000000000000000300",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_REMOVE_LIQ"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x0000000000000000000000000000000000000004",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 128,
+        "is_dynamic_fee": false,
+        "tickSpacing": 448,
+        "hooks": "0x0000000000000000000000000000000000000300",
+        "hook_flags": [
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_REMOVE_LIQ"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x93c30e6e09(Unverified(24313B))": 6,
+        "0x4c82d1fbfe(Unverified(24546B))": 4,
+        "0x131cbfe007(Unverified(24196B))": 3,
+        "0xea80638d86(Unverified(23B))": 3,
+        "0x23617e59a5(Unverified(24380B))": 3
+      },
+      "top_tx_to_routers": {
+        "0x93c30e6e09(Unverified(24313B))": 3,
+        "0x43f3c24643(Unverified(24566B))": 2,
+        "0xea80638d86(Unverified(23B))": 2,
+        "0xeff6cb8b61(Unverified(22429B))": 1,
+        "0x881d402376(MetaMask SwapRouter)": 1
+      }
+    },
+    {
+      "poolId": "0x4f88f7c99022eace4740c6898f59ce6a2e798a1e64ce54589720b7153eb224a7",
+      "is_eth_usd": true,
+      "swaps_2h": 79,
+      "swaps_per_day_est": 948.0,
+      "vol_2h_usd": 1709.0,
+      "vol_24h_est_usd": 20508.0,
+      "median_trade_usd": 22.7,
+      "median_active_liq_usd": 56707.0,
+      "observed_fees_pips": [
+        625
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 3.24,
+      "hooks_addr": "0x0000000000000000000000000000000000000000",
+      "hooks_name": "NO_HOOK (Vanilla v4 Pool)",
+      "hook_flags": [],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000100",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "c0_sym": "0x000000",
+        "c1_sym": "WETH",
+        "fee_raw": 500,
+        "is_dynamic_fee": false,
+        "tickSpacing": 10,
+        "hooks": "0x0000000000000000000000000000000000000000",
+        "hook_flags": [],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 13,
+        "0xd2666ef1f1(Unverified(23632B))": 9,
+        "0xb365994145(Unverified(24383B))": 6,
+        "0xe41698520e(Unverified(21582B))": 5,
+        "0x0c8c5891a4(Unverified(23B))": 4
+      },
+      "top_tx_to_routers": {
+        "0x23617e59a5(Unverified(24380B))": 3,
+        "0x145dc034d5(Unverified(19897B))": 1,
+        "0xe41698520e(Unverified(21582B))": 1,
+        "0x45a490cc2c(Unverified(16810B))": 1,
+        "0x111f686ff7(Unverified(23B))": 1
+      }
+    },
+    {
+      "poolId": "0x2287a9620adcbf6250dc71be9ee9b2d3a1ec85a464fc6f5c06669e8d07b61bba",
+      "is_eth_usd": true,
+      "swaps_2h": 102,
+      "swaps_per_day_est": 1224.0,
+      "vol_2h_usd": 993.0,
+      "vol_24h_est_usd": 11913.0,
+      "median_trade_usd": 5.2,
+      "median_active_liq_usd": 13673.0,
+      "observed_fees_pips": [
+        125
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 2.53,
+      "hooks_addr": "0x0000000000000000000000000000000000000f80",
+      "hooks_name": "Unverified(0B)",
+      "hook_flags": [
+        "BEFORE_ADD_LIQ",
+        "AFTER_ADD_LIQ",
+        "BEFORE_REMOVE_LIQ",
+        "AFTER_REMOVE_LIQ",
+        "BEFORE_SWAP"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x0000000000000000000000000000000000000120",
+        "c0_sym": "ETH",
+        "c1_sym": "0x000000",
+        "fee_raw": 480,
+        "is_dynamic_fee": false,
+        "tickSpacing": 512,
+        "hooks": "0x0000000000000000000000000000000000000f80",
+        "hook_flags": [
+          "BEFORE_ADD_LIQ",
+          "AFTER_ADD_LIQ",
+          "BEFORE_REMOVE_LIQ",
+          "AFTER_REMOVE_LIQ",
+          "BEFORE_SWAP"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 14,
+        "0x0c8c5891a4(Unverified(23B))": 12,
+        "0xfb2a0400fe(Unverified(7754B))": 11,
+        "0x88cc080046(Unverified(1129B))": 10,
+        "0xb365994145(Unverified(24383B))": 7
+      },
+      "top_tx_to_routers": {
+        "0x88cc080046(Unverified(1129B))": 2,
+        "0x881d402376(MetaMask SwapRouter)": 2,
+        "0xb47ed46cd1(Unverified(23B))": 1,
+        "0xb300000b72(Unverified(180B))": 1,
+        "0x5cf6ed8d37(Unverified(17849B))": 1
+      }
+    },
+    {
+      "poolId": "0x04e204766715b3364deac604ad885986049447c23622d8cf3e583c246d14a719",
+      "is_eth_usd": true,
+      "swaps_2h": 5,
+      "swaps_per_day_est": 60.0,
+      "vol_2h_usd": 167.0,
+      "vol_24h_est_usd": 2009.0,
+      "median_trade_usd": 22.6,
+      "median_active_liq_usd": 30033.0,
+      "observed_fees_pips": [
+        750,
+        1317
+      ],
+      "n_distinct_fees": 2,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 2.45,
+      "hooks_addr": "UNKNOWN",
+      "hooks_name": "UNKNOWN",
+      "hook_flags": [],
+      "poolKey": null,
+      "top_pm_senders": {
+        "0x456c1a90e5(Unverified(24158B))": 1,
+        "0x009a8dbad7(Unverified(13529B))": 1,
+        "0xb47ed46cd1(Unverified(23B))": 1,
+        "0xb4ef300b11(Unverified(18569B))": 1,
+        "0x0c8c5891a4(Unverified(23B))": 1
+      },
+      "top_tx_to_routers": {
+        "0x456c1a90e5(Unverified(24158B))": 1,
+        "0x009a8dbad7(Unverified(13529B))": 1,
+        "0xb47ed46cd1(Unverified(23B))": 1,
+        "0xb4ef300b11(Unverified(18569B))": 1,
+        "0x0c8c5891a4(Unverified(23B))": 1
+      }
+    },
+    {
+      "poolId": "0x50e1db04a00f99d8141db5d05285f3e34457ecb237a130d8407382e09970e2a5",
+      "is_eth_usd": true,
+      "swaps_2h": 10,
+      "swaps_per_day_est": 120.0,
+      "vol_2h_usd": 84.0,
+      "vol_24h_est_usd": 1007.0,
+      "median_trade_usd": 16.8,
+      "median_active_liq_usd": 474.0,
+      "observed_fees_pips": [
+        375,
+        425,
+        587,
+        7843,
+        7856,
+        7857,
+        7876,
+        7883
+      ],
+      "n_distinct_fees": 8,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 274.18,
+      "hooks_addr": "0x89ea496c2d7a8834b85249984dc0279eddaea080",
+      "hooks_name": "Unverified(12619B)",
+      "hook_flags": [
+        "BEFORE_INITIALIZE",
+        "BEFORE_SWAP"
+      ],
+      "poolKey": {
+        "currency0": "0x00000000000000000000000000000000000001e0",
+        "currency1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "c0_sym": "0x000000",
+        "c1_sym": "WETH",
+        "fee_raw": 8388608,
+        "is_dynamic_fee": true,
+        "tickSpacing": 1,
+        "hooks": "0x89ea496c2d7a8834b85249984dc0279eddaea080",
+        "hook_flags": [
+          "BEFORE_INITIALIZE",
+          "BEFORE_SWAP"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x23617e59a5(Unverified(24380B))": 5,
+        "0xfbe0b30d36(Unverified(24190B))": 1,
+        "0xc6e29db9a9(Unverified(23B))": 1,
+        "0xd59b1b8c45(Unverified(23B))": 1,
+        "0xf180faa54d(Unverified(23B))": 1
+      },
+      "top_tx_to_routers": {
+        "0x23617e59a5(Unverified(24380B))": 5,
+        "0x0000000000(Uniswap v4 PoolManager)": 3,
+        "0xfbe0b30d36(Unverified(24190B))": 1,
+        "0x1af1dd1cd7(Unverified(24551B))": 1
+      }
+    },
+    {
+      "poolId": "0x992c0ab607f401315eab1f5fca82b46775716e4af51df9361b510d829effcf9c",
+      "is_eth_usd": true,
+      "swaps_2h": 8,
+      "swaps_per_day_est": 96.0,
+      "vol_2h_usd": 77.0,
+      "vol_24h_est_usd": 927.0,
+      "median_trade_usd": 27.8,
+      "median_active_liq_usd": 19879.0,
+      "observed_fees_pips": [
+        0
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 8,
+      "median_abs_exec_vs_spot_bps": 14.01,
+      "hooks_addr": "UNKNOWN",
+      "hooks_name": "UNKNOWN",
+      "hook_flags": [],
+      "poolKey": null,
+      "top_pm_senders": {
+        "0x52bf1a8075(Unverified(23B))": 3,
+        "0x9737f762fe(Unverified(10051B))": 3,
+        "0xb4ef300b11(Unverified(18569B))": 1,
+        "0x402b636cb3(Unverified(18362B))": 1
+      },
+      "top_tx_to_routers": {
+        "0xb4ef300b11(Unverified(18569B))": 5,
+        "0x2b3bb92246(Unverified(24573B))": 2,
+        "0x402b636cb3(Unverified(18362B))": 1
+      }
+    },
+    {
+      "poolId": "0xe500210c7ea6bfd9f69dce044b09ef384ec2b34832f132baec3b418208e3a657",
+      "is_eth_usd": true,
+      "swaps_2h": 136,
+      "swaps_per_day_est": 1632.0,
+      "vol_2h_usd": 42.0,
+      "vol_24h_est_usd": 504.0,
+      "median_trade_usd": 1.2,
+      "median_active_liq_usd": 1972.0,
+      "observed_fees_pips": [
+        0
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 136,
+      "median_abs_exec_vs_spot_bps": 5.92,
+      "hooks_addr": "UNKNOWN",
+      "hooks_name": "UNKNOWN",
+      "hook_flags": [],
+      "poolKey": null,
+      "top_pm_senders": {
+        "0x0000000aa2(Unverified(23569B))": 136
+      },
+      "top_tx_to_routers": {
+        "0x0000000aa2(Unverified(23569B))": 10
+      }
+    },
+    {
+      "poolId": "0xce6f5d53bde0b45650e52bf32b728e7e0cfac44375fa88c8ff9f58d22e7cd963",
+      "is_eth_usd": true,
+      "swaps_2h": 13,
+      "swaps_per_day_est": 156.0,
+      "vol_2h_usd": 31.0,
+      "vol_24h_est_usd": 371.0,
+      "median_trade_usd": 4.6,
+      "median_active_liq_usd": 2463.0,
+      "observed_fees_pips": [
+        500
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 0,
+      "median_abs_exec_vs_spot_bps": 13.49,
+      "hooks_addr": "UNKNOWN",
+      "hooks_name": "UNKNOWN",
+      "hook_flags": [],
+      "poolKey": null,
+      "top_pm_senders": {
+        "0xfb2a0400fe(Unverified(7754B))": 6,
+        "0xd2666ef1f1(Unverified(23632B))": 4,
+        "0xe6eeda5509(Unverified(18084B))": 1,
+        "0xb9114302d5(Unverified(19283B))": 1,
+        "0xb4ef300b11(Unverified(18569B))": 1
+      },
+      "top_tx_to_routers": {
+        "0xfb2a0400fe(Unverified(7754B))": 5,
+        "0x337685fdab(Unverified(8840B))": 2,
+        "0x5567954cd0(Unverified(13884B))": 1,
+        "0xb9114302d5(Unverified(19283B))": 1,
+        "0xb4ef300b11(Unverified(18569B))": 1
+      }
+    },
+    {
+      "poolId": "0x5f107054e47e36656522ceac8ab4612a5628aec81cae8eff74ed61ca5bf06991",
+      "is_eth_usd": false,
+      "swaps_2h": 348,
+      "swaps_per_day_est": 4176.0,
+      "vol_2h_usd": 0.0,
+      "vol_24h_est_usd": 0.0,
+      "median_trade_usd": 0.0,
+      "median_active_liq_usd": 0.0,
+      "observed_fees_pips": [
+        0
+      ],
+      "n_distinct_fees": 1,
+      "zero_fee_swaps": 348,
+      "median_abs_exec_vs_spot_bps": 0.0,
+      "hooks_addr": "0x1139a9daa13d00f7f291642bc50f3e78d168e145",
+      "hooks_name": "Unverified(2907B)",
+      "hook_flags": [
+        "BEFORE_INITIALIZE",
+        "AFTER_REMOVE_LIQ",
+        "AFTER_SWAP",
+        "AFTER_SWAP_RETURNS_DELTA",
+        "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+      ],
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x4602e48a5b2e53f83b9bacf36249ccd443b3a430",
+        "c0_sym": "ETH",
+        "c1_sym": "0x4602e4",
+        "fee_raw": 0,
+        "is_dynamic_fee": false,
+        "tickSpacing": 60,
+        "hooks": "0x1139a9daa13d00f7f291642bc50f3e78d168e145",
+        "hook_flags": [
+          "BEFORE_INITIALIZE",
+          "AFTER_REMOVE_LIQ",
+          "AFTER_SWAP",
+          "AFTER_SWAP_RETURNS_DELTA",
+          "AFTER_REMOVE_LIQ_RETURNS_DELTA"
+        ],
+        "source": "tx_calldata_scan"
+      },
+      "top_pm_senders": {
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 347,
+        "0x60943cb06b(Unverified(2227B))": 1
+      },
+      "top_tx_to_routers": {
+        "0x66a9893cc0(Uniswap UniversalRouter v2 (v4))": 10
+      }
+    }
+  ]
+}

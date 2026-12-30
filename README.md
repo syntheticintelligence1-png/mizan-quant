@@ -1,43 +1,85 @@
-# Project MIZAN (`mizan-quant`)
+# Project MIZAN v3.1 (`mizan-quant`)
 
-Pure-spot multi-asset DeFi market making (**Engine 1**, Uniswap v4 custom-accounting hook) and exact global non-convex arbitrage routing (**Engine 2**, 0%-fee Uniswap v4 flash-accounting Hook-Mode Branch-and-Bound solver) engineered for HyperEVM, Elysium, and Unichain.
+**Router-Native, Sovereign, Zero-LVR Uniswap v4 Dynamic-Fee PropAMM, Split-Book Dual-Wall CLOB, Non-Custodial ERC-4626 Pooled Vault, and V3-Anchored ERC-6909 Phantom Omnibus — Live-Verified on Ethereum Mainnet.**
 
-## Key Verified Results
+> **Full Live Ethereum Mainnet Performance & 42-Fill Forensic Ledger:** [`PERFORMANCE.md`](PERFORMANCE.md)  
+> **Machine-Readable Mainnet Telemetry Dataset:** [`results/canary_v31_final_report.json`](results/canary_v31_final_report.json)
 
-| Benchmark / Verification Layer | Result | Scope & Artifacts |
-| --- | --- | --- |
-| **Locked Dev Split** (seeds 101–104 + 400 shocks) | **MIZAN v0 `-78,492.7` → v2 `+8,760.3` / v2.1 `+8,466.0`** | Pure-spot ($q_k \ge 0$), `$0.00` exploit leak, `100.00%` E2 capture (`sim/`, `strategies/`) |
-| **Locked Unseen Holdout** (seeds 201–204 + 400 unseen shocks) | **MIZAN v0 `-73,337.9` → v2 `+9,299.6` / v2.1 `+9,153.3`** | `E1 = +$1,803.8/d` (`+5.57 bps` 5s markout, `2.76%` worst DD), `E2 = +$134.14/d` (`99.98%` capture) |
-| **Mainnet Security Audit** (200 burst blocks) | **Thin-book spoof `$336 → $0.00`; intra-block poison `920.2 → 0.00 bps`** | Directed Tier-1 anchor-masked Kalman + once-per-block Slot-1 lock (`tests/mainnet_security_audit.py`) |
-| **Sudden-Onset Calm-Start -35% Crash** (unseen holdout) | **`12.63%` DD vs `28.49%` HODL (`+$955.41` 6h pure-spot alpha)** | Correlated multi-asset drawdown detector (`mizan_coordinator.ipynb`) |
-| **Solc 0.8.26 / Foundry 1.10.1 Cancun EVM** (`isolate = true`) | **10 / 10 tests pass** (8 local + 2 live mainnet forks, 20,000 EVM fuzz runs) | Unichain Tx #2 **`26,327 gas`**, HyperEVM Tx #2 **`28,963 gas`**, Hop #2 **`12,445 gas`**, Slot-0 Q32 Yul **`4,250 gas`** (`contracts/`) |
-| **Live Pinned-Block Mainnet Forks** (`MizanLiveFork.t.sol`) | **Unichain block `66182627` + HyperEVM 30M big block `53552141` PASS** | CREATE2 `0x...0088` deploy + real 24,050-byte `PoolManager.initialize` & `$50 USDC → WETH` swap (**`47,279`** total gas) |
-| **Rust 1.100.1 Engine 2** (`cargo test --release`, 800 shocks) | **`p50 = 3.74 µs`, `p95 = 6.38 µs`, `max = 74.33 µs`, `max_diff = $2.72e-8`** | Zero-allocation stack-only crate (`rust_engine2/`); `-O3` C11 mirror: `4.76 µs` p95, `$0.00e+00` diff |
+---
 
-Full technical analysis and deployment plan: [`project-mizan-v2-research-report.md`](project-mizan-v2-research-report.md).
+## Live Ethereum Mainnet Canary Highlights (`3.857` Days, Graduated & 100% Withdrawn)
+
+Self-funded with `$510` on native `ETH(0)/USDC` (`tickSpacing = 10`) competing head-to-head against Ethereum Mainnet's `1 bp` Uniswap v3 and `5 bp` native Uniswap v4 pools—with **zero allowlist PRs, zero grants, zero whitelisting, and zero leverage**:
+
+| Live Mainnet Metric | Verified On-Chain Result (`#26604227` – `#26631936`) |
+| :--- | :--- |
+| **Permissionless Solver Discovery** | **`22m 24s` (`+111 blocks`)** after stripping `GASPRICE`/`BASEFEE` opcodes (`0` fills in 13h before -> `42` fills after) |
+| **External Organic Volume & Fills** | **`$3,177.69`** across **`42` fills**, **`8` routers**, **`33` EOAs** (**`6.23x`** TVL turnover / **`1.62x/day`** / **`589.6x/yr`** annualized) |
+| **Primary Organic Aggregator** | **`0x Protocol MainnetSettler`** (`0xd2666ef1...46f4`): **`28` fills**, **`$1,982.19` (`62.38%` share)**, `+3.39 bps` 60s markout |
+| **Volume-Weighted Realized Fee** | **`16.78 bps`** (`$5.3323` gross fees; **`98.9%`** annualized gross fee APR on `$510` TVL) |
+| **60s Realized Markout (Zero-LVR Proof)** | **`+$0.8998` (`+2.83 bps`)** across all 42 fills (`25/42` green); **`+3.40 bps`** across post-tuning 40 fills |
+| **Crash Defense vs 50/50 HODL** | Returned **`$501.03`** vs **`$500.00`** 50/50 HODL (**`+$1.04` / `+0.21%` alpha** pre-fixed-gas across a `-3.92%` ETH selloff) |
+| **Autonomous Zero-Cost `slot0` Teleports** | **`88 / 88` live Mainnet teleports** (`0` wei slippage, `0` reverts) |
+| **Flashbots Protect Keeper Reliability** | **`604` live private txs / `0` reverts (`100.00%` inclusion & execution)** |
+| **Graduation Withdrawal** | **`$524.60`** total returned to cold wallet (`+$503.87 USDC` + `+0.014942 ETH`, `$0.27` gas, **`0` wei residue**) |
+
+---
+
+## Verified Deployed Ethereum Mainnet Contracts
+
+| Contract | Mainnet Address | Verification | Role |
+| :--- | :--- | :--- | :--- |
+| **`MizanDynamicFeeHook` v3.1** | [`0x0a2378aEfA91bd55aA1135A255839F173b47e8C0`](https://etherscan.io/address/0x0a2378aEfA91bd55aA1135A255839F173b47e8C0) | Etherscan + Sourcify Verified | Pure `DYNAMIC_FEE_FLAG` 8-layer LVR shield (`0` `BeforeSwapDelta`, `0` `GASPRICE`/`BASEFEE`) |
+| **`MizanSplitBookManager`** | [`0x281caCf3b1c976884E23298bf108187d07680e8b`](https://etherscan.io/address/0x281caCf3b1c976884E23298bf108187d07680e8b) | Etherscan + Sourcify Verified | Dual-Wall Split-Book CLOB + `0`-wei `slot0` teleport + `ZeroLivenessGapForbidden()` |
+| **`MizanPhantomOmnibusHook` v2** | [`0x4f39b35D79E53BD45F83F6C4Bc40846Cc3eC28c0`](https://etherscan.io/address/0x4f39b35D79E53BD45F83F6C4Bc40846Cc3eC28c0) | Etherscan + Sourcify Verified | 5-pool shared ERC-6909 JIT multiplexer + 4-layer on-chain V3 anchor anti-drag guard |
+| **`MizanHookFactory`** | [`0x7704390150192ABD40f404Da203C3Cb89D8480E6`](https://etherscan.io/address/0x7704390150192ABD40f404Da203C3Cb89D8480E6) | Etherscan + Sourcify Verified | 1-tx DAO/LP launcher for non-custodial `MizanSplitBookVault` ERC-4626 pools |
+| **Multi-Tenant Hook** | [`0xe80812D931526F9d85682A34673c190797bD68c0`](https://etherscan.io/address/0xe80812D931526F9d85682A34673c190797bD68c0) | Etherscan + Sourcify Verified | Per-pool isolated keeper/owner multi-tenant hook backing `MizanHookFactory` |
+
+---
+
+## Core Architecture
+
+1. **8-Layer Single-Slot Dynamic LVR Shield (`contracts/MizanDynamicFeeHook.sol`)**
+   - In-block **3-pool atomic anchor median guard** (`v3 1bp`, `v3 5bp`, `v4 extsload` `8k`-gas-capped staticcalls) neutralizing `idx 0` CEX-DEX latency snipers.
+   - Realized volatility EWMA, 5x5 zero-sqrt Cholesky covariance, size-convex quadratic fee curve, directional Hawkes flow toxicity, and soft 5% SLAC cross-tx barrier (never reverting aggregator quote ladders).
+   - Strictly `0` `GASPRICE` / `BASEFEE` / `ORIGIN` / `COINBASE` / `BeforeSwapDelta` -> **provable `0`-wei `eth_call == live_tx` quote parity** for `V4Quoter`, `UniversalRouter`, `0x`, and Tycho DCI.
+2. **Split-Book Dual-Wall CLOB & Sovereign `L == 0` `slot0` Teleportation (`contracts/MizanSplitBookManager.sol`)**
+   - Eliminates concentrated-liquidity capital waste (`L = min(L_0, L_1)`) using independent non-overlapping Bid (`USDC`) and Ask (`ETH`) walls projecting **`$708k–$1.03M` virtual depth from `$510`**.
+   - Single sovereign LP ownership (`beforeAddLiquidity` gated) kills 100% of JIT LP sniping and allows burning positions to transient `L == 0`, teleporting `slot0` onto live fair price (guarded within `±50 bps` of the 3-pool anchor) for **`0 wei` slippage**, and re-minting in one atomic `unlock()` callback.
+   - Enforces `ZeroLivenessGapForbidden()` (`L >= 1,000` microscopic dust floor during Volatility Air-Gap) so `StateView.getLiquidity(poolId)` never drops to `0`.
+3. **Non-Custodial ERC-4626 Pooled Vault (`contracts/MizanSplitBookVault.sol`) & SaaS Factory (`contracts/MizanHookFactory.sol`)**
+   - Scales sovereign `L == 0` teleportation to multi-LP institutional TVL while staying **`0.00%` exempt from Uniswap v4's `10%–25%` protocol fee tax**.
+   - Fork-proven at **`$5.10M` TVL** (`$8.67B` active depth, beating `CanonV4 5bp` by **`+188.7 bps`** on a `$50k` swap, defeating `$100k` donation inflation and same-block vault-share JIT).
+4. **V3-Anchored ERC-6909 Phantom Omnibus (`contracts/MizanPhantomOmnibusHook.sol`)**
+   - Multiplexes one shared ERC-6909 treasury across multiple `30 bp` pure-spot pools (`ETH/PAXG`, `ETH/LINK`, `ETH/UNI`, `ETH/WBTC`, `ETH/USDC`) with 4-layer pre/post-swap V3-anchor anti-drag protection.
+5. **Rust Production Keeper & `HookModeBnBSolver` (`rust_engine2/`)**
+   - `mizan-eth-keeper`: Multi-exchange spot + Stoikov microprice/OBI + BTC->ETH lead-lag oracle & Flashbots Protect Split-Book teleportation engine (`604/604` live txs, `0` reverts).
+   - `mizan-engine2-bnb`: Zero-allocation stack-only global non-convex arbitrage solver (`p50 = 3.74 us`, `p95 = 6.38 us` across 800 shocks, `max_diff = $2.72e-8`).
+
+---
 
 ## Repository Layout
 
-- `contracts/` — Production Uniswap v4 custom-accounting hook (`MizanV2Hook.sol`), division-free Q32 Yul math library (`libs/MizanSlotMath.sol`), local + live pinned-block mainnet fork Foundry tests (`test/MizanV2Hook.t.sol`, `test/MizanLiveFork.t.sol`), and CREATE2 `HookMiner` salt miner (`script/MineAndDeployMizan.s.sol`).
-- `rust_engine2/` — Zero-allocation stack-only Rust `HookModeBnBSolver` crate (`src/lib.rs`, `src/shadow_runner.rs`), 800-shock integration test (`tests/parity_800.rs`, `tests/shocks_800_fixture.tsv`), native C11 mirror (`hook_mode_bnb.c`), and deployment playbook (`README.md`).
-- `sim/` — Locked deterministic multi-regime market & non-convex Engine 2 arbitrage benchmark (`market_env.py`, `engine2_env.py`, `evaluate.py`, `evm_slots.py`).
-- `strategies/` — Full hillclimbing progression from `baseline_mizan_v0.py` through Layer 1 experiments, `exp_l2_mizan_v1_fusion.py`, `exp_l3_mizan_v2_champion.py`, and mainnet-hardened `mizan_v2_1_mainnet.py`.
-- `tests/` — Adversarial thin-book spoofing audit (`mainnet_security_audit.py`), 80,000-case 256-bit fixed-point & cross-decimal verifier (`verify_evm_fixed_point.py`), native Engine 2 benchmark (`bench_native_engine2.py`), and no-broadcast read-only live RPC shadow probe (`live_shadow_unichain_base.py`).
-- `analysis/`, `scripts/`, `figures/`, `results/` — Diagnostics, plotting helpers, captured SVG/PNG figures, and read-only live RPC telemetry (`results/live_shadow_report.json`).
-- `sources/mizan_idea.txt` — Original Project MIZAN architecture specification.
-- `mizan_coordinator.ipynb` — End-to-end experiment coordinator notebook.
-- `project-mizan-v2-research-report.md` — Standalone research paper & grant/incubator specification (with assets in `project-mizan-v2-research-report.assets/`).
+- `PERFORMANCE.md` — Complete 3.857-day Ethereum Mainnet performance report, 42-fill ledger, router attribution, scaling economics, and 6-tx graduation audit.
+- `contracts/` — Production Solidity 0.8.26 (Cancun) contracts, Q32/fixed-point math libs (`libs/`), Foundry unit + live-fork test suites (`test/`), and deployment/upgrade scripts (`script/`).
+- `rust_engine2/` — Rust Ethereum Flashbots keeper (`src/bin/mizan_eth_keeper.rs`), bare-metal `revm` shadow runner (`src/bin/mizan_live_shadow.rs`), and zero-allocation `HookModeBnBSolver` crate (`src/lib.rs`, `tests/parity_800.rs`).
+- `scripts/` — Read-only Ethereum Mainnet & multi-chain truth scanners, canary scorecard (`canary_scorecard.py`), and Stoikov OBI backtesters.
+- `results/` — Frozen live Mainnet canary telemetry (`canary_v31_final_report.json`) and live RPC empirical truth reports.
+- `docs/` — [`UNISWAP_FOUNDATION_GRANT_PITCH.md`](docs/UNISWAP_FOUNDATION_GRANT_PITCH.md) and [`ROUTING_API_ALLOWLIST_PR.md`](docs/ROUTING_API_ALLOWLIST_PR.md).
+
+---
 
 ## Quickstart Verification
 
 ```bash
-# 1. Run Python locked benchmark + security & 80k fixed-point audits
-python -m tests.mainnet_security_audit
-python -m tests.verify_evm_fixed_point
+# 1. Run Foundry local unit & fuzz tests (Solc 0.8.26, Cancun EVM)
+forge test --match-contract "MizanDynamicFeeHookTest|MizanV2HookTest" -vv
 
-# 2. Run real Rust release 800-shock parity & latency suite
-cd rust_engine2 && cargo test --release -- --nocapture && cd ..
+# 2. Run live Ethereum Mainnet fork suites (requires ETH_RPC_URL)
+forge test --match-contract "MizanSplitBookFork|MizanSplitBookVaultFork|MizanPhantomOmnibusFork|MizanHookFactoryFork" --fork-url "$ETH_RPC_URL" -vv
 
-# 3. Run real Foundry Cancun local (8/8) + live Unichain/HyperEVM mainnet fork (2/2) tests
-forge test -vv
+# 3. Run Rust Engine 2 800-shock release parity & latency benchmark + compile live keeper
+cd rust_engine2
+cargo test --release -- --nocapture
+cargo check --release --features eth-keeper --bin mizan-eth-keeper
 ```

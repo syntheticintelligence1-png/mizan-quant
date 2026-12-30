@@ -1,1 +1,0 @@
-"""Project MIZAN strategy implementations."""

@@ -7,7 +7,9 @@ rust_engine2/*.so
 rust_engine2/*.dylib
 rust_engine2/*.dll
 
-# Python caches & runtime logs
+# Python caches, virtualenvs & runtime logs
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class

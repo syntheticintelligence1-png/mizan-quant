@@ -1,8 +1,8 @@
 [package]
 name = "mizan-engine2-bnb"
-version = "2.1.0"
+version = "2.2.0"
 edition = "2021"
-description = "Zero-allocation Upper-Concave Envelope + Exact Discrete Hook-Mode Branch-and-Bound solver for Project MIZAN Engine 2 (0%-fee Uniswap v4 Flash-Accounting Non-Convex Arbitrage)"
+description = "Zero-allocation Upper-Concave Envelope + Exact Discrete Hook-Mode Branch-and-Bound solver and live bare-metal revm shadow runner for Project MIZAN"
 license = "MIT"
 
 [lib]
@@ -12,6 +12,30 @@ path = "src/lib.rs"
 [[bin]]
 name = "mizan-e2-bench"
 path = "src/main.rs"
+
+[[bin]]
+name = "mizan-live-shadow"
+path = "src/bin/mizan_live_shadow.rs"
+required-features = ["live-shadow"]
+
+[[bin]]
+name = "mizan-eth-keeper"
+path = "src/bin/mizan_eth_keeper.rs"
+required-features = ["eth-keeper"]
+
+[features]
+default = []
+live-shadow = ["dep:revm", "dep:serde", "dep:serde_json", "dep:ureq", "dep:hex"]
+eth-keeper = ["dep:serde", "dep:serde_json", "dep:ureq", "dep:hex", "dep:k256", "dep:tiny-keccak"]
+
+[dependencies]
+revm = { version = "19.5", default-features = false, features = ["std", "secp256k1"], optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+ureq = { version = "2.10", features = ["json"], optional = true }
+hex = { version = "0.4", optional = true }
+k256 = { version = "0.13", default-features = false, features = ["ecdsa"], optional = true }
+tiny-keccak = { version = "2.0", features = ["keccak"], optional = true }
 
 [profile.release]
 opt-level = 3

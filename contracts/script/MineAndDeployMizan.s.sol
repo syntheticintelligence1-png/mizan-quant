@@ -8,6 +8,9 @@ import {MizanV2Hook} from "../MizanV2Hook.sol";
 ///         `BEFORE_SWAP_FLAG (1 << 7) | BEFORE_SWAP_RETURNS_DELTA_FLAG (1 << 3) == 0x0088`.
 /// @dev Run on local Foundry box with:
 ///      `forge script contracts/script/MineAndDeployMizan.s.sol --rpc-url $RPC_URL --broadcast`
+///      HyperEVM dual-block deployment note: MizanV2Hook creation exceeds HyperEVM's 3,000,000-gas small-block
+///      limit. Submit `{"type": "evmUserModify", "usingBigBlocks": true}` on the deployer wallet first to target
+///      30,000,000-gas big blocks, deploy, then switch `usingBigBlocks` back to `false` for 1-second execution.
 contract MineAndDeployMizan {
     uint160 internal constant REQUIRED_MASK = (1 << 7) | (1 << 3); // 0x0088
     uint160 internal constant ALL_HOOK_MASK = (1 << 14) - 1;       // 0x3fff

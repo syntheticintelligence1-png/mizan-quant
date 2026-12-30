@@ -7,7 +7,7 @@ libs = ["lib"]
 solc_version = "0.8.26"
 evm_version = "cancun"
 optimizer = true
-optimizer_runs = 1_000_000
+optimizer_runs = 400
 via_ir = true
 
 [fuzz]

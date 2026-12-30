@@ -1,0 +1,889 @@
+{
+  "chain": "Ethereum Mainnet (Live Real-Time 12s Slots)",
+  "blocks_scored": 15,
+  "window_seconds_chain": 180.0,
+  "wall_seconds": 182.5,
+  "total_txs_inspected": 3670,
+  "swaps_by_dex": {
+    "v4": 265,
+    "v3": 246,
+    "v2": 140
+  },
+  "v4_share_of_all_swaps_pct": 40.7,
+  "native_bnb_solve_p50_us": 6.3,
+  "native_bnb_solve_p95_us": 30.36,
+  "part_a_cexdex_matrix": {
+    "fee_0bp_3k_sovereign": {
+      "opps": 28,
+      "multi_pool_opps": 24,
+      "v4_opps": 11,
+      "window_pre_bnb_usd": 30.43,
+      "window_pre_naive_usd": 26.04,
+      "window_bnb_multi_pool_lift_usd": 4.39,
+      "window_post_confirm_realized_usd": 31.55,
+      "daily_gross_pre_usd": 14608.0,
+      "daily_realized_post_0pct_bid_usd": 15145.0,
+      "daily_realized_post_50pct_bid_usd": 7573.0,
+      "daily_realized_post_75pct_bid_usd": 3786.0,
+      "daily_realized_post_85pct_bid_usd": 2272.0,
+      "daily_bnb_multi_pool_lift_usd": 2108.0,
+      "per_token_pre_usd": {
+        "WBTC": 20.81,
+        "WETH": 9.08,
+        "AAVE": 0.39,
+        "LINK": 0.15
+      },
+      "per_token_post_usd": {
+        "WBTC": 21.49,
+        "WETH": 9.49,
+        "AAVE": 0.39,
+        "LINK": 0.18
+      }
+    },
+    "fee_0bp_unconstrained": {
+      "opps": 28,
+      "multi_pool_opps": 24,
+      "v4_opps": 14,
+      "window_pre_bnb_usd": 129.63,
+      "window_pre_naive_usd": 76.69,
+      "window_bnb_multi_pool_lift_usd": 52.94,
+      "window_post_confirm_realized_usd": 141.33,
+      "daily_gross_pre_usd": 62225.0,
+      "daily_realized_post_0pct_bid_usd": 67837.0,
+      "daily_realized_post_50pct_bid_usd": 33918.0,
+      "daily_realized_post_75pct_bid_usd": 16959.0,
+      "daily_realized_post_85pct_bid_usd": 10176.0,
+      "daily_bnb_multi_pool_lift_usd": 25412.0,
+      "per_token_pre_usd": {
+        "WBTC": 110.16,
+        "WETH": 18.94,
+        "AAVE": 0.39,
+        "LINK": 0.15
+      },
+      "per_token_post_usd": {
+        "WBTC": 116.89,
+        "WETH": 23.86,
+        "AAVE": 0.39,
+        "LINK": 0.18
+      }
+    },
+    "fee_2bp_3k_sovereign": {
+      "opps": 19,
+      "multi_pool_opps": 17,
+      "v4_opps": 7,
+      "window_pre_bnb_usd": 17.63,
+      "window_pre_naive_usd": 14.5,
+      "window_bnb_multi_pool_lift_usd": 3.13,
+      "window_post_confirm_realized_usd": 19.35,
+      "daily_gross_pre_usd": 8463.0,
+      "daily_realized_post_0pct_bid_usd": 9289.0,
+      "daily_realized_post_50pct_bid_usd": 4645.0,
+      "daily_realized_post_75pct_bid_usd": 2322.0,
+      "daily_realized_post_85pct_bid_usd": 1393.0,
+      "daily_bnb_multi_pool_lift_usd": 1504.0,
+      "per_token_pre_usd": {
+        "WBTC": 14.1,
+        "WETH": 3.37,
+        "AAVE": 0.17
+      },
+      "per_token_post_usd": {
+        "WBTC": 14.91,
+        "WETH": 4.3,
+        "AAVE": 0.15
+      }
+    },
+    "fee_2bp_unconstrained": {
+      "opps": 19,
+      "multi_pool_opps": 17,
+      "v4_opps": 9,
+      "window_pre_bnb_usd": 58.54,
+      "window_pre_naive_usd": 35.61,
+      "window_bnb_multi_pool_lift_usd": 22.93,
+      "window_post_confirm_realized_usd": 63.32,
+      "daily_gross_pre_usd": 28099.0,
+      "daily_realized_post_0pct_bid_usd": 30396.0,
+      "daily_realized_post_50pct_bid_usd": 15198.0,
+      "daily_realized_post_75pct_bid_usd": 7599.0,
+      "daily_realized_post_85pct_bid_usd": 4559.0,
+      "daily_bnb_multi_pool_lift_usd": 11006.0,
+      "per_token_pre_usd": {
+        "WBTC": 54.45,
+        "WETH": 3.92,
+        "AAVE": 0.17
+      },
+      "per_token_post_usd": {
+        "WBTC": 57.91,
+        "WETH": 5.27,
+        "AAVE": 0.15
+      }
+    },
+    "fee_5bp_3k_sovereign": {
+      "opps": 13,
+      "multi_pool_opps": 12,
+      "v4_opps": 4,
+      "window_pre_bnb_usd": 6.05,
+      "window_pre_naive_usd": 4.9,
+      "window_bnb_multi_pool_lift_usd": 1.15,
+      "window_post_confirm_realized_usd": 6.41,
+      "daily_gross_pre_usd": 2905.0,
+      "daily_realized_post_0pct_bid_usd": 3079.0,
+      "daily_realized_post_50pct_bid_usd": 1539.0,
+      "daily_realized_post_75pct_bid_usd": 770.0,
+      "daily_realized_post_85pct_bid_usd": 462.0,
+      "daily_bnb_multi_pool_lift_usd": 552.0,
+      "per_token_pre_usd": {
+        "WBTC": 5.24,
+        "WETH": 0.81
+      },
+      "per_token_post_usd": {
+        "WBTC": 5.56,
+        "WETH": 0.85
+      }
+    },
+    "fee_5bp_unconstrained": {
+      "opps": 13,
+      "multi_pool_opps": 12,
+      "v4_opps": 5,
+      "window_pre_bnb_usd": 13.02,
+      "window_pre_naive_usd": 9.26,
+      "window_bnb_multi_pool_lift_usd": 3.76,
+      "window_post_confirm_realized_usd": 14.92,
+      "daily_gross_pre_usd": 6247.0,
+      "daily_realized_post_0pct_bid_usd": 7164.0,
+      "daily_realized_post_50pct_bid_usd": 3582.0,
+      "daily_realized_post_75pct_bid_usd": 1791.0,
+      "daily_realized_post_85pct_bid_usd": 1075.0,
+      "daily_bnb_multi_pool_lift_usd": 1804.0,
+      "per_token_pre_usd": {
+        "WBTC": 12.2,
+        "WETH": 0.81
+      },
+      "per_token_post_usd": {
+        "WBTC": 14.08,
+        "WETH": 0.85
+      }
+    },
+    "fee_10bp_3k_sovereign": {
+      "opps": 1,
+      "multi_pool_opps": 0,
+      "v4_opps": 0,
+      "window_pre_bnb_usd": 0.07,
+      "window_pre_naive_usd": 0.07,
+      "window_bnb_multi_pool_lift_usd": 0.0,
+      "window_post_confirm_realized_usd": 0.07,
+      "daily_gross_pre_usd": 33.0,
+      "daily_realized_post_0pct_bid_usd": 33.0,
+      "daily_realized_post_50pct_bid_usd": 17.0,
+      "daily_realized_post_75pct_bid_usd": 8.0,
+      "daily_realized_post_85pct_bid_usd": 5.0,
+      "daily_bnb_multi_pool_lift_usd": 0.0,
+      "per_token_pre_usd": {
+        "WBTC": 0.07
+      },
+      "per_token_post_usd": {
+        "WBTC": 0.07
+      }
+    },
+    "fee_10bp_unconstrained": {
+      "opps": 1,
+      "multi_pool_opps": 0,
+      "v4_opps": 0,
+      "window_pre_bnb_usd": 0.07,
+      "window_pre_naive_usd": 0.07,
+      "window_bnb_multi_pool_lift_usd": 0.0,
+      "window_post_confirm_realized_usd": 0.07,
+      "daily_gross_pre_usd": 33.0,
+      "daily_realized_post_0pct_bid_usd": 33.0,
+      "daily_realized_post_50pct_bid_usd": 17.0,
+      "daily_realized_post_75pct_bid_usd": 8.0,
+      "daily_realized_post_85pct_bid_usd": 5.0,
+      "daily_bnb_multi_pool_lift_usd": 0.0,
+      "per_token_pre_usd": {
+        "WBTC": 0.07
+      },
+      "per_token_post_usd": {
+        "WBTC": 0.07
+      }
+    }
+  },
+  "part_a_competition_check_2bp_3k": {
+    "total_opps": 19,
+    "contested_pool_swapped_in_block": 12,
+    "uncontested_pool_untouched_in_block": 7,
+    "uncontested_post_realized_usd": 7.85,
+    "uncontested_daily_realized_usd": 3768.0
+  },
+  "part_a_top_15_events_2bp_3k": [
+    {
+      "block": 26602556,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 13.52,
+      "active_pools": 2,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 2.4,
+      "pre_naive_usd": 2.3,
+      "post_confirm_realized_usd": 2.4,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.0bp)",
+        "uni_v3:WBTC/WETH(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602558,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 11.43,
+      "active_pools": 3,
+      "uses_v4": true,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.77,
+      "pre_naive_usd": 1.67,
+      "post_confirm_realized_usd": 1.77,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.2bp)",
+        "uni_v3:WBTC/WETH(6.2bp)",
+        "uni_v4(125p):WBTC/WETH(2.5bp)"
+      ]
+    },
+    {
+      "block": 26602544,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 10.71,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.71,
+      "pre_naive_usd": 1.45,
+      "post_confirm_realized_usd": 1.73,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.0bp)",
+        "uni_v3:WBTC/WETH(6.0bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602549,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 11.02,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.67,
+      "pre_naive_usd": 1.55,
+      "post_confirm_realized_usd": 2.25,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WBTC/WETH(3.0bp)",
+        "uni_v3:WBTC/WETH(7.0bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602545,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 8.13,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.23,
+      "pre_naive_usd": 1.0,
+      "post_confirm_realized_usd": 0.76,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.0bp)",
+        "uni_v3:WBTC/WETH(6.0bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602558,
+      "token": "WETH",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 11.41,
+      "active_pools": 6,
+      "uses_v4": true,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.21,
+      "pre_naive_usd": 0.92,
+      "post_confirm_realized_usd": 1.06,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WETH/USDC(1.0bp)",
+        "uni_v3:WETH/USDC(5.0bp)",
+        "uni_v3:WETH/USDT(2.0bp)",
+        "uni_v4(125p):WETH/USDC(1.2bp)",
+        "uni_v4(0p):WETH/USDC(0.0bp)",
+        "uni_v4(458p):WETH/USDC(4.6bp)"
+      ]
+    },
+    {
+      "block": 26602547,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 8.54,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.15,
+      "pre_naive_usd": 0.8,
+      "post_confirm_realized_usd": 1.61,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.2bp)",
+        "uni_v3:WBTC/WETH(6.2bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602557,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 9.24,
+      "active_pools": 2,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.12,
+      "pre_naive_usd": 1.02,
+      "post_confirm_realized_usd": 1.36,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(1.0bp)",
+        "uni_v3:WBTC/WETH(5.0bp)"
+      ]
+    },
+    {
+      "block": 26602548,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 8.47,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.09,
+      "pre_naive_usd": 0.78,
+      "post_confirm_realized_usd": 0.82,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.0bp)",
+        "uni_v3:WBTC/WETH(6.0bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602550,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 8.07,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 1.01,
+      "pre_naive_usd": 0.66,
+      "post_confirm_realized_usd": 0.28,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.2bp)",
+        "uni_v3:WBTC/WETH(6.2bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602556,
+      "token": "WETH",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 9.53,
+      "active_pools": 3,
+      "uses_v4": true,
+      "notional_usd": 2533.4,
+      "pre_bnb_usd": 0.84,
+      "pre_naive_usd": 0.42,
+      "post_confirm_realized_usd": 0.98,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WETH/USDC(1.0bp)",
+        "uni_v3:WETH/USDT(2.0bp)",
+        "uni_v4(0p):WETH/USDC(0.0bp)"
+      ]
+    },
+    {
+      "block": 26602546,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 6.9,
+      "active_pools": 3,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 0.66,
+      "pre_naive_usd": 0.39,
+      "post_confirm_realized_usd": 0.68,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.2bp)",
+        "uni_v3:WBTC/WETH(6.2bp)",
+        "uni_v3:WBTC/USDT(6.0bp)"
+      ]
+    },
+    {
+      "block": 26602547,
+      "token": "WETH",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 3.34,
+      "active_pools": 4,
+      "uses_v4": true,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 0.52,
+      "pre_naive_usd": 0.52,
+      "post_confirm_realized_usd": 0.65,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WETH/USDC(1.0bp)",
+        "uni_v3:WETH/USDC(5.0bp)",
+        "uni_v3:WETH/USDT(2.0bp)",
+        "uni_v4(125p):WETH/USDC(1.2bp)"
+      ]
+    },
+    {
+      "block": 26602557,
+      "token": "WETH",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 5.89,
+      "active_pools": 3,
+      "uses_v4": true,
+      "notional_usd": 2315.9,
+      "pre_bnb_usd": 0.44,
+      "pre_naive_usd": 0.44,
+      "post_confirm_realized_usd": 0.6,
+      "pool_swapped_in_block": true,
+      "pools": [
+        "uni_v3:WETH/USDC(1.0bp)",
+        "uni_v3:WETH/USDC(5.0bp)",
+        "uni_v4(0p):WETH/USDC(0.0bp)"
+      ]
+    },
+    {
+      "block": 26602555,
+      "token": "WBTC",
+      "dir": "SELL_DEX_BUY_CEX",
+      "max_edge_bps": 6.51,
+      "active_pools": 2,
+      "uses_v4": false,
+      "notional_usd": 3000.0,
+      "pre_bnb_usd": 0.3,
+      "pre_naive_usd": 0.2,
+      "post_confirm_realized_usd": 1.25,
+      "pool_swapped_in_block": false,
+      "pools": [
+        "uni_v3:WBTC/WETH(2.0bp)",
+        "uni_v3:WBTC/WETH(6.0bp)"
+      ]
+    }
+  ],
+  "part_b_longtail_and_v4_hooks": {
+    "unique_v4_pools_active": 129,
+    "v4_dynamic_fee_hooks_detected": 3,
+    "top_v4_dynamic_hooks": [
+      {
+        "poolId": "0x98316e8405502774",
+        "swaps": 6,
+        "distinct_fees_pips": [
+          0,
+          310,
+          336,
+          536,
+          603,
+          653
+        ]
+      },
+      {
+        "poolId": "0x2b21c65d9a7dc692",
+        "swaps": 3,
+        "distinct_fees_pips": [
+          0,
+          14
+        ]
+      },
+      {
+        "poolId": "0xe74394bc421835aa",
+        "swaps": 2,
+        "distinct_fees_pips": [
+          443,
+          458
+        ]
+      }
+    ],
+    "fragmented_longtail_tokens_gte2_pools": 83,
+    "fragmented_longtail_with_v4": 52,
+    "top_fragmented_longtail_tokens": [
+      {
+        "token": "0xcb159259",
+        "addr": "0xcb1592591996765ec0efc1f92599a19767ee5ffa",
+        "n_pools": 14,
+        "has_v4": true
+      },
+      {
+        "token": "0x55296f69",
+        "addr": "0x55296f69f40ea6d20e478533c15a6b08b654e758",
+        "n_pools": 14,
+        "has_v4": true
+      },
+      {
+        "token": "0xbf4a2dda",
+        "addr": "0xbf4a2ddaa16148a9d0fa2093ffac450adb7cd4aa",
+        "n_pools": 14,
+        "has_v4": true
+      },
+      {
+        "token": "0xb2089a70",
+        "addr": "0xb2089a7069861c8d90c8da3aacab8e9188c0c531",
+        "n_pools": 14,
+        "has_v4": true
+      },
+      {
+        "token": "0xf72ae3e0",
+        "addr": "0xf72ae3e0da743033abd7a407557d684c1ae66aed",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "0xf9fb20b8",
+        "addr": "0xf9fb20b8e097904f0ab7d12e9dbee88f2dcd0f16",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "0x4f604735",
+        "addr": "0x4f604735c1cf31399c6e711d5962b2b3e0225ad3",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "0x851f679a",
+        "addr": "0x851f679a5edfb16e7cf1ad157c6995b7e7f333f2",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "0x4c19596f",
+        "addr": "0x4c19596f5aaff459fa38b0f7ed92f11ae6543784",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "0x4c5de819",
+        "addr": "0x4c5de8196702375016953c6db4e887a54938fd81",
+        "n_pools": 13,
+        "has_v4": true
+      },
+      {
+        "token": "ATOS",
+        "addr": "0x4d0528598f916fd1d8dc80e5f54a8feedcfd4b18",
+        "n_pools": 10,
+        "has_v4": true
+      },
+      {
+        "token": "0x7cf9a80d",
+        "addr": "0x7cf9a80db3b29ee8efe3710aadb7b95270572d47",
+        "n_pools": 9,
+        "has_v4": true
+      },
+      {
+        "token": "0x3597bfd5",
+        "addr": "0x3597bfd533a99c9aa083587b074434e61eb0a258",
+        "n_pools": 8,
+        "has_v4": true
+      },
+      {
+        "token": "0xf411903c",
+        "addr": "0xf411903cbc70a74d22900a5de66a2dda66507255",
+        "n_pools": 8,
+        "has_v4": true
+      },
+      {
+        "token": "0xb612bfc5",
+        "addr": "0xb612bfc5ce2fb1337bd29f5af24ca85dbb181ce2",
+        "n_pools": 8,
+        "has_v4": true
+      }
+    ],
+    "realized_longtail_atomic_arbs_count": 6,
+    "realized_longtail_arbs_window_net_usd": 4.84,
+    "realized_longtail_arbs_v4_window_net_usd": 3.01,
+    "annualized_daily_longtail_arbs_before_bribe_usd": 2323.0,
+    "top_15_longtail_arbs": [
+      {
+        "block": 26602544,
+        "tx_idx": 187,
+        "tx": "0xda99cbfddf9e",
+        "venues": "v4+v2",
+        "n_swaps": 11,
+        "gross_usd": 3.07,
+        "gas_usd": 0.2612,
+        "net_after_gas_usd": 2.81,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "ATOS"
+        ]
+      },
+      {
+        "block": 26602544,
+        "tx_idx": 0,
+        "tx": "0x07ad3a0079ea",
+        "venues": "v2",
+        "n_swaps": 2,
+        "gross_usd": 1.68,
+        "gas_usd": 0.0336,
+        "net_after_gas_usd": 1.65,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "FTP"
+        ]
+      },
+      {
+        "block": 26602558,
+        "tx_idx": 168,
+        "tx": "0x3cdc9142edd4",
+        "venues": "v4+v3+v2",
+        "n_swaps": 3,
+        "gross_usd": 0.14,
+        "gas_usd": 0.0201,
+        "net_after_gas_usd": 0.12,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "HOT"
+        ]
+      },
+      {
+        "block": 26602558,
+        "tx_idx": 151,
+        "tx": "0x13928d29cea5",
+        "venues": "v3+v2",
+        "n_swaps": 2,
+        "gross_usd": 0.11,
+        "gas_usd": 0.013,
+        "net_after_gas_usd": 0.09,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "HOT"
+        ]
+      },
+      {
+        "block": 26602558,
+        "tx_idx": 212,
+        "tx": "0x647f9a37deaa",
+        "venues": "v3",
+        "n_swaps": 2,
+        "gross_usd": 0.14,
+        "gas_usd": 0.0465,
+        "net_after_gas_usd": 0.09,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "SLVon"
+        ]
+      },
+      {
+        "block": 26602544,
+        "tx_idx": 180,
+        "tx": "0xaa2081ffc8eb",
+        "venues": "v4+v3",
+        "n_swaps": 3,
+        "gross_usd": 0.11,
+        "gas_usd": 0.0319,
+        "net_after_gas_usd": 0.08,
+        "erc20_bribe_usd": 0.0,
+        "symbols": [
+          "FUN"
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "block": 26602544,
+      "base_tx_gas_usd": 0.0141,
+      "cexdex_2bp_3k_pre_usd": 1.71,
+      "cexdex_2bp_3k_post_usd": 1.73,
+      "cexdex_2bp_unc_pre_usd": 3.48,
+      "v4_swaps": 21,
+      "v3_swaps": 12,
+      "v2_swaps": 10,
+      "lt_arbs_count": 3,
+      "lt_arbs_net_usd": 4.54
+    },
+    {
+      "block": 26602545,
+      "base_tx_gas_usd": 0.0134,
+      "cexdex_2bp_3k_pre_usd": 1.23,
+      "cexdex_2bp_3k_post_usd": 0.76,
+      "cexdex_2bp_unc_pre_usd": 2.44,
+      "v4_swaps": 18,
+      "v3_swaps": 12,
+      "v2_swaps": 12,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602546,
+      "base_tx_gas_usd": 0.0132,
+      "cexdex_2bp_3k_pre_usd": 0.73,
+      "cexdex_2bp_3k_post_usd": 0.88,
+      "cexdex_2bp_unc_pre_usd": 0.99,
+      "v4_swaps": 23,
+      "v3_swaps": 6,
+      "v2_swaps": 6,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602547,
+      "base_tx_gas_usd": 0.0131,
+      "cexdex_2bp_3k_pre_usd": 1.67,
+      "cexdex_2bp_3k_post_usd": 2.26,
+      "cexdex_2bp_unc_pre_usd": 3.53,
+      "v4_swaps": 11,
+      "v3_swaps": 23,
+      "v2_swaps": 5,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602548,
+      "base_tx_gas_usd": 0.013,
+      "cexdex_2bp_3k_pre_usd": 1.09,
+      "cexdex_2bp_3k_post_usd": 0.82,
+      "cexdex_2bp_unc_pre_usd": 2.46,
+      "v4_swaps": 10,
+      "v3_swaps": 12,
+      "v2_swaps": 9,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602549,
+      "base_tx_gas_usd": 0.013,
+      "cexdex_2bp_3k_pre_usd": 1.83,
+      "cexdex_2bp_3k_post_usd": 3.0,
+      "cexdex_2bp_unc_pre_usd": 6.5,
+      "v4_swaps": 24,
+      "v3_swaps": 17,
+      "v2_swaps": 7,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602550,
+      "base_tx_gas_usd": 0.0134,
+      "cexdex_2bp_3k_pre_usd": 1.01,
+      "cexdex_2bp_3k_post_usd": 0.28,
+      "cexdex_2bp_unc_pre_usd": 2.04,
+      "v4_swaps": 16,
+      "v3_swaps": 15,
+      "v2_swaps": 9,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602551,
+      "base_tx_gas_usd": 0.0136,
+      "cexdex_2bp_3k_pre_usd": 0.0,
+      "cexdex_2bp_3k_post_usd": 0.0,
+      "cexdex_2bp_unc_pre_usd": 0.0,
+      "v4_swaps": 6,
+      "v3_swaps": 13,
+      "v2_swaps": 4,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602552,
+      "base_tx_gas_usd": 0.0137,
+      "cexdex_2bp_3k_pre_usd": 0.0,
+      "cexdex_2bp_3k_post_usd": 0.0,
+      "cexdex_2bp_unc_pre_usd": 0.0,
+      "v4_swaps": 16,
+      "v3_swaps": 9,
+      "v2_swaps": 5,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602553,
+      "base_tx_gas_usd": 0.0133,
+      "cexdex_2bp_3k_pre_usd": 0.0,
+      "cexdex_2bp_3k_post_usd": 0.0,
+      "cexdex_2bp_unc_pre_usd": 0.0,
+      "v4_swaps": 1,
+      "v3_swaps": 1,
+      "v2_swaps": 0,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602554,
+      "base_tx_gas_usd": 0.0121,
+      "cexdex_2bp_3k_pre_usd": 0.13,
+      "cexdex_2bp_3k_post_usd": 0.05,
+      "cexdex_2bp_unc_pre_usd": 0.13,
+      "v4_swaps": 10,
+      "v3_swaps": 22,
+      "v2_swaps": 3,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602555,
+      "base_tx_gas_usd": 0.012,
+      "cexdex_2bp_3k_pre_usd": 0.3,
+      "cexdex_2bp_3k_post_usd": 1.25,
+      "cexdex_2bp_unc_pre_usd": 0.32,
+      "v4_swaps": 6,
+      "v3_swaps": 0,
+      "v2_swaps": 1,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602556,
+      "base_tx_gas_usd": 0.0107,
+      "cexdex_2bp_3k_pre_usd": 3.24,
+      "cexdex_2bp_3k_post_usd": 3.39,
+      "cexdex_2bp_unc_pre_usd": 21.72,
+      "v4_swaps": 8,
+      "v3_swaps": 12,
+      "v2_swaps": 5,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602557,
+      "base_tx_gas_usd": 0.01,
+      "cexdex_2bp_3k_pre_usd": 1.56,
+      "cexdex_2bp_3k_post_usd": 1.96,
+      "cexdex_2bp_unc_pre_usd": 3.54,
+      "v4_swaps": 69,
+      "v3_swaps": 63,
+      "v2_swaps": 50,
+      "lt_arbs_count": 0,
+      "lt_arbs_net_usd": 0
+    },
+    {
+      "block": 26602558,
+      "base_tx_gas_usd": 0.011,
+      "cexdex_2bp_3k_pre_usd": 3.14,
+      "cexdex_2bp_3k_post_usd": 2.98,
+      "cexdex_2bp_unc_pre_usd": 11.4,
+      "v4_swaps": 26,
+      "v3_swaps": 29,
+      "v2_swaps": 14,
+      "lt_arbs_count": 3,
+      "lt_arbs_net_usd": 0.3
+    }
+  ]
+}
