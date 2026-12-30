@@ -1,0 +1,1853 @@
+{
+  "network": "Ethereum Mainnet",
+  "fills": [
+    {
+      "fill_index": 1,
+      "blk": 26604338,
+      "pre_blk": 26604337,
+      "tx": "0x4e715b6597c4212aad41540fab7259f82b9e39b09559845ca8c127cf61bcdc6a",
+      "side": "BUY_ETH",
+      "router": "0x29c81e5abefb1fd2d58c3e8d74cc690cefdc9848",
+      "router_label": "Permissionless Solver / Router B (First Discoverer)",
+      "mizan_vol_usd": 90.020015,
+      "parent_usdc_max_transfer": 380.556334,
+      "eff_gas_price_gwei": 0.0527,
+      "eff_gas_price_wei": 52702347,
+      "tx_gas_used": 1084447,
+      "mizan_pre": {
+        "sqrtPriceX96": "3022578158452682455515136",
+        "tick": -203490,
+        "liquidity": "14585902857505266",
+        "px_usd": 1455.4454
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2079131751702139083595517787604415",
+        "tick": 203512,
+        "liquidity": "50772731560364544",
+        "px_usd": 1452.0954
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2078753626037549445959391564776859",
+        "tick": 203509,
+        "liquidity": "1189128454810671502",
+        "px_usd": 1452.6237
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3021070106468631614098441",
+        "tick": -203500,
+        "liquidity": "66017094332363494",
+        "px_usd": 1453.9934
+      },
+      "observed_fee_bps": 22.73,
+      "observed_markout_60s_usd": -0.002047,
+      "observed_markout_60s_bps": -0.2274,
+      "p60_v3_1bp": 1451.83,
+      "pool_dETH": 0.0620031,
+      "pool_dUSDC": -90.020015
+    },
+    {
+      "fill_index": 2,
+      "blk": 26604346,
+      "pre_blk": 26604345,
+      "tx": "0x1770bb8dc5dfffc207173eebdb717999949f4917b71b0f557a4f19089b42bbf7",
+      "side": "BUY_ETH",
+      "router": "0x29c81e5abefb1fd2d58c3e8d74cc690cefdc9848",
+      "router_label": "Permissionless Solver / Router B (First Discoverer)",
+      "mizan_vol_usd": 107.911213,
+      "parent_usdc_max_transfer": 736.18865,
+      "eff_gas_price_gwei": 0.0521,
+      "eff_gas_price_wei": 52126420,
+      "tx_gas_used": 1092680,
+      "mizan_pre": {
+        "sqrtPriceX96": "3021999646214855839189133",
+        "tick": -203494,
+        "liquidity": "12145145241125584",
+        "px_usd": 1454.8883
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2080131869140875560541751125663862",
+        "tick": 203522,
+        "liquidity": "50772731560364544",
+        "px_usd": 1450.6994
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2079734769121568343608063530066713",
+        "tick": 203518,
+        "liquidity": "1189128454810671502",
+        "px_usd": 1451.2534
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3019526420082578933224646",
+        "tick": -203510,
+        "liquidity": "66017094332363494",
+        "px_usd": 1452.5079
+      },
+      "observed_fee_bps": 28.27,
+      "observed_markout_60s_usd": -0.112086,
+      "observed_markout_60s_bps": -10.3869,
+      "p60_v3_1bp": 1448.9308,
+      "pool_dETH": 0.07439908,
+      "pool_dUSDC": -107.911213
+    },
+    {
+      "fill_index": 3,
+      "blk": 26616166,
+      "pre_blk": 26616165,
+      "tx": "0x9ac8c0e4f49893d2ba46dc0ac23cf724406f017633e3f4652eaa873cb35f7bdf",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 62.076286,
+      "parent_usdc_max_transfer": 62.076286,
+      "eff_gas_price_gwei": 0.1204,
+      "eff_gas_price_wei": 120428544,
+      "tx_gas_used": 969774,
+      "mizan_pre": {
+        "sqrtPriceX96": "3025558622412107859633866",
+        "tick": -203470,
+        "liquidity": "24549633709787264",
+        "px_usd": 1458.3171
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2073548005193728004765404738840756",
+        "tick": 203458,
+        "liquidity": "51248391522700573",
+        "px_usd": 1459.9265
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2073849415642094400390536177650032",
+        "tick": 203461,
+        "liquidity": "1408852981139869951",
+        "px_usd": 1459.5021
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3027136806803541236245555",
+        "tick": -203460,
+        "liquidity": "66023164872123381",
+        "px_usd": 1459.8389
+      },
+      "observed_fee_bps": 11.45,
+      "observed_markout_60s_usd": -0.019761,
+      "observed_markout_60s_bps": -3.1833,
+      "p60_v3_1bp": 1460.5502,
+      "pool_dETH": -0.04251552,
+      "pool_dUSDC": 62.076286
+    },
+    {
+      "fill_index": 4,
+      "blk": 26616199,
+      "pre_blk": 26616198,
+      "tx": "0x89bac5fefede1c7a44735e2c4906291f6f54487c49509023840a0b98229c46c0",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 15.024451,
+      "parent_usdc_max_transfer": 15.024451,
+      "eff_gas_price_gwei": 0.1121,
+      "eff_gas_price_wei": 112140265,
+      "tx_gas_used": 886566,
+      "mizan_pre": {
+        "sqrtPriceX96": "3025758729621617721328123",
+        "tick": -203469,
+        "liquidity": "24549633709787264",
+        "px_usd": 1458.51
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071678038422116044924741069017761",
+        "tick": 203440,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.5632
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072135636512073635705385319712521",
+        "tick": 203445,
+        "liquidity": "1408864460353256706",
+        "px_usd": 1461.9173
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029592301055785398654737",
+        "tick": -203444,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.2082
+      },
+      "observed_fee_bps": 27.5,
+      "observed_markout_60s_usd": -0.000779,
+      "observed_markout_60s_bps": -0.5182,
+      "p60_v3_1bp": 1462.6312,
+      "pool_dETH": -0.01027274,
+      "pool_dUSDC": 15.024451
+    },
+    {
+      "fill_index": 5,
+      "blk": 26616321,
+      "pre_blk": 26616320,
+      "tx": "0x29aca3e6545cff4aa5a26987d9f943d23de5a7c2a5f490463f92fc89660671b8",
+      "side": "SELL_ETH",
+      "router": "0x0c258a011da68c2be7d48316a9ba06a28a2af6c3",
+      "router_label": "Permissionless Solver / Router D",
+      "mizan_vol_usd": 50.006846,
+      "parent_usdc_max_transfer": 50.006846,
+      "eff_gas_price_gwei": 0.0646,
+      "eff_gas_price_wei": 64600135,
+      "tx_gas_used": 830958,
+      "mizan_pre": {
+        "sqrtPriceX96": "3028585542899030026588239",
+        "tick": -203450,
+        "liquidity": "20557387660999492",
+        "px_usd": 1461.2365
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2072041365665692304614014665323174",
+        "tick": 203444,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.0503
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072326141444278756689113712402723",
+        "tick": 203447,
+        "liquidity": "1408865108384339256",
+        "px_usd": 1461.6485
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029159747511653979004337",
+        "tick": -203447,
+        "liquidity": "66023164872123381",
+        "px_usd": 1461.7907
+      },
+      "observed_fee_bps": 4.47,
+      "observed_markout_60s_usd": -0.005188,
+      "observed_markout_60s_bps": -1.0375,
+      "p60_v3_1bp": 1462.1347,
+      "pool_dETH": -0.03420481,
+      "pool_dUSDC": 50.006846
+    },
+    {
+      "fill_index": 6,
+      "blk": 26616326,
+      "pre_blk": 26616325,
+      "tx": "0x11899ae1048f4adca9e8e4dedca07c20ae37fc5694d322557beaf162b45f5b7e",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 33.081132,
+      "parent_usdc_max_transfer": 33.081132,
+      "eff_gas_price_gwei": 0.0781,
+      "eff_gas_price_wei": 78092842,
+      "tx_gas_used": 468541,
+      "mizan_pre": {
+        "sqrtPriceX96": "3028778183108023215527332",
+        "tick": -203449,
+        "liquidity": "20557387660999492",
+        "px_usd": 1461.4224
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2072041221512879024742814092330783",
+        "tick": 203444,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.0505
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072327533445668735991117752864336",
+        "tick": 203447,
+        "liquidity": "1408865108384339256",
+        "px_usd": 1461.6466
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029291706976025296307929",
+        "tick": -203446,
+        "liquidity": "66023164872123381",
+        "px_usd": 1461.918
+      },
+      "observed_fee_bps": 4.05,
+      "observed_markout_60s_usd": -0.013043,
+      "observed_markout_60s_bps": -3.9427,
+      "p60_v3_1bp": 1462.6525,
+      "pool_dETH": -0.02262614,
+      "pool_dUSDC": 33.081132
+    },
+    {
+      "fill_index": 7,
+      "blk": 26616361,
+      "pre_blk": 26616360,
+      "tx": "0x89225f4bea630a0eca351578caebb474bd282d9eb5fd51ca21dd0bb8d17d0fbd",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 49.800188,
+      "parent_usdc_max_transfer": 49.875,
+      "eff_gas_price_gwei": 0.0985,
+      "eff_gas_price_wei": 98475435,
+      "tx_gas_used": 2165567,
+      "mizan_pre": {
+        "sqrtPriceX96": "3028905626139527690548298",
+        "tick": -203448,
+        "liquidity": "20557387660999492",
+        "px_usd": 1461.5454
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071818960653884537401412160712151",
+        "tick": 203442,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.3642
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072121291255305721242915965641775",
+        "tick": 203445,
+        "liquidity": "1408865108384339256",
+        "px_usd": 1461.9376
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030758001283859341829255",
+        "tick": -203436,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.3336
+      },
+      "observed_fee_bps": 5.17,
+      "observed_markout_60s_usd": -0.001304,
+      "observed_markout_60s_bps": -0.2619,
+      "p60_v3_1bp": 1462.4323,
+      "pool_dETH": -0.03405388,
+      "pool_dUSDC": 49.800188
+    },
+    {
+      "fill_index": 8,
+      "blk": 26616401,
+      "pre_blk": 26616400,
+      "tx": "0x7a785299eee495f6c6eda489d02e346b83b8ae26efddd370f6bdf0b6838defcb",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 61.867887,
+      "parent_usdc_max_transfer": 119.775051,
+      "eff_gas_price_gwei": 0.1072,
+      "eff_gas_price_wei": 107198830,
+      "tx_gas_used": 1047566,
+      "mizan_pre": {
+        "sqrtPriceX96": "3029097456812064267538032",
+        "tick": -203447,
+        "liquidity": "20557387660999492",
+        "px_usd": 1461.7306
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071005279969629909585663369187487",
+        "tick": 203434,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.5136
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071266678793829958250355769737216",
+        "tick": 203436,
+        "liquidity": "1411656484318888956",
+        "px_usd": 1463.1442
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031283032430314848612957",
+        "tick": -203433,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.8407
+      },
+      "observed_fee_bps": 15.39,
+      "observed_markout_60s_usd": 0.016876,
+      "observed_markout_60s_bps": 2.7278,
+      "p60_v3_1bp": 1463.6993,
+      "pool_dETH": -0.04225664,
+      "pool_dUSDC": 61.867887
+    },
+    {
+      "fill_index": 9,
+      "blk": 26616491,
+      "pre_blk": 26616490,
+      "tx": "0x1bedce4c23fbb1b75f66362e98171b7d823c718910e3d34b67170300e804f298",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 122.941745,
+      "parent_usdc_max_transfer": 486.55,
+      "eff_gas_price_gwei": 0.0824,
+      "eff_gas_price_wei": 82409118,
+      "tx_gas_used": 821328,
+      "mizan_pre": {
+        "sqrtPriceX96": "3029335528661311984421273",
+        "tick": -203446,
+        "liquidity": "20557387660999492",
+        "px_usd": 1461.9603
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070697856010834555509302184153418",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9482
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071187069844449736624759316513641",
+        "tick": 203436,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.2567
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031469593234251809981248",
+        "tick": -203431,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0209
+      },
+      "observed_fee_bps": 15.4,
+      "observed_markout_60s_usd": 0.054341,
+      "observed_markout_60s_bps": 4.4201,
+      "p60_v3_1bp": 1463.7966,
+      "pool_dETH": -0.08395115,
+      "pool_dUSDC": 122.941745
+    },
+    {
+      "fill_index": 10,
+      "blk": 26616806,
+      "pre_blk": 26616805,
+      "tx": "0xad46f6cfce199cb6e85156a159c733fee63061c9e0f9bf2c07756d89d973aad8",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 367.791807,
+      "parent_usdc_max_transfer": 5097.211708,
+      "eff_gas_price_gwei": 0.0695,
+      "eff_gas_price_wei": 69493145,
+      "tx_gas_used": 3054270,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071541192744107566067187086958677",
+        "tick": 203439,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.7564
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071366427568127856672327162640302",
+        "tick": 203437,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.0033
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031304525216974249182085",
+        "tick": -203433,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.8614
+      },
+      "observed_fee_bps": 12.69,
+      "observed_markout_60s_usd": 0.240742,
+      "observed_markout_60s_bps": 6.5456,
+      "p60_v3_1bp": 1462.6427,
+      "pool_dETH": 0.25162164,
+      "pool_dUSDC": -367.791807
+    },
+    {
+      "fill_index": 11,
+      "blk": 26617292,
+      "pre_blk": 26617291,
+      "tx": "0x2c6dfa493ba3cf92a8ed59bb784f73e62087d9ef36056250e9b76024d4f252d5",
+      "side": "SELL_ETH",
+      "router": "0x912a549c34f445af21299ac940c9e76d03f3404c",
+      "router_label": "Permissionless Solver / Router E",
+      "mizan_vol_usd": 23.125,
+      "parent_usdc_max_transfer": 185.0,
+      "eff_gas_price_gwei": 0.0502,
+      "eff_gas_price_wei": 50217709,
+      "tx_gas_used": 715047,
+      "mizan_pre": {
+        "sqrtPriceX96": "3036166099482484997927897",
+        "tick": -203400,
+        "liquidity": "23242830982618496",
+        "px_usd": 1468.5606
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2067327355089421575881996307121774",
+        "tick": 203398,
+        "liquidity": "51248391522700573",
+        "px_usd": 1468.7256
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2067704691149200874400332908366286",
+        "tick": 203402,
+        "liquidity": "1411920170379349355",
+        "px_usd": 1468.1896
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3036089917980365082091269",
+        "tick": -203401,
+        "liquidity": "66023165330331335",
+        "px_usd": 1468.487
+      },
+      "observed_fee_bps": 13.87,
+      "observed_markout_60s_usd": 0.030064,
+      "observed_markout_60s_bps": 13.0009,
+      "p60_v3_1bp": 1468.7266,
+      "pool_dETH": -0.01572446,
+      "pool_dUSDC": 23.125
+    },
+    {
+      "fill_index": 12,
+      "blk": 26617548,
+      "pre_blk": 26617547,
+      "tx": "0x02e481f9ad04c6b1245ce1de131be351d748c0dbbd132b435f1cf0e5de8094d1",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 94.100137,
+      "parent_usdc_max_transfer": 94.100137,
+      "eff_gas_price_gwei": 0.0661,
+      "eff_gas_price_wei": 66134771,
+      "tx_gas_used": 304978,
+      "mizan_pre": {
+        "sqrtPriceX96": "3024046296828822061683889",
+        "tick": -203480,
+        "liquidity": "21955324835690120",
+        "px_usd": 1456.8596
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2075234206089034744854886558706277",
+        "tick": 203475,
+        "liquidity": "51246185210099024",
+        "px_usd": 1457.5549
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2075631634885375776481115285487616",
+        "tick": 203479,
+        "liquidity": "1409115595178189670",
+        "px_usd": 1456.9968
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3024296264291227497511700",
+        "tick": -203479,
+        "liquidity": "66023164872123381",
+        "px_usd": 1457.1005
+      },
+      "observed_fee_bps": 4.73,
+      "observed_markout_60s_usd": 0.03468,
+      "observed_markout_60s_bps": 3.6855,
+      "p60_v3_1bp": 1457.1754,
+      "pool_dETH": -0.06455328,
+      "pool_dUSDC": 94.100137
+    },
+    {
+      "fill_index": 13,
+      "blk": 26617572,
+      "pre_blk": 26617571,
+      "tx": "0x17d05673475185ddf07c89fa5ddab1191106ea502157d45eeb8db4533aa31cd1",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 41.0685,
+      "parent_usdc_max_transfer": 50.0,
+      "eff_gas_price_gwei": 0.1019,
+      "eff_gas_price_wei": 101866721,
+      "tx_gas_used": 1029142,
+      "mizan_pre": {
+        "sqrtPriceX96": "3024385706724011744727320",
+        "tick": -203478,
+        "liquidity": "21955324835690120",
+        "px_usd": 1457.1867
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2075195868273957305131298755599420",
+        "tick": 203474,
+        "liquidity": "51246185210099024",
+        "px_usd": 1457.6088
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2075571582023742162776975616509739",
+        "tick": 203478,
+        "liquidity": "1409115595178189670",
+        "px_usd": 1457.0811
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3024684177601353000471964",
+        "tick": -203476,
+        "liquidity": "66023164872123381",
+        "px_usd": 1457.4743
+      },
+      "observed_fee_bps": 2.56,
+      "observed_markout_60s_usd": -0.025807,
+      "observed_markout_60s_bps": -6.2839,
+      "p60_v3_1bp": 1458.5472,
+      "pool_dETH": -0.02817482,
+      "pool_dUSDC": 41.0685
+    },
+    {
+      "fill_index": 14,
+      "blk": 26618697,
+      "pre_blk": 26618696,
+      "tx": "0x19aa56dd1fea23445145f4f82333766c65b7f3f6e680f0a263e7c83b0a090bb9",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 2.4e-05,
+      "parent_usdc_max_transfer": 0.001476,
+      "eff_gas_price_gwei": 0.0925,
+      "eff_gas_price_wei": 92452111,
+      "tx_gas_used": 1952222,
+      "mizan_pre": {
+        "sqrtPriceX96": "3039917099459849274523648",
+        "tick": -203376,
+        "liquidity": "25205994735331980",
+        "px_usd": 1472.1915
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2064874060578570693586501414002262",
+        "tick": 203375,
+        "liquidity": "51252918264910262",
+        "px_usd": 1472.2177
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2064777621464030020801191366046552",
+        "tick": 203374,
+        "liquidity": "1410219042202105177",
+        "px_usd": 1472.3552
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3041460744690286763873641",
+        "tick": -203366,
+        "liquidity": "66023247687486599",
+        "px_usd": 1473.687
+      },
+      "observed_fee_bps": 10.05,
+      "observed_markout_60s_usd": 1e-06,
+      "observed_markout_60s_bps": 403.8634,
+      "p60_v3_1bp": 1472.7664,
+      "pool_dETH": 2e-08,
+      "pool_dUSDC": -2.4e-05
+    },
+    {
+      "fill_index": 15,
+      "blk": 26618770,
+      "pre_blk": 26618769,
+      "tx": "0x52c45a8afffafd4366a2ab823dd88ec099b2daeac49df8ce871f205e1ef1b836",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 53.516263,
+      "parent_usdc_max_transfer": 53.516263,
+      "eff_gas_price_gwei": 0.0566,
+      "eff_gas_price_wei": 56555547,
+      "tx_gas_used": 492675,
+      "mizan_pre": {
+        "sqrtPriceX96": "3039917099381474667121213",
+        "tick": -203376,
+        "liquidity": "25205994735331980",
+        "px_usd": 1472.1915
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2065645311296290533726414448786408",
+        "tick": 203382,
+        "liquidity": "51252918264910262",
+        "px_usd": 1471.1185
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2065296191552581040641473459853987",
+        "tick": 203379,
+        "liquidity": "1410875543406241773",
+        "px_usd": 1471.6159
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3040303052877052997968968",
+        "tick": -203373,
+        "liquidity": "66023247687486599",
+        "px_usd": 1472.5654
+      },
+      "observed_fee_bps": 5.7,
+      "observed_markout_60s_usd": -0.027504,
+      "observed_markout_60s_bps": -5.1394,
+      "p60_v3_1bp": 1470.5148,
+      "pool_dETH": 0.03637417,
+      "pool_dUSDC": -53.516263
+    },
+    {
+      "fill_index": 16,
+      "blk": 26618798,
+      "pre_blk": 26618797,
+      "tx": "0x97bd971f4814be004c52be2cc1a140b5877ccf7067163817e3f6b29c042a709e",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 27.028776,
+      "parent_usdc_max_transfer": 27.028776,
+      "eff_gas_price_gwei": 0.0577,
+      "eff_gas_price_wei": 57686045,
+      "tx_gas_used": 485282,
+      "mizan_pre": {
+        "sqrtPriceX96": "3039748885619445847204782",
+        "tick": -203377,
+        "liquidity": "25205994735331980",
+        "px_usd": 1472.0286
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2066412487224495326489286829001977",
+        "tick": 203390,
+        "liquidity": "51252112857323456",
+        "px_usd": 1470.0264
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2066070961899106269313472309102262",
+        "tick": 203386,
+        "liquidity": "1409628335859905068",
+        "px_usd": 1470.5124
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3039156539453089290307081",
+        "tick": -203381,
+        "liquidity": "66023247687486599",
+        "px_usd": 1471.455
+      },
+      "observed_fee_bps": 12.18,
+      "observed_markout_60s_usd": 0.012347,
+      "observed_markout_60s_bps": 4.5679,
+      "p60_v3_1bp": 1470.8661,
+      "pool_dETH": 0.01838449,
+      "pool_dUSDC": -27.028776
+    },
+    {
+      "fill_index": 17,
+      "blk": 26619040,
+      "pre_blk": 26619039,
+      "tx": "0x9e2ed2462a578e24f2ec365ae7e3b869ffffb167fd108a14c4b1bed9e9c86e14",
+      "side": "SELL_ETH",
+      "router": "0x939e398d2c31b0757d009222de99c6e461d3de15",
+      "router_label": "Permissionless Solver / Router C",
+      "mizan_vol_usd": 98.327209,
+      "parent_usdc_max_transfer": 98.327209,
+      "eff_gas_price_gwei": 0.0803,
+      "eff_gas_price_wei": 80309930,
+      "tx_gas_used": 857398,
+      "mizan_pre": {
+        "sqrtPriceX96": "3037684486179199606595632",
+        "tick": -203390,
+        "liquidity": "19153169534577828",
+        "px_usd": 1470.0299
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2063835495292061176257225010359351",
+        "tick": 203365,
+        "liquidity": "51252918264910262",
+        "px_usd": 1473.6998
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2064125452943411648479615725264297",
+        "tick": 203367,
+        "liquidity": "1410935811935077369",
+        "px_usd": 1473.2858
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3041612937985249486544749",
+        "tick": -203365,
+        "liquidity": "66023247687486599",
+        "px_usd": 1473.8345
+      },
+      "observed_fee_bps": 26.7,
+      "observed_markout_60s_usd": -0.030419,
+      "observed_markout_60s_bps": -3.0937,
+      "p60_v3_1bp": 1474.6183,
+      "pool_dETH": -0.0667004,
+      "pool_dUSDC": 98.327209
+    },
+    {
+      "fill_index": 18,
+      "blk": 26619075,
+      "pre_blk": 26619074,
+      "tx": "0x580eb8c09a640ea8c657198ac7835ae0c96b971aa5c231e4aead8a9a67b37fea",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 0.009896,
+      "parent_usdc_max_transfer": 0.157163,
+      "eff_gas_price_gwei": 0.0668,
+      "eff_gas_price_wei": 66763873,
+      "tx_gas_used": 659297,
+      "mizan_pre": {
+        "sqrtPriceX96": "3038090136220242788392922",
+        "tick": -203388,
+        "liquidity": "19153169534577828",
+        "px_usd": 1470.4225
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2063613369961294020432142026998862",
+        "tick": 203362,
+        "liquidity": "51252918264910262",
+        "px_usd": 1474.017
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2063895819786365034553375143430055",
+        "tick": 203365,
+        "liquidity": "1410935811935077369",
+        "px_usd": 1473.6136
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3042449420507498829858358",
+        "tick": -203359,
+        "liquidity": "66023247687486599",
+        "px_usd": 1474.6453
+      },
+      "observed_fee_bps": 30.35,
+      "observed_markout_60s_usd": 8e-06,
+      "observed_markout_60s_bps": 7.9312,
+      "p60_v3_1bp": 1473.8733,
+      "pool_dETH": -6.71e-06,
+      "pool_dUSDC": 0.009896
+    },
+    {
+      "fill_index": 19,
+      "blk": 26619168,
+      "pre_blk": 26619167,
+      "tx": "0xc24ff88d0978629683e86416925b7931ab5d109435d3395b5af0045a1cc2611d",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 1.270715,
+      "parent_usdc_max_transfer": 53.793404,
+      "eff_gas_price_gwei": 2.069,
+      "eff_gas_price_wei": 2069005296,
+      "tx_gas_used": 981499,
+      "mizan_pre": {
+        "sqrtPriceX96": "3056481829879187595329536",
+        "tick": -203267,
+        "liquidity": "21395132225276556",
+        "px_usd": 1488.2794
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2054684880225974945644379114290301",
+        "tick": 203276,
+        "liquidity": "51967792247141003",
+        "px_usd": 1486.8553
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2054445185120836123652745665130049",
+        "tick": 203273,
+        "liquidity": "775984570292012268",
+        "px_usd": 1487.2023
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3055667037872522762174352",
+        "tick": -203272,
+        "liquidity": "66024048778868164",
+        "px_usd": 1487.486
+      },
+      "observed_fee_bps": 10.18,
+      "observed_markout_60s_usd": 0.002691,
+      "observed_markout_60s_bps": 21.1794,
+      "p60_v3_1bp": 1486.6435,
+      "pool_dETH": -0.00085294,
+      "pool_dUSDC": 1.270715
+    },
+    {
+      "fill_index": 20,
+      "blk": 26620016,
+      "pre_blk": 26620015,
+      "tx": "0xba9412bc2e0533fe60d804da0a40fc3fb91b94f3c0557d890e9bfd1c1e886ca7",
+      "side": "SELL_ETH",
+      "router": "0xa2e9b98f68bca4eea313749ce20829fb39591ae2",
+      "router_label": "Permissionless Solver / Router F",
+      "mizan_vol_usd": 18.548606,
+      "parent_usdc_max_transfer": 0.0,
+      "eff_gas_price_gwei": 0.0554,
+      "eff_gas_price_wei": 55359973,
+      "tx_gas_used": 361109,
+      "mizan_pre": {
+        "sqrtPriceX96": "3056486530663096198629588",
+        "tick": -203267,
+        "liquidity": "21395132225276556",
+        "px_usd": 1488.284
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2051337686086481434895002148846234",
+        "tick": 203243,
+        "liquidity": "52190610246023092",
+        "px_usd": 1491.7115
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2051539716561122662436926631042897",
+        "tick": 203245,
+        "liquidity": "1435121937764153590",
+        "px_usd": 1491.4178
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3060797604913145994107791",
+        "tick": -203239,
+        "liquidity": "66024048778868164",
+        "px_usd": 1492.4853
+      },
+      "observed_fee_bps": 25.51,
+      "observed_markout_60s_usd": 0.004509,
+      "observed_markout_60s_bps": 2.4307,
+      "p60_v3_1bp": 1491.7611,
+      "pool_dETH": -0.01243101,
+      "pool_dUSDC": 18.548606
+    },
+    {
+      "fill_index": 21,
+      "blk": 26620207,
+      "pre_blk": 26620206,
+      "tx": "0xfa2f7f793cde01ca8cbd50de3207e3d1bf70f79bfdfb1c48e77e5150d153c620",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 74.360603,
+      "parent_usdc_max_transfer": 74.360603,
+      "eff_gas_price_gwei": 0.0674,
+      "eff_gas_price_wei": 67392631,
+      "tx_gas_used": 417990,
+      "mizan_pre": {
+        "sqrtPriceX96": "3056555042651568766305736",
+        "tick": -203267,
+        "liquidity": "21395132225276556",
+        "px_usd": 1488.3507
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2054230178197710542117360565594286",
+        "tick": 203271,
+        "liquidity": "51967792247141003",
+        "px_usd": 1487.5136
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2054243541429930147230347779816541",
+        "tick": 203271,
+        "liquidity": "1434210448570335971",
+        "px_usd": 1487.4943
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3056265531105050911729677",
+        "tick": -203269,
+        "liquidity": "66024048778868164",
+        "px_usd": 1488.0688
+      },
+      "observed_fee_bps": 6.75,
+      "observed_markout_60s_usd": 0.014463,
+      "observed_markout_60s_bps": 1.945,
+      "p60_v3_1bp": 1487.5013,
+      "pool_dETH": 0.05,
+      "pool_dUSDC": -74.360603
+    },
+    {
+      "fill_index": 22,
+      "blk": 26620259,
+      "pre_blk": 26620258,
+      "tx": "0xa55918e2582d96eb49f37a0f46a435b9182b8a4f8013c829150781b8dd393b70",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 31.918554,
+      "parent_usdc_max_transfer": 31.918554,
+      "eff_gas_price_gwei": 1.0546,
+      "eff_gas_price_wei": 1054647016,
+      "tx_gas_used": 486681,
+      "mizan_pre": {
+        "sqrtPriceX96": "3056279678428969037773457",
+        "tick": -203268,
+        "liquidity": "21395132225276556",
+        "px_usd": 1488.0825
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2055023854027902660797018521394369",
+        "tick": 203279,
+        "liquidity": "51967792247141003",
+        "px_usd": 1486.3649
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2054867418317544199807547354935516",
+        "tick": 203277,
+        "liquidity": "1434204555965014177",
+        "px_usd": 1486.5912
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3055633965271900456229159",
+        "tick": -203273,
+        "liquidity": "66024048778868164",
+        "px_usd": 1487.4538
+      },
+      "observed_fee_bps": 10.14,
+      "observed_markout_60s_usd": -0.005334,
+      "observed_markout_60s_bps": -1.6712,
+      "p60_v3_1bp": 1486.2677,
+      "pool_dETH": 0.02147205,
+      "pool_dUSDC": -31.918554
+    },
+    {
+      "fill_index": 23,
+      "blk": 26620583,
+      "pre_blk": 26620582,
+      "tx": "0x6833d790c485b35ea25402fdce874acff0f61365a5e1abf47a7b27fedca753d9",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 1.02502,
+      "parent_usdc_max_transfer": 1.02502,
+      "eff_gas_price_gwei": 0.6589,
+      "eff_gas_price_wei": 658901048,
+      "tx_gas_used": 477662,
+      "mizan_pre": {
+        "sqrtPriceX96": "3056161481054887497422716",
+        "tick": -203269,
+        "liquidity": "21395132225276556",
+        "px_usd": 1487.9674
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2055470482481522441115430515691281",
+        "tick": 203283,
+        "liquidity": "51967792247141003",
+        "px_usd": 1485.719
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2054677412686913515763391106111984",
+        "tick": 203276,
+        "liquidity": "1434204555965014177",
+        "px_usd": 1486.8661
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3055890801173641125760892",
+        "tick": -203271,
+        "liquidity": "66024048778868164",
+        "px_usd": 1487.7039
+      },
+      "observed_fee_bps": 16.32,
+      "observed_markout_60s_usd": 3.7e-05,
+      "observed_markout_60s_bps": 0.3634,
+      "p60_v3_1bp": 1485.5902,
+      "pool_dETH": 0.00069,
+      "pool_dUSDC": -1.02502
+    },
+    {
+      "fill_index": 24,
+      "blk": 26620661,
+      "pre_blk": 26620660,
+      "tx": "0x1afa3eddc2b92a686aca287b2d408385fe56059ef1102a7aa4d771bfb61a0526",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 54.530187,
+      "parent_usdc_max_transfer": 54.530187,
+      "eff_gas_price_gwei": 0.1214,
+      "eff_gas_price_wei": 121386364,
+      "tx_gas_used": 895618,
+      "mizan_pre": {
+        "sqrtPriceX96": "3047750509402502188761088",
+        "tick": -203324,
+        "liquidity": "13286384678556414",
+        "px_usd": 1479.7885
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2057783604603635862927607072709808",
+        "tick": 203306,
+        "liquidity": "51967792247141003",
+        "px_usd": 1482.3807
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2058102998506184459928402400095015",
+        "tick": 203309,
+        "liquidity": "1428937749630089374",
+        "px_usd": 1481.9207
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3050393582662934994912103",
+        "tick": -203307,
+        "liquidity": "66023852086186933",
+        "px_usd": 1482.3563
+      },
+      "observed_fee_bps": 15.94,
+      "observed_markout_60s_usd": 0.021038,
+      "observed_markout_60s_bps": 3.8581,
+      "p60_v3_1bp": 1481.7371,
+      "pool_dETH": -0.03678733,
+      "pool_dUSDC": 54.530187
+    },
+    {
+      "fill_index": 25,
+      "blk": 26620675,
+      "pre_blk": 26620674,
+      "tx": "0x74be5a8a40a1bb190fd6505e07a3e41fdba556acb6ff2e15c5776e8ea9ef10de",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 55.354901,
+      "parent_usdc_max_transfer": 197.696083,
+      "eff_gas_price_gwei": 0.1193,
+      "eff_gas_price_wei": 119309294,
+      "tx_gas_used": 1416092,
+      "mizan_pre": {
+        "sqrtPriceX96": "3048075160536093770232819",
+        "tick": -203322,
+        "liquidity": "13286384678556414",
+        "px_usd": 1480.1038
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2057322114620852406205826910913943",
+        "tick": 203301,
+        "liquidity": "51967792247141003",
+        "px_usd": 1483.0459
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2057604397869759191952115793007836",
+        "tick": 203304,
+        "liquidity": "1428937749630089374",
+        "px_usd": 1482.639
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3051098324458635837991709",
+        "tick": -203302,
+        "liquidity": "66023852086186933",
+        "px_usd": 1483.0413
+      },
+      "observed_fee_bps": 21.6,
+      "observed_markout_60s_usd": -0.0065,
+      "observed_markout_60s_bps": -1.1742,
+      "p60_v3_1bp": 1483.6421,
+      "pool_dETH": -0.03731452,
+      "pool_dUSDC": 55.354901
+    },
+    {
+      "fill_index": 26,
+      "blk": 26620747,
+      "pre_blk": 26620746,
+      "tx": "0xea42dca7bdec2c16ca67769c5c0e4319d71295d5d59aa41bf23c9ed68fcbf6f1",
+      "side": "BUY_ETH",
+      "router": "0x000000eea9ab5794e64420e129d72bb8d196d08b",
+      "router_label": "Vanity MEV / Aggregator Router",
+      "mizan_vol_usd": 112.163392,
+      "parent_usdc_max_transfer": 268.506463,
+      "eff_gas_price_gwei": 0.0692,
+      "eff_gas_price_wei": 69169589,
+      "tx_gas_used": 1112809,
+      "mizan_pre": {
+        "sqrtPriceX96": "3048403161165107366754670",
+        "tick": -203320,
+        "liquidity": "13552109729002526",
+        "px_usd": 1480.4224
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061208777055543443189763474921492",
+        "tick": 203339,
+        "liquidity": "51513246799375007",
+        "px_usd": 1477.4582
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2060852783351926042761873733856083",
+        "tick": 203336,
+        "liquidity": "1426928215215637113",
+        "px_usd": 1477.9687
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046825793587912660009616",
+        "tick": -203330,
+        "liquidity": "66023247687486599",
+        "px_usd": 1478.8907
+      },
+      "observed_fee_bps": 18.57,
+      "observed_markout_60s_usd": -0.006066,
+      "observed_markout_60s_bps": -0.5408,
+      "p60_v3_1bp": 1477.2704,
+      "pool_dETH": 0.075922,
+      "pool_dUSDC": -112.163392
+    },
+    {
+      "fill_index": 27,
+      "blk": 26620749,
+      "pre_blk": 26620748,
+      "tx": "0x5fc26ae2c06b07c584f4d545e5b1d88aafc1b70e9ccb72ef2c701b0fe1a653bb",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 35.790157,
+      "parent_usdc_max_transfer": 3971.370309,
+      "eff_gas_price_gwei": 0.1682,
+      "eff_gas_price_wei": 168198979,
+      "tx_gas_used": 1032701,
+      "mizan_pre": {
+        "sqrtPriceX96": "3047735692295549643898128",
+        "tick": -203324,
+        "liquidity": "13286384678556414",
+        "px_usd": 1479.7741
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2062205618967377737936153510205509",
+        "tick": 203349,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.0302
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061793095334731304894654526427391",
+        "tick": 203345,
+        "liquidity": "1429821260063174025",
+        "px_usd": 1476.6209
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3045312705028788936658614",
+        "tick": -203340,
+        "liquidity": "66023247687486599",
+        "px_usd": 1477.4222
+      },
+      "observed_fee_bps": 23.72,
+      "observed_markout_60s_usd": 0.021801,
+      "observed_markout_60s_bps": 6.0913,
+      "p60_v3_1bp": 1477.0599,
+      "pool_dETH": 0.02424543,
+      "pool_dUSDC": -35.790157
+    },
+    {
+      "fill_index": 28,
+      "blk": 26623184,
+      "pre_blk": 26623183,
+      "tx": "0x526165a37b986c1e5ee128ed9b164991d040dedeeed1468423197b55501ccf48",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 270.269815,
+      "parent_usdc_max_transfer": 10000.0,
+      "eff_gas_price_gwei": 2.0958,
+      "eff_gas_price_wei": 2095835737,
+      "tx_gas_used": 1321616,
+      "mizan_pre": {
+        "sqrtPriceX96": "3042244203859739321947157",
+        "tick": -203360,
+        "liquidity": "20579146254454528",
+        "px_usd": 1474.4464
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2060587962538751112251288332306518",
+        "tick": 203333,
+        "liquidity": "51513246799375007",
+        "px_usd": 1478.3486
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2060943571584138001050749414548291",
+        "tick": 203337,
+        "liquidity": "1444362819311816920",
+        "px_usd": 1477.8385
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046518061564559466154373",
+        "tick": -203332,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.592
+      },
+      "observed_fee_bps": 32.61,
+      "observed_markout_60s_usd": 0.271996,
+      "observed_markout_60s_bps": 10.0639,
+      "p60_v3_1bp": 1478.2853,
+      "pool_dETH": -0.18264256,
+      "pool_dUSDC": 270.269815
+    },
+    {
+      "fill_index": 29,
+      "blk": 26623257,
+      "pre_blk": 26623256,
+      "tx": "0xb5299fb3acc6f825de08d36b5d015c67db1bb644a351fe9c85f90de456bd0899",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 109.219527,
+      "parent_usdc_max_transfer": 109.219527,
+      "eff_gas_price_gwei": 0.0902,
+      "eff_gas_price_wei": 90177705,
+      "tx_gas_used": 560744,
+      "mizan_pre": {
+        "sqrtPriceX96": "3046810765845642753612279",
+        "tick": -203331,
+        "liquidity": "20174712945699456",
+        "px_usd": 1478.8761
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2060409910253833975806656081122325",
+        "tick": 203331,
+        "liquidity": "51513246799375007",
+        "px_usd": 1478.6041
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2060692970095444340890327907457878",
+        "tick": 203334,
+        "liquidity": "1444829264305506201",
+        "px_usd": 1478.1979
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046851382631671403977829",
+        "tick": -203330,
+        "liquidity": "63993881230806911",
+        "px_usd": 1478.9155
+      },
+      "observed_fee_bps": 0.5,
+      "observed_markout_60s_usd": -0.005399,
+      "observed_markout_60s_bps": -0.4943,
+      "p60_v3_1bp": 1478.5209,
+      "pool_dETH": 0.07386715,
+      "pool_dUSDC": -109.219527
+    },
+    {
+      "fill_index": 30,
+      "blk": 26623294,
+      "pre_blk": 26623293,
+      "tx": "0xff36eaa1175e5dd8cb19e75e12eaa9c5c5ba6684db397c38ae1d12f6a5f951a2",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 105.876512,
+      "parent_usdc_max_transfer": 637.192333,
+      "eff_gas_price_gwei": 0.1205,
+      "eff_gas_price_wei": 120490831,
+      "tx_gas_used": 1023765,
+      "mizan_pre": {
+        "sqrtPriceX96": "3046381849581608057740773",
+        "tick": -203333,
+        "liquidity": "20174712945699456",
+        "px_usd": 1478.4598
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061701878977280242007254146712144",
+        "tick": 203344,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.7515
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061489247294351114009793985660987",
+        "tick": 203342,
+        "liquidity": "1447722309153043113",
+        "px_usd": 1477.0562
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3045980235692510345871020",
+        "tick": -203336,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.07
+      },
+      "observed_fee_bps": 13.4,
+      "observed_markout_60s_usd": 0.047344,
+      "observed_markout_60s_bps": 4.4717,
+      "p60_v3_1bp": 1476.9372,
+      "pool_dETH": 0.07171859,
+      "pool_dUSDC": -105.876512
+    },
+    {
+      "fill_index": 31,
+      "blk": 26623294,
+      "pre_blk": 26623293,
+      "tx": "0x12520097a00140b97a12c3d433698a8192717db5808a825b0a1281ce548ccf7b",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 19.354731,
+      "parent_usdc_max_transfer": 25.339978,
+      "eff_gas_price_gwei": 0.0707,
+      "eff_gas_price_wei": 70655831,
+      "tx_gas_used": 583209,
+      "mizan_pre": {
+        "sqrtPriceX96": "3046381849581608057740773",
+        "tick": -203333,
+        "liquidity": "20174712945699456",
+        "px_usd": 1478.4598
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061701878977280242007254146712144",
+        "tick": 203344,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.7515
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061489247294351114009793985660987",
+        "tick": 203342,
+        "liquidity": "1447722309153043113",
+        "px_usd": 1477.0562
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3045980235692510345871020",
+        "tick": -203336,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.07
+      },
+      "observed_fee_bps": 11.04,
+      "observed_markout_60s_usd": 0.007207,
+      "observed_markout_60s_bps": 3.7234,
+      "p60_v3_1bp": 1476.9372,
+      "pool_dETH": 0.01310952,
+      "pool_dUSDC": -19.354731
+    },
+    {
+      "fill_index": 32,
+      "blk": 26623321,
+      "pre_blk": 26623320,
+      "tx": "0xa5b10ff2c2a9adbb8e243a95f0d1bfd23221a3ab4ac9f7f17e2f4818b07487fd",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 68.507033,
+      "parent_usdc_max_transfer": 345.942112,
+      "eff_gas_price_gwei": 0.0622,
+      "eff_gas_price_wei": 62154199,
+      "tx_gas_used": 579618,
+      "mizan_pre": {
+        "sqrtPriceX96": "3045890053666923214516384",
+        "tick": -203337,
+        "liquidity": "20174712945699456",
+        "px_usd": 1477.9825
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061696308218280722441033040369515",
+        "tick": 203344,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.7595
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2062113269895549785256647377939403",
+        "tick": 203348,
+        "liquidity": "1447722309153043113",
+        "px_usd": 1476.1624
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3044769539665690182645255",
+        "tick": -203344,
+        "liquidity": "62360993371450860",
+        "px_usd": 1476.8952
+      },
+      "observed_fee_bps": 15.67,
+      "observed_markout_60s_usd": 0.04283,
+      "observed_markout_60s_bps": 6.2519,
+      "p60_v3_1bp": 1476.4586,
+      "pool_dETH": 0.04642857,
+      "pool_dUSDC": -68.507033
+    },
+    {
+      "fill_index": 33,
+      "blk": 26623785,
+      "pre_blk": 26623784,
+      "tx": "0xe82a174c8d9ab4bddeaa54d104899e57f6f1939d0489f386d4b187523a068069",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 19.382151,
+      "parent_usdc_max_transfer": 19.382151,
+      "eff_gas_price_gwei": 0.4715,
+      "eff_gas_price_wei": 471498200,
+      "tx_gas_used": 697323,
+      "mizan_pre": {
+        "sqrtPriceX96": "3043765630216513386516772",
+        "tick": -203350,
+        "liquidity": "22294372869167828",
+        "px_usd": 1475.9215
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2060461954466743999902520417182076",
+        "tick": 203332,
+        "liquidity": "51513246799375007",
+        "px_usd": 1478.5294
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2060815937937844689319571022094501",
+        "tick": 203335,
+        "liquidity": "1444830908756551867",
+        "px_usd": 1478.0215
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046803760388703994253225",
+        "tick": -203331,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.8693
+      },
+      "observed_fee_bps": 19.15,
+      "observed_markout_60s_usd": 0.007618,
+      "observed_markout_60s_bps": 3.9304,
+      "p60_v3_1bp": 1478.2055,
+      "pool_dETH": -0.01310679,
+      "pool_dUSDC": 19.382151
+    },
+    {
+      "fill_index": 34,
+      "blk": 26623811,
+      "pre_blk": 26623810,
+      "tx": "0xdc0ff475e88b228a464f42404e2ceee34487a2ec1d2cffe403e9483f34713867",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 14.491217,
+      "parent_usdc_max_transfer": 14.491217,
+      "eff_gas_price_gwei": 0.1021,
+      "eff_gas_price_wei": 102085136,
+      "tx_gas_used": 761583,
+      "mizan_pre": {
+        "sqrtPriceX96": "3043834377227545734897576",
+        "tick": -203350,
+        "liquidity": "22294372869167828",
+        "px_usd": 1475.9881
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061282037433355312496987248392221",
+        "tick": 203340,
+        "liquidity": "51513246799375007",
+        "px_usd": 1477.3532
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2060858326088539496687996704832140",
+        "tick": 203336,
+        "liquidity": "1444830908756551867",
+        "px_usd": 1477.9607
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046803760388703994253225",
+        "tick": -203331,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.8693
+      },
+      "observed_fee_bps": 12.27,
+      "observed_markout_60s_usd": 0.009787,
+      "observed_markout_60s_bps": 6.7538,
+      "p60_v3_1bp": 1476.8283,
+      "pool_dETH": -0.00980576,
+      "pool_dUSDC": 14.491217
+    },
+    {
+      "fill_index": 35,
+      "blk": 26624094,
+      "pre_blk": 26624093,
+      "tx": "0x4059e4f0a9cddedbbe8089a0a9de7f71988b3dfe04b0dd7cffbe41d90391035d",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 102.564493,
+      "parent_usdc_max_transfer": 148.0,
+      "eff_gas_price_gwei": 0.1576,
+      "eff_gas_price_wei": 157632002,
+      "tx_gas_used": 404096,
+      "mizan_pre": {
+        "sqrtPriceX96": "3043885811898809067296954",
+        "tick": -203350,
+        "liquidity": "22294372869167828",
+        "px_usd": 1476.038
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061586346123014607727558533560307",
+        "tick": 203343,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.9171
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061593872101039017569847496303787",
+        "tick": 203343,
+        "liquidity": "1447932510886456284",
+        "px_usd": 1476.9063
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046593753443740346806308",
+        "tick": -203332,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.6655
+      },
+      "observed_fee_bps": 6.74,
+      "observed_markout_60s_usd": -0.008376,
+      "observed_markout_60s_bps": -0.8167,
+      "p60_v3_1bp": 1477.3309,
+      "pool_dETH": -0.06943121,
+      "pool_dUSDC": 102.564493
+    },
+    {
+      "fill_index": 36,
+      "blk": 26624095,
+      "pre_blk": 26624094,
+      "tx": "0x8fb8fd04f7cfa59ae8e13a2642c25589075384d2f7d9b4e66588b21eb9562822",
+      "side": "SELL_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 37.937461,
+      "parent_usdc_max_transfer": 112.207811,
+      "eff_gas_price_gwei": 0.0582,
+      "eff_gas_price_wei": 58184201,
+      "tx_gas_used": 548741,
+      "mizan_pre": {
+        "sqrtPriceX96": "3044250052660529752981217",
+        "tick": -203347,
+        "liquidity": "22294372869167828",
+        "px_usd": 1476.3913
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2061586346123014607727558533560307",
+        "tick": 203343,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.9171
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061593872101039017569847496303787",
+        "tick": 203343,
+        "liquidity": "1447932510886456284",
+        "px_usd": 1476.9063
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3046593753443740346806308",
+        "tick": -203332,
+        "liquidity": "62360993371450860",
+        "px_usd": 1478.6655
+      },
+      "observed_fee_bps": 6.98,
+      "observed_markout_60s_usd": 0.008589,
+      "observed_markout_60s_bps": 2.264,
+      "p60_v3_1bp": 1477.1534,
+      "pool_dETH": -0.025677,
+      "pool_dUSDC": 37.937461
+    },
+    {
+      "fill_index": 37,
+      "blk": 26624350,
+      "pre_blk": 26624349,
+      "tx": "0x4c16fe1494bd3c2ddd7e0357de757041d920e45565b70c581752055c3dfdac05",
+      "side": "SELL_ETH",
+      "router": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "router_label": "Permissionless Solver / Router A",
+      "mizan_vol_usd": 24.065499,
+      "parent_usdc_max_transfer": 24.065499,
+      "eff_gas_price_gwei": 0.1178,
+      "eff_gas_price_wei": 117789360,
+      "tx_gas_used": 798690,
+      "mizan_pre": {
+        "sqrtPriceX96": "3036080188732693461073920",
+        "tick": -203401,
+        "liquidity": "14420618176099032",
+        "px_usd": 1468.4775
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2064985059524446118295486806882290",
+        "tick": 203376,
+        "liquidity": "51252918264910262",
+        "px_usd": 1472.0594
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2065573477888480164848544909227767",
+        "tick": 203381,
+        "liquidity": "1441951903095823130",
+        "px_usd": 1471.2208
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3039425052913881350930432",
+        "tick": -203379,
+        "liquidity": "62360993371450860",
+        "px_usd": 1471.715
+      },
+      "observed_fee_bps": 24.74,
+      "observed_markout_60s_usd": -0.006285,
+      "observed_markout_60s_bps": -2.6116,
+      "p60_v3_1bp": 1472.5693,
+      "pool_dETH": -0.01634679,
+      "pool_dUSDC": 24.065499
+    },
+    {
+      "fill_index": 38,
+      "blk": 26625386,
+      "pre_blk": 26625385,
+      "tx": "0x962908e1d89f0223a32ea7e8c983afedfd19d12dbcbc6b374333e0fe288a4dd9",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 33.608279,
+      "parent_usdc_max_transfer": 131.933475,
+      "eff_gas_price_gwei": 0.0893,
+      "eff_gas_price_wei": 89285461,
+      "tx_gas_used": 915595,
+      "mizan_pre": {
+        "sqrtPriceX96": "3029679980381540781654016",
+        "tick": -203443,
+        "liquidity": "20608979444255488",
+        "px_usd": 1462.2928
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2073787731584306174256930056379291",
+        "tick": 203461,
+        "liquidity": "51248391522700573",
+        "px_usd": 1459.5889
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2074566204709185729822838761925480",
+        "tick": 203468,
+        "liquidity": "686926999981913027",
+        "px_usd": 1458.4937
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3026965291770062837937802",
+        "tick": -203461,
+        "liquidity": "62383841457912768",
+        "px_usd": 1459.6735
+      },
+      "observed_fee_bps": 26.62,
+      "observed_markout_60s_usd": 0.003936,
+      "observed_markout_60s_bps": 1.171,
+      "p60_v3_1bp": 1458.5088,
+      "pool_dETH": 0.0230456,
+      "pool_dUSDC": -33.608279
+    },
+    {
+      "fill_index": 39,
+      "blk": 26625764,
+      "pre_blk": 26625763,
+      "tx": "0xae6fb0ba4a2e5cbe28ca8de817502b3ff4657b8cd7342f6c926721d013ae8793",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 56.162499,
+      "parent_usdc_max_transfer": 56.162499,
+      "eff_gas_price_gwei": 0.0628,
+      "eff_gas_price_wei": 62754648,
+      "tx_gas_used": 471579,
+      "mizan_pre": {
+        "sqrtPriceX96": "3049564497728575480266752",
+        "tick": -203312,
+        "liquidity": "16183316481285888",
+        "px_usd": 1481.5506
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2062144548203877205993540821683799",
+        "tick": 203348,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.1176
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061722353288135241937388184221657",
+        "tick": 203344,
+        "liquidity": "1442611554794855742",
+        "px_usd": 1476.7222
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3045415289696243536867389",
+        "tick": -203340,
+        "liquidity": "62396899447540531",
+        "px_usd": 1477.5217
+      },
+      "observed_fee_bps": 35.15,
+      "observed_markout_60s_usd": 0.001804,
+      "observed_markout_60s_bps": 0.3213,
+      "p60_v3_1bp": 1476.2572,
+      "pool_dETH": 0.03804507,
+      "pool_dUSDC": -56.162499
+    },
+    {
+      "fill_index": 40,
+      "blk": 26625769,
+      "pre_blk": 26625768,
+      "tx": "0x82f922d99afd6d04cf49bbb4e83adaf0c782f11eeaf5a6abb2a6de9be8436a7f",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 89.191297,
+      "parent_usdc_max_transfer": 154.827517,
+      "eff_gas_price_gwei": 0.1105,
+      "eff_gas_price_wei": 110501451,
+      "tx_gas_used": 456204,
+      "mizan_pre": {
+        "sqrtPriceX96": "3049289544716248655327746",
+        "tick": -203314,
+        "liquidity": "16183316481285888",
+        "px_usd": 1481.2834
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2062047026627315535335209529351079",
+        "tick": 203347,
+        "liquidity": "51374769954006258",
+        "px_usd": 1476.2572
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2061689159823057820943424947809923",
+        "tick": 203344,
+        "liquidity": "1442611554794855742",
+        "px_usd": 1476.7698
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3045430512546808766817681",
+        "tick": -203340,
+        "liquidity": "62396899447540531",
+        "px_usd": 1477.5365
+      },
+      "observed_fee_bps": 37.23,
+      "observed_markout_60s_usd": -0.033425,
+      "observed_markout_60s_bps": -3.7475,
+      "p60_v3_1bp": 1475.0043,
+      "pool_dETH": 0.06044584,
+      "pool_dUSDC": -89.191297
+    },
+    {
+      "fill_index": 41,
+      "blk": 26625793,
+      "pre_blk": 26625792,
+      "tx": "0x3a1d79d0842bf1dadb00f23579693e9bbed67d8c1c3174fd5ac210c6972e8ad5",
+      "side": "BUY_ETH",
+      "router": "0xd2666ef1f105e504034cf87af517a121c59f46f4",
+      "router_label": "0x Protocol MainnetSettler",
+      "mizan_vol_usd": 78.899431,
+      "parent_usdc_max_transfer": 552.429933,
+      "eff_gas_price_gwei": 2.0687,
+      "eff_gas_price_wei": 2068724589,
+      "tx_gas_used": 1086599,
+      "mizan_pre": {
+        "sqrtPriceX96": "3042244203859739321947157",
+        "tick": -203360,
+        "liquidity": "21289347732066700",
+        "px_usd": 1474.4464
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2064061322177936331289688225292314",
+        "tick": 203367,
+        "liquidity": "51252918264910262",
+        "px_usd": 1473.3773
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2064106052998780232857987034148618",
+        "tick": 203367,
+        "liquidity": "1442609964353099711",
+        "px_usd": 1473.3134
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3042330998859727683209584",
+        "tick": -203360,
+        "liquidity": "62396899447540531",
+        "px_usd": 1474.5305
+      },
+      "observed_fee_bps": 9.33,
+      "observed_markout_60s_usd": 0.011304,
+      "observed_markout_60s_bps": 1.4328,
+      "p60_v3_1bp": 1472.7368,
+      "pool_dETH": 0.05358102,
+      "pool_dUSDC": -78.899431
+    },
+    {
+      "fill_index": 42,
+      "blk": 26631466,
+      "pre_blk": 26631465,
+      "tx": "0xf699ff649a5796ed7eb10fac343e81805c738daba3f5cc06dc225e09589dece9",
+      "side": "SELL_ETH",
+      "router": "0x939e398d2c31b0757d009222de99c6e461d3de15",
+      "router_label": "Permissionless Solver / Router C",
+      "mizan_vol_usd": 465.504337,
+      "parent_usdc_max_transfer": 36977.971861,
+      "eff_gas_price_gwei": 0.6742,
+      "eff_gas_price_wei": 674173129,
+      "tx_gas_used": 2162556,
+      "mizan_pre": {
+        "sqrtPriceX96": "2984990063280156390803895",
+        "tick": -203740,
+        "liquidity": "24934036340940964",
+        "px_usd": 1419.4713
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2101656812983613290177603609798237",
+        "tick": 203728,
+        "liquidity": "49968283892678896",
+        "px_usd": 1421.1358
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2101790039756544456266752298142080",
+        "tick": 203729,
+        "liquidity": "377629375274556197",
+        "px_usd": 1420.9556
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "2987337940291861857739607",
+        "tick": -203725,
+        "liquidity": "62819634021814607",
+        "px_usd": 1421.7052
+      },
+      "observed_fee_bps": 17.01,
+      "observed_markout_60s_usd": 0.343092,
+      "observed_markout_60s_bps": 7.3703,
+      "p60_v3_1bp": 1421.5448,
+      "pool_dETH": -0.32722236,
+      "pool_dUSDC": 465.504337
+    }
+  ]
+}
