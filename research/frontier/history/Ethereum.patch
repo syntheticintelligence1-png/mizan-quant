@@ -1,0 +1,290 @@
+--- a/contracts/MizanSplitBookManager.sol
++++ b/contracts/MizanSplitBookManager.sol
+@@ -38,7 +38,6 @@
+ ///      router-native `DYNAMIC_FEE_FLAG` Uniswap v4 (zero `BeforeSwapDelta`, 100% UniversalRouter/Quoter/Tycho)!
+ contract MizanSplitBookManager {
+     uint8 internal constant ACT_UPDATE_DUAL_BOOK = 1;
+-    uint8 internal constant ACT_WITHDRAW_ALL = 2;
+     bytes32 internal constant BID_SALT = bytes32(uint256(1));
+     bytes32 internal constant ASK_SALT = bytes32(uint256(2));
+     bytes32 internal constant DUST_SALT = bytes32(uint256(3));
+@@ -54,19 +53,48 @@
+     address public keeper;
+     bool public paused;
+ 
+-    // Independent Dual-Wall CLOB State (Bid = 100% USDC below seam; Ask = 100% ETH above seam!)
+-    int24 public bidLo;
+-    int24 public bidHi;
+-    uint128 public bidLiq;
+-
+-    int24 public askLo;
+-    int24 public askHi;
+-    uint128 public askLiq;
+-
+-    // Anti-Eviction Liveness Dust Floor (active during Volatility Air-Gap so StateView.getLiquidity > 0 100% of the time!)
+-    int24 public dustLo;
+-    int24 public dustHi;
++    // New deployment only. Each position keeps its original v4 salt.
++    // The first live wall always owns the same word, independent of direction.
++    // The other wall and gap liquidity exist only in the tagged states.
++    uint256 private head;
++    uint256 private second;
+     uint128 public dustLiq;
++    uint256 private constant ASK = 1 << 176;
++    uint256 private constant BOTH = 1 << 177;
++    uint256 private constant GAP = 1 << 178;
++
++    function _wall(int24 lo, int24 hi, uint128 size) private pure returns (uint256) {
++        if (size == 0) return 0;
++        return uint256(size) | (uint256(uint24(lo)) << 128) | (uint256(uint24(hi)) << 152);
++    }
++
++    function _lo(uint256 w) private pure returns (int24) { return int24(uint24(w >> 128)); }
++    function _hi(uint256 w) private pure returns (int24) { return int24(uint24(w >> 152)); }
++    function _bid() private view returns (uint256) { return head & ASK == 0 ? head : 0; }
++    function _ask() private view returns (uint256) {
++        return head & BOTH != 0 ? second : (head & ASK != 0 ? head : 0);
++    }
++
++    function bidLo() public view returns (int24) { return _lo(_bid()); }
++    function bidHi() public view returns (int24) { return _hi(_bid()); }
++    function bidLiq() public view returns (uint128) { return uint128(_bid()); }
++    function askLo() public view returns (int24) { return _lo(_ask()); }
++    function askHi() public view returns (int24) { return _hi(_ask()); }
++    function askLiq() public view returns (uint128) { return uint128(_ask()); }
++    function dustLo() public view returns (int24) { return head & GAP != 0 ? bidHi() : int24(0); }
++    function dustHi() public view returns (int24) { return head & GAP != 0 ? askLo() : int24(0); }
++
++    function _store(uint256 bid, uint256 ask, uint128 gap) private {
++        uint256 old = head;
++        if (gap != 0 || old & GAP != 0) dustLiq = gap;
++        if (bid != 0 && ask != 0) {
++            second = ask;
++            head = bid | BOTH | (gap == 0 ? 0 : GAP);
++        } else {
++            if (old & BOTH != 0) delete second;
++            head = ask == 0 ? bid : ask | ASK;
++        }
++    }
+ 
+     error Unauthorized();
+     error ContractPaused();
+@@ -154,14 +182,14 @@
+     {
+         (currentSqrtP, currentTick) = HOOK.readPoolSlot0(poolId);
+         return (
+-            bidLo,
+-            bidHi,
+-            bidLiq,
+-            askLo,
+-            askHi,
+-            askLiq,
+-            dustLo,
+-            dustHi,
++            bidLo(),
++            bidHi(),
++            bidLiq(),
++            askLo(),
++            askHi(),
++            askLiq(),
++            dustLo(),
++            dustHi(),
+             dustLiq,
+             currentSqrtP,
+             currentTick,
+@@ -193,6 +221,23 @@
+         if (hasAirGap && newDustLiq == 0) revert ZeroLivenessGapForbidden();
+         if (!hasAirGap && newDustLiq > 0) revert InvalidBookConfig();
+ 
++        _checkSeam(seamSqrtP);
++        _runUnlock(
++            abi.encode(
++                ACT_UPDATE_DUAL_BOOK, seamSqrtP, newBidLo, newBidHi, newBidLiq, newAskLo, newAskHi, newAskLiq, newDustLiq
++            )
++        );
++
++        _store(_wall(newBidLo, newBidHi, newBidLiq), _wall(newAskLo, newAskHi, newAskLiq), newDustLiq);
++        _publish(seamSqrtP, modeFlags);
++    }
++
++    function _publish(uint160 root, uint24 mode) private {
++        HOOK.setRebalanceMode(poolId, mode);
++        emit DualBookUpdated(root, bidLo(), bidHi(), bidLiq(), askLo(), askHi(), askLiq(), head & GAP != 0 ? dustLiq : 0);
++    }
++
++    function _checkSeam(uint160 seamSqrtP) private view {
+         // On-chain +/-50 bps 3-pool anchor guard on `seamSqrtP`
+         (uint256 anchorPx1e8, uint8 validAnchors) = HOOK.readAnchorMedianPrice1e8(poolId, true);
+         if (validAnchors > 0 && anchorPx1e8 > 0) {
+@@ -200,38 +245,34 @@
+             uint256 diff = targetPx1e8 > anchorPx1e8 ? (targetPx1e8 - anchorPx1e8) : (anchorPx1e8 - targetPx1e8);
+             if (diff * 200 > anchorPx1e8) revert AnchorDeviationExceeded(targetPx1e8, anchorPx1e8);
+         }
++    }
+ 
+-        _runUnlock(
+-            abi.encode(
+-                ACT_UPDATE_DUAL_BOOK, seamSqrtP, newBidLo, newBidHi, newBidLiq, newAskLo, newAskHi, newAskLiq, newDustLiq
+-            )
+-        );
+-
+-        bidLo = newBidLiq > 0 ? newBidLo : int24(0);
+-        bidHi = newBidLiq > 0 ? newBidHi : int24(0);
+-        bidLiq = newBidLiq;
+-        askLo = newAskLiq > 0 ? newAskLo : int24(0);
+-        askHi = newAskLiq > 0 ? newAskHi : int24(0);
+-        askLiq = newAskLiq;
+-        dustLo = newDustLiq > 0 ? newBidHi : int24(0);
+-        dustHi = newDustLiq > 0 ? newAskLo : int24(0);
+-        dustLiq = newDustLiq;
++    /// @notice Optional bounded single-wall encoding. Use updateDualBook for all other ranges.
++    /// @dev From LSB: root112, liquidity80, lower24 (signed), mode24, ask1, positive width15.
++    function updateCell(uint256 word) external onlyOwnerOrKeeper {
++        if (paused) revert ContractPaused();
++        (uint160 root, int24 lo, int24 hi, uint128 size, bool sell) = _decode(word);
++        if (root == 0 || size == 0 || lo == hi) revert InvalidBookConfig();
++        _checkSeam(root);
++        _runUnlock(abi.encode(word));
++        uint256 wall = _wall(lo, hi, size);
++        _store(sell ? 0 : wall, sell ? wall : 0, 0);
++        _publish(root, uint24(word >> 216));
++    }
+ 
+-        HOOK.setRebalanceMode(poolId, modeFlags);
+-        emit DualBookUpdated(seamSqrtP, bidLo, bidHi, bidLiq, askLo, askHi, askLiq, dustLiq);
++    function _decode(uint256 w) private pure returns (uint160 root, int24 lo, int24 hi, uint128 size, bool sell) {
++        root = uint112(w);
++        size = uint80(w >> 112);
++        lo = int24(uint24(w >> 192));
++        hi = lo + int24(uint24(w >> 241));
++        sell = w & (1 << 240) != 0;
+     }
+ 
+     function withdrawAll(address payable recipient) external onlyOwner {
+         if (recipient == address(0)) revert InvalidBookConfig();
+-        if (bidLiq > 0 || askLiq > 0 || dustLiq > 0) {
+-            _runUnlock(
+-                abi.encode(
+-                    ACT_WITHDRAW_ALL, uint160(0), int24(0), int24(0), uint128(0), int24(0), int24(0), uint128(0), uint128(0)
+-                )
+-            );
+-            bidLo = 0; bidHi = 0; bidLiq = 0;
+-            askLo = 0; askHi = 0; askLiq = 0;
+-            dustLo = 0; dustHi = 0; dustLiq = 0;
++        if (head != 0) {
++            _runUnlock("");
++            _store(0, 0, 0);
+             try HOOK.setRebalanceMode(poolId, 0) {} catch {}
+         }
+         uint256 eBal = address(this).balance;
+@@ -252,55 +293,25 @@
+         assembly ("memory-safe") { ok := tload(TSLOT_LOCK) }
+         if (ok != 1) revert Unauthorized();
+ 
+-        (
+-            uint8 act,
+-            uint160 seamSqrtP,
+-            int24 nBidLo,
+-            int24 nBidHi,
+-            uint128 nBidLiq,
+-            int24 nAskLo,
+-            int24 nAskHi,
+-            uint128 nAskLiq,
+-            uint128 nDustLiq
+-        ) = abi.decode(data, (uint8, uint160, int24, int24, uint128, int24, int24, uint128, uint128));
+-
+         PoolKey memory key = poolKey;
+-        int256 net0;
+-        int256 net1;
+-
+-        // 1. Burn all old walls + dust floor -> pool liquidity across ALL ticks becomes EXACTLY 0 transiently!
+-        if (bidLiq > 0) {
+-            (int256 d, ) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
+-                key, ModifyLiquidityParams(bidLo, bidHi, -int256(uint256(bidLiq)), BID_SALT), ""
+-            );
+-            net0 += int256(int128(d >> 128));
+-            net1 += int256(int128(d));
+-        }
+-        if (askLiq > 0) {
+-            (int256 d, ) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
+-                key, ModifyLiquidityParams(askLo, askHi, -int256(uint256(askLiq)), ASK_SALT), ""
++        (int256 net0, int256 net1) = _burn(key);
++        if (data.length == 32) {
++            (uint160 root, int24 lo, int24 hi, uint128 size, bool sell) = _decode(abi.decode(data, (uint256)));
++            (int256 x, int256 y) = _move(key, root);
++            (int256 d,) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
++                key, ModifyLiquidityParams(lo, hi, int256(uint256(size)), sell ? ASK_SALT : BID_SALT), ""
+             );
+-            net0 += int256(int128(d >> 128));
+-            net1 += int256(int128(d));
+-        }
+-        if (dustLiq > 0) {
+-            (int256 d, ) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
+-                key, ModifyLiquidityParams(dustLo, dustHi, -int256(uint256(dustLiq)), DUST_SALT), ""
+-            );
+-            net0 += int256(int128(d >> 128));
+-            net1 += int256(int128(d));
+-        }
+-
+-        if (act == ACT_UPDATE_DUAL_BOOK) {
+-            // 2. Zero-Cost `slot0` Seam Teleportation while L == 0 everywhere!
+-            (uint160 curSqrtP, ) = HOOK.readPoolSlot0(poolId);
+-            if (seamSqrtP != curSqrtP) {
+-                int256 sd = IPoolManagerSplit(POOL_MANAGER).swap(
+-                    key, SwapParams(seamSqrtP < curSqrtP, -1, seamSqrtP), ""
+-                );
+-                net0 += int256(int128(sd >> 128));
+-                net1 += int256(int128(sd));
+-            }
++            net0 += x + int128(d >> 128);
++            net1 += y + int128(d);
++        } else if (data.length != 0) {
++            (
++                uint8 act, uint160 seamSqrtP, int24 nBidLo, int24 nBidHi, uint128 nBidLiq,
++                int24 nAskLo, int24 nAskHi, uint128 nAskLiq, uint128 nDustLiq
++            ) = abi.decode(data, (uint8, uint160, int24, int24, uint128, int24, int24, uint128, uint128));
++            if (act != ACT_UPDATE_DUAL_BOOK) revert InvalidBookConfig();
++            (int256 x, int256 y) = _move(key, seamSqrtP);
++            net0 += x;
++            net1 += y;
+             // 3. Mint Independent Bid Wall + Ask Wall + Anti-Eviction Liveness Dust Floor `[nBidHi, nAskLo]`!
+             if (nBidLiq > 0) {
+                 (int256 d, ) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
+@@ -330,6 +341,37 @@
+         return "";
+     }
+ 
++    function _move(PoolKey memory key, uint160 root) private returns (int256, int256) {
++        (uint160 cur,) = HOOK.readPoolSlot0(poolId);
++        if (root == cur) return (0, 0);
++        int256 d = IPoolManagerSplit(POOL_MANAGER).swap(key, SwapParams(root < cur, -1, root), "");
++        return (int128(d >> 128), int128(d));
++    }
++
++    function _remove(PoolKey memory key, uint256 w, bytes32 salt) private returns (int256, int256) {
++        (int256 d,) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
++            key, ModifyLiquidityParams(_lo(w), _hi(w), -int256(uint256(uint128(w))), salt), ""
++        );
++        return (int128(d >> 128), int128(d));
++    }
++
++    function _burn(PoolKey memory key) private returns (int256 x, int256 y) {
++        uint256 first = head;
++        if (first == 0) return (0, 0);
++        (x, y) = _remove(key, first, first & ASK != 0 ? ASK_SALT : BID_SALT);
++        if (first & BOTH != 0) {
++            uint256 other = second;
++            (int256 a, int256 b) = _remove(key, other, ASK_SALT);
++            x += a;
++            y += b;
++            if (first & GAP != 0) {
++                (a, b) = _remove(key, _wall(_hi(first), _lo(other), dustLiq), DUST_SALT);
++                x += a;
++                y += b;
++            }
++        }
++    }
++
+     function _settleOrTake(address currency, int256 delta) internal {
+         if (delta < 0) {
+             uint256 owe = uint256(-delta);

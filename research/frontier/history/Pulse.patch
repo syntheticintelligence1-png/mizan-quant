@@ -1,0 +1,628 @@
+--- a/contracts/CellManager.sol
++++ b/contracts/CellManager.sol
+@@ -1,454 +1,197 @@
+ // SPDX-License-Identifier: MIT
+-pragma solidity ^0.8.26;
++pragma solidity 0.8.26;
++import {PoolKey} from "./MizanV2Hook.sol";
++import {MizanDynamicFeeHook} from "./MizanDynamicFeeHook.sol";
++import {IPoolManagerSplit as PM,IERC20Split} from "./MizanSplitBookManager.sol";
+ 
+-import {PoolKey, SwapParams} from "./MizanV2Hook.sol";
+-import {MizanDynamicFeeHook, ModifyLiquidityParams} from "./MizanDynamicFeeHook.sol";
+-import {MizanDynamicMath} from "./libs/MizanDynamicMath.sol";
+-
+-interface IPoolManagerSplit {
+-    function unlock(bytes calldata data) external returns (bytes memory);
+-    function modifyLiquidity(PoolKey memory key, ModifyLiquidityParams memory params, bytes calldata hookData)
+-        external
+-        returns (int256 callerDelta, int256 feesAccrued);
+-    function swap(PoolKey memory key, SwapParams memory params, bytes calldata hookData)
+-        external
+-        returns (int256 swapDelta);
+-    function sync(address currency) external;
+-    function settle() external payable returns (uint256 paid);
+-    function take(address currency, address to, uint256 amount) external;
+-}
+-
+-interface IERC20Split {
+-    function balanceOf(address) external view returns (uint256);
+-}
+-
+-/// @title MizanSplitBookManager
+-/// @notice JUGULAR #6 — WORLD-FIRST "SPLIT-BOOK ZERO-SEAM DUAL-WALL CLOB" INSIDE VANILLA UNISWAP v4:
+-/// @dev Solves concentrated liquidity's structural capital-waste flaw (`L = min(L_eth, L_usdc)`):
+-///   1. Holds TWO independent single-sided 10-tick CLOB walls inside `PoolManager`:
+-///        - **Bid Wall `[bidLo, bidHi]`** (100% USDC, below seam -> utilizes 99.5% of ALL USDC!)
+-///        - **Ask Wall `[askLo, askHi]`** (100% ETH, above seam -> utilizes 99.5% of ALL ETH!)
+-///   2. Uses **Sovereign Zero-Cost `slot0` Seam Teleportation** (`L == 0` 1-wei swap) to snap `slot0`
+-///      straight onto exact tick seam `sqrtPriceAtTick(seamTick)` for `0` ETH + `0` USDC spent!
+-///   3. Achieves **100% capital utilization** (`~$510k` Bid depth + `~$510k` Ask depth = **`$1.02M` combined
+-///      two-sided virtual depth from `$510`** — zero idle assets even at 70/30 inventory skew!)
+-///   4. Supports **Dynamic Volatility Air-Gapping** (`bidHi < askLo`, leaving an empty `L == 0` 10-tick gap
+-///      between Bid Wall and Ask Wall during CEX jump regimes!) — full institutional CLOB quoting
+-///      (independent Bid price, Ask price, Bid depth, Ask depth, AND 8-layer dynamic fees) inside 100%
+-///      router-native `DYNAMIC_FEE_FLAG` Uniswap v4 (zero `BeforeSwapDelta`, 100% UniversalRouter/Quoter/Tycho)!
++/// Pulse. Isolated native ETH / six-decimal token manager, one ten-tick interval.
++/// An empty unlock carries no authority. The transient instruction authorizes exactly one callback.
+ contract CellManager {
+-    bytes32 internal constant BID_SALT = bytes32(uint256(1));
+-    bytes32 internal constant ASK_SALT = bytes32(uint256(2));
+-    bytes32 internal constant DUST_SALT = bytes32(uint256(3));
+-    uint256 internal constant TSLOT_LOCK =
+-        0x77b1a5d90e3c82f46a105e2d8c9f43b6a2187d04e59c3f12a8b4e6d09c27f311;
+-
+-    address public immutable OWNER;
+-    address public immutable POOL_MANAGER;
+-    MizanDynamicFeeHook public immutable HOOK;
+-
+-    // New instance only. No mutable copy of a deployment-time constant pool.
+-    address private immutable TOKEN0;
+-    address private immutable TOKEN1;
+-    address private immutable KEY_HOOK;
+-    uint24 private immutable FEE;
+-    int24 private immutable SPACING;
++    address immutable owner;
++    PM immutable pm;
++    MizanDynamicFeeHook immutable hook;
++    address immutable usd;
+     bytes32 public immutable poolId;
+-
+-    function poolKey() external view returns (address currency0, address currency1, uint24 fee,
+-                                              int24 tickSpacing, address hooks) {
+-        return (TOKEN0, TOKEN1, FEE, SPACING, KEY_HOOK);
+-    }
+-
+-    // The always-funded control word is warm before a post. Solidity masks both
+-    // administrative setters. The high field is a 1-spacing position or an escape.
+     address public keeper;
+     bool public paused;
+-    uint88 private cell;
+-    uint88 private constant WIDE = 1 << 87;
+-    uint256 private overflowHead;
+-    uint256 private second;
+-    uint128 public dustLiq;
+-    uint256 private constant ASK = 1 << 176;
+-    uint256 private constant BOTH = 1 << 177;
+-    uint256 private constant GAP = 1 << 178;
++    uint88 public wall;
++    uint256 constant ROOT = (1 << 84)-1;
+ 
+-    function _wall(int24 lo, int24 hi, uint128 size) private pure returns (uint256) {
+-        if (size == 0) return 0;
+-        return uint256(size) | (uint256(uint24(lo)) << 128) | (uint256(uint24(hi)) << 152);
++    constructor(address o,address k,address p,MizanDynamicFeeHook h,PoolKey memory key) {
++        require(o!=address(0) && o!=k && k!=address(0) && p.code.length!=0);
++        require(key.currency0==address(0) && key.currency1.code.length!=0 && key.hooks==address(h)
++            && key.tickSpacing==10 && key.fee==0x800000);
++        owner=o;
++        keeper=k;
++        pm=PM(p);
++        hook=h;
++        usd=key.currency1;
++        poolId=h.computePoolId(key);
++    }
++    receive() external payable {}
++    function setKeeper(address k) external {
++        require(msg.sender==owner && k!=address(0) && k!=owner);
++        keeper=k;
++    }
++    function setPaused(bool p) external {
++        require(msg.sender==owner);
++        paused=p;
++    }
++
++    // Retain Relay's command ABI. Only validated single-spacing positions fit.
++    function updateCell(uint256 w) external {
++        require(!paused && (msg.sender==owner || msg.sender==keeper));
++        uint256 s=uint112(w);
++        uint256 l=uint80(w>>112);
++        int24 tick=int24(uint24(w>>192));
++        require(s!=0 && s<=ROOT && l!=0 && l<=type(uint64).max && w>>241==10);
++        require(tick>=-887272 && tick<=887262);
++        (uint256 anchor,uint8 valid)=hook.readAnchorMedianPrice1e8(poolId,true);
++        if (valid!=0 && anchor!=0) {
++            // The two floors match the hook. Both products fit because s is at most 84 bits.
++            uint256 px=((s*s>>96)*1e20)>>96;
++            require((px>anchor ? px-anchor : anchor-px)*200<=anchor);
++        }
++        uint256 next=l | ((w>>192 & 0x1fffff)<<64) | ((w>>240 & 1)<<85);
++        _run(uint256(wall) | (next<<86) | (s<<172));
++        wall=uint88(next);
++        hook.setRebalanceMode(poolId,uint24(w>>216));
++    }
++
++    function withdrawAll(address payable to) external {
++        require(msg.sender==owner && to!=address(0));
++        if (wall!=0) {
++            _run(wall);
++            wall=0;
++            try hook.setRebalanceMode(poolId,0) {} catch {}
++        }
++        uint256 e=address(this).balance;
++        if (e!=0) { (bool ok,)=to.call{value:e}(""); require(ok); }
++        uint256 u=IERC20Split(usd).balanceOf(address(this));
++        if(u!=0) _pay(to,u);
+     }
+ 
+-    function _lo(uint256 w) private pure returns (int24) { return int24(uint24(w >> 128)); }
+-    function _hi(uint256 w) private pure returns (int24) { return int24(uint24(w >> 152)); }
+-    // PoolManager has validated both ticks before _store. Each fits signed 22 bits.
+-    function _head() private view returns (uint256 w) {
+-        int24 spacing = SPACING;
+-        uint88 v = cell;
++    function _run(uint256 op) private {
++        address manager=address(pm);
+         assembly ("memory-safe") {
+-            let c := and(v, 0xffffffffffffffffffffff)
+-            switch shr(87, c)
+-            case 1 { w := sload(overflowHead.slot) }
+-            default {
+-                if c {
+-                    let lo := sar(234, shl(170, c))
+-                    w := or(and(c, 0xffffffffffffffff), shl(128, and(lo, 0xffffff)))
+-                    w := or(w, shl(152, and(add(lo, spacing), 0xffffff)))
+-                    w := or(w, shl(176, shr(86, c)))
+-                }
+-            }
++            let ptr:=mload(0x40)
++            mstore(ptr, shl(224,0x48c89491)) // unlock(bytes)
++            mstore(add(ptr,4),32)
++            mstore(add(ptr,36),0)
++            tstore(0,op)
++            if iszero(call(gas(),manager,0,ptr,68,0,0)) { revert(0,0) }
++            if tload(0) { revert(0,0) }
+         }
+     }
+ 
+-    function _bid() private view returns (uint256) {
+-        uint256 h = _head();
+-        return h & ASK == 0 ? h : 0;
+-    }
+-    function _ask() private view returns (uint256) {
+-        uint256 h = _head();
+-        return h & BOTH != 0 ? second : (h & ASK != 0 ? h : 0);
+-    }
+-
+-    function bidLo() public view returns (int24) { return _lo(_bid()); }
+-    function bidHi() public view returns (int24) { return _hi(_bid()); }
+-    function bidLiq() public view returns (uint128) { return uint128(_bid()); }
+-    function askLo() public view returns (int24) { return _lo(_ask()); }
+-    function askHi() public view returns (int24) { return _hi(_ask()); }
+-    function askLiq() public view returns (uint128) { return uint128(_ask()); }
+-    function dustLo() public view returns (int24) { return _head() & GAP != 0 ? bidHi() : int24(0); }
+-    function dustHi() public view returns (int24) { return _head() & GAP != 0 ? askLo() : int24(0); }
+-
+-    function _store(uint256 bid, uint256 ask, uint128 gap) private {
+-        int24 spacing = SPACING;
+-        uint88 v;
++    function unlockCallback(bytes calldata) external returns(bytes memory) {
++        address manager=address(pm);
++        address token=usd;
++        address feed=address(hook);
++        bytes32 id=poolId;
++        bytes4 slotSelector=MizanDynamicFeeHook.readPoolSlot0.selector;
++        // Each PM operation contributes two signed int128 deltas. At most three
++        // operations, so each widened accumulator stays strictly inside int256.
+         assembly ("memory-safe") {
+-            // No overflow storage access on compact -> compact transitions.
+-            let wall := or(bid, ask)
+-            let two := and(iszero(iszero(bid)), iszero(iszero(ask)))
+-            let lo := and(shr(128, wall), 0xffffff)
+-            let hi := and(shr(152, wall), 0xffffff)
+-            let single := and(iszero(two), eq(and(add(lo,spacing),0xffffff),hi))
+-            let fits := iszero(and(shr(64,wall),0xffffffffffffffff))
+-            let wasWide := shr(255, sload(cell.slot))
+-            switch or(iszero(wall), and(fits,single))
+-            case 1 {
+-                v := or(and(wall,0xffffffffffffffff), shl(64,and(lo,0x3fffff)))
+-                v := or(v,shl(86,iszero(iszero(ask))))
+-                if wasWide { sstore(overflowHead.slot,0) }
++            function invoke(m,p,sel,n,v,ret) -> d {
++                // The first argument is already in place, including all 20 address bytes.
++                mstore(p,or(shl(224,sel),shr(32,mload(add(p,4)))))
++                if iszero(call(gas(),m,v,p,n,0,ret)) { revert(0,0) }
++                if lt(returndatasize(),ret) { revert(0,0) }
++                d:=mload(0)
++            }
++            function leg(m,p,w,negative) -> d {
++                let lo:=sar(235,shl(171,w))
++                let size:=and(w,0xffffffffffffffff)
++                if negative { size:=sub(0,size) }
++                mstore(add(p,164),lo)
++                mstore(add(p,196),add(lo,10))
++                mstore(add(p,228),size)
++                mstore(add(p,260),add(1,shr(85,w)))
++                mstore(add(p,292),320)
++                mstore(add(p,324),0)
++                d:=invoke(m,p,0x5a6bcfda,356,0,64) // modifyLiquidity
+             }
+-            default {
+-                v := shl(87,1)
+-                let h := or(wall, shl(176,iszero(bid)))
+-                if two {
+-                    h := or(bid,shl(177,1))
+-                    if gap { h := or(h,shl(178,1)) }
+-                    sstore(second.slot,ask)
++            function settle(m,p,t,d) {
++                if sgt(d,0) {
++                    mstore(add(p,4),t)
++                    mstore(add(p,36),address())
++                    mstore(add(p,68),d)
++                    pop(invoke(m,p,0x0b0d9c09,100,0,0)) // take
++                }
++                if slt(d,0) {
++                    let v:=sub(0,d)
++                    if t {
++                        mstore(add(p,4),t)
++                        pop(invoke(m,p,0xa5841194,36,0,0)) // sync
++                        mstore(add(p,4),m)
++                        mstore(add(p,36),v)
++                        let ok:=invoke(t,p,0xa9059cbb,68,0,32) // USDC transfer
++                        if iszero(eq(ok,1)) { revert(0,0) }
++                        v:=0
++                    }
++                    let paid:=invoke(m,p,0x11da60b4,4,v,32) // settle
++                    if iszero(eq(paid,sub(0,d))) { revert(0,0) }
+                 }
+-                sstore(overflowHead.slot,h)
+             }
+-            if and(wasWide,iszero(two)) { sstore(second.slot,0) }
+-        }
+-        if (gap != 0 || cell == WIDE) dustLiq = gap;
+-        cell = v;
+-    }
+-
+-    error Unauthorized();
+-    error ContractPaused();
+-    error InvalidBookConfig();
+-    error ZeroLivenessGapForbidden();
+-    error AnchorDeviationExceeded(uint256 targetPx1e8, uint256 anchorPx1e8);
+-    error TransferFailed();
+-
+-    event DualBookUpdated(
+-        uint160 seamSqrtP,
+-        int24 bidLo,
+-        int24 bidHi,
+-        uint128 bidLiq,
+-        int24 askLo,
+-        int24 askHi,
+-        uint128 askLiq,
+-        uint128 dustLiq
+-    );
+-
+-    modifier onlyOwner() {
+-        if (msg.sender != OWNER) revert Unauthorized();
+-        _;
+-    }
+-
+-    modifier onlyOwnerOrKeeper() {
+-        if (msg.sender != OWNER && msg.sender != keeper) revert Unauthorized();
+-        _;
+-    }
+-
+-    constructor(address _owner, address _keeper, address _poolManager, MizanDynamicFeeHook _hook, PoolKey memory _key) {
+-        if (_owner == address(0) || _keeper == address(0) || _owner == _keeper) revert InvalidBookConfig();
+-        OWNER = _owner;
+-        keeper = _keeper;
+-        POOL_MANAGER = _poolManager;
+-        HOOK = _hook;
+-        TOKEN0 = _key.currency0;
+-        TOKEN1 = _key.currency1;
+-        KEY_HOOK = _key.hooks;
+-        FEE = _key.fee;
+-        SPACING = _key.tickSpacing;
+-        poolId = _hook.computePoolId(_key);
+-    }
+-
+-    receive() external payable {}
+-
+-    function depositERC20(address token, uint256 amt) external onlyOwner {
+-        _safeTransferFrom(token, msg.sender, address(this), amt);
+-    }
+-
+-    function setKeeper(address _newKeeper) external onlyOwner {
+-        if (_newKeeper == address(0) || _newKeeper == OWNER) revert InvalidBookConfig();
+-        keeper = _newKeeper;
+-    }
+-
+-    function setPaused(bool _paused) external onlyOwner {
+-        paused = _paused;
+-    }
+-
+-    function emergencySweep(address token, address payable recipient) external onlyOwner {
+-        if (recipient == address(0)) revert InvalidBookConfig();
+-        if (token == address(0)) {
+-            uint256 bal = address(this).balance;
+-            if (bal > 0) _safeTransferETH(recipient, bal);
+-        } else {
+-            uint256 bal = IERC20Split(token).balanceOf(address(this));
+-            if (bal > 0) _safeTransfer(token, recipient, bal);
+-        }
+-    }
+-
+-    function getSplitBookSnapshot()
+-        external
+-        view
+-        returns (
+-            int24 _bidLo,
+-            int24 _bidHi,
+-            uint128 _bidLiq,
+-            int24 _askLo,
+-            int24 _askHi,
+-            uint128 _askLiq,
+-            int24 _dustLo,
+-            int24 _dustHi,
+-            uint128 _dustLiq,
+-            uint160 currentSqrtP,
+-            int24 currentTick,
+-            uint256 ethBal,
+-            uint256 token1Bal,
+-            uint256 oracleSlotWord
+-        )
+-    {
+-        (currentSqrtP, currentTick) = HOOK.readPoolSlot0(poolId);
+-        return (
+-            bidLo(),
+-            bidHi(),
+-            bidLiq(),
+-            askLo(),
+-            askHi(),
+-            askLiq(),
+-            dustLo(),
+-            dustHi(),
+-            dustLiq,
+-            currentSqrtP,
+-            currentTick,
+-            address(this).balance,
+-            IERC20Split(TOKEN1).balanceOf(address(this)),
+-            HOOK.slot3Oracle(poolId)
+-        );
+-    }
+-
+-    /// @notice Atomically burns all old positions (L -> 0 transiently mid-callback), teleports `slot0` to `seamSqrtP`
+-    ///         (guarded within +/-50 bps of live 3-pool anchor median!), and mints independent Bid Wall `[newBidLo, newBidHi]`
+-    ///         + Ask Wall `[newAskLo, newAskHi]` + optional liveness dust floor `[newBidHi, newAskLo]` (mandatory `newDustLiq > 0`
+-    ///         during Volatility Air-Gap `newBidHi < newAskLo` so `StateView.getLiquidity(poolId)` NEVER drops to 0!).
+-    function updateDualBook(
+-        uint160 seamSqrtP,
+-        int24 newBidLo,
+-        int24 newBidHi,
+-        uint128 newBidLiq,
+-        int24 newAskLo,
+-        int24 newAskHi,
+-        uint128 newAskLiq,
+-        uint128 newDustLiq,
+-        uint24 modeFlags
+-    ) external onlyOwnerOrKeeper {
+-        if (paused) revert ContractPaused();
+-        if (seamSqrtP == 0) revert InvalidBookConfig();
+-        if (newBidLiq > 0 && newAskLiq > 0 && newBidHi > newAskLo) revert InvalidBookConfig(); // walls must not overlap!
+-        bool hasAirGap = (newBidLiq > 0 && newAskLiq > 0 && newBidHi < newAskLo);
+-        if (hasAirGap && newDustLiq == 0) revert ZeroLivenessGapForbidden();
+-        if (!hasAirGap && newDustLiq > 0) revert InvalidBookConfig();
+-
+-        _update(seamSqrtP, _wall(newBidLo, newBidHi, newBidLiq),
+-                _wall(newAskLo, newAskHi, newAskLiq), newDustLiq, modeFlags);
+-    }
+-
+-    function _update(uint160 root, uint256 bid, uint256 ask, uint128 gap, uint24 mode) private {
+-        _checkSeam(root);
+-        _runUnlock(abi.encode(root, bid, ask, gap));
+-        _store(bid, ask, gap);
+-        HOOK.setRebalanceMode(poolId, mode);
+-        emit DualBookUpdated(root, _lo(bid), _hi(bid), uint128(bid), _lo(ask), _hi(ask), uint128(ask), gap);
+-    }
+-
+-    function _checkSeam(uint160 seamSqrtP) private view {
+-        // On-chain +/-50 bps 3-pool anchor guard on `seamSqrtP`
+-        (uint256 anchorPx1e8, uint8 validAnchors) = HOOK.readAnchorMedianPrice1e8(poolId, true);
+-        if (validAnchors > 0 && anchorPx1e8 > 0) {
+-            uint256 targetPx1e8 = MizanDynamicMath.sqrtPriceX96ToPrice1e8(seamSqrtP, false, 12);
+-            uint256 diff = targetPx1e8 > anchorPx1e8 ? (targetPx1e8 - anchorPx1e8) : (anchorPx1e8 - targetPx1e8);
+-            if (diff * 200 > anchorPx1e8) revert AnchorDeviationExceeded(targetPx1e8, anchorPx1e8);
+-        }
+-    }
+-
+-    /// @notice Optional bounded single-wall encoding. Use updateDualBook for all other ranges.
+-    /// @dev From LSB: root112, liquidity80, lower24 (signed), mode24, ask1, positive width15.
+-    function updateCell(uint256 word) external onlyOwnerOrKeeper {
+-        if (paused) revert ContractPaused();
+-        (uint160 root, int24 lo, int24 hi, uint128 size, bool sell) = _decode(word);
+-        if (root == 0 || size == 0 || lo == hi) revert InvalidBookConfig();
+-        uint256 wall = _wall(lo, hi, size);
+-        _update(root, sell ? 0 : wall, sell ? wall : 0, 0, uint24(word >> 216));
+-    }
+-
+-    function _decode(uint256 w) private pure returns (uint160 root, int24 lo, int24 hi, uint128 size, bool sell) {
+-        root = uint112(w);
+-        size = uint80(w >> 112);
+-        lo = int24(uint24(w >> 192));
+-        hi = lo + int24(uint24(w >> 241));
+-        sell = w & (1 << 240) != 0;
+-    }
+-
+-    function withdrawAll(address payable recipient) external onlyOwner {
+-        if (recipient == address(0)) revert InvalidBookConfig();
+-        if (cell != 0) {
+-            _runUnlock("");
+-            _store(0, 0, 0);
+-            try HOOK.setRebalanceMode(poolId, 0) {} catch {}
+-        }
+-        uint256 eBal = address(this).balance;
+-        if (eBal > 0) _safeTransferETH(recipient, eBal);
+-        uint256 uBal = IERC20Split(TOKEN1).balanceOf(address(this));
+-        if (uBal > 0) _safeTransfer(TOKEN1, recipient, uBal);
+-    }
+-
+-    function _runUnlock(bytes memory payload) internal {
+-        assembly ("memory-safe") { tstore(TSLOT_LOCK, 1) }
+-        IPoolManagerSplit(POOL_MANAGER).unlock(payload);
+-        assembly ("memory-safe") { tstore(TSLOT_LOCK, 0) }
+-    }
+-
+-    function unlockCallback(bytes calldata data) external returns (bytes memory) {
+-        if (msg.sender != POOL_MANAGER) revert Unauthorized();
+-        uint256 ok;
+-        assembly ("memory-safe") { ok := tload(TSLOT_LOCK) }
+-        if (ok != 1) revert Unauthorized();
+-
+-        PoolKey memory key = PoolKey(TOKEN0, TOKEN1, FEE, SPACING, KEY_HOOK);
+-        (int256 net0, int256 net1) = _burn(key);
+-        if (data.length != 0) {
+-            (uint160 root, uint256 bid, uint256 ask, uint128 gap) =
+-                abi.decode(data, (uint160, uint256, uint256, uint128));
+-            (int256 x, int256 y) = _move(key, root);
+-            net0 += x;
+-            net1 += y;
+-            (x, y) = _legs(key, bid, ask, gap, true);
+-            net0 += x;
+-            net1 += y;
+-        }
+-        _settleOrTake(key.currency0, net0);
+-        _settleOrTake(key.currency1, net1);
+-        return "";
+-    }
+-
+-    function _move(PoolKey memory key, uint160 root) private returns (int256, int256) {
+-        (uint160 cur,) = HOOK.readPoolSlot0(poolId);
+-        if (root == cur) return (0, 0);
+-        int256 d = IPoolManagerSplit(POOL_MANAGER).swap(key, SwapParams(root < cur, -1, root), "");
+-        return (int128(d >> 128), int128(d));
+-    }
+-
+-    // One instruction stream for both signs. PM always sees bid, ask, dust in that order.
+-    function _modify(PoolKey memory key, uint256 w, bytes32 salt, bool add)
+-        private returns (int256, int256)
+-    {
+-        int256 size = int256(uint256(uint128(w)));
+-        (int256 d,) = IPoolManagerSplit(POOL_MANAGER).modifyLiquidity(
+-            key, ModifyLiquidityParams(_lo(w), _hi(w), add ? size : -size, salt), ""
+-        );
+-        return (int128(d >> 128), int128(d));
+-    }
+-
+-    function _legs(PoolKey memory key, uint256 bid, uint256 ask, uint128 gap, bool add)
+-        private returns (int256 x, int256 y)
+-    {
+-        if (bid != 0) (x,y) = _modify(key,bid,BID_SALT,add);
+-        if (ask != 0) {
+-            (int256 a,int256 b) = _modify(key,ask,ASK_SALT,add);
+-            x += a;
+-            y += b;
+-            if (gap != 0) {
+-                (a,b) = _modify(key,_wall(_hi(bid),_lo(ask),gap),DUST_SALT,add);
+-                x += a;
+-                y += b;
++            if iszero(eq(caller(),manager)) { revert(0,0) }
++            let op:=tload(0)
++            if iszero(op) { revert(0,0) }
++            tstore(0,0)
++            // PoolKey is a common ABI prefix for both legs and the seam swap.
++            let p:=mload(0x40)
++            mstore(add(p,4),0)
++            mstore(add(p,36),token)
++            mstore(add(p,68),0x800000)
++            mstore(add(p,100),10)
++            mstore(add(p,132),feed)
++            let x:=0
++            let y:=0
++            let prior:=and(op,0x3fffffffffffffffffffff)
++            if prior {
++                let d:=leg(manager,p,prior,1)
++                x:=sar(128,d)
++                y:=signextend(15,d)
+             }
+-        }
+-    }
+-
+-    function _burn(PoolKey memory key) private returns (int256, int256) {
+-        uint256 h = _head();
+-        if (h == 0) return (0,0);
+-        uint256 bid = h & ASK == 0 ? h : 0;
+-        uint256 ask = h & BOTH != 0 ? second : (h & ASK != 0 ? h : 0);
+-        return _legs(key, bid, ask, h & GAP != 0 ? dustLiq : 0, false);
+-    }
+-
+-    function _settleOrTake(address currency, int256 delta) internal {
+-        if (delta < 0) {
+-            uint256 owe = uint256(-delta);
+-            if (currency == address(0)) {
+-                IPoolManagerSplit(POOL_MANAGER).settle{value: owe}();
+-            } else {
+-                IPoolManagerSplit(POOL_MANAGER).sync(currency);
+-                _safeTransfer(currency, POOL_MANAGER, owe);
+-                IPoolManagerSplit(POOL_MANAGER).settle();
++            let root:=shr(172,op)
++            if root {
++                let buf:=add(p,356)
++                mstore(buf,slotSelector)
++                mstore(add(buf,4),id)
++                if iszero(staticcall(gas(),feed,buf,36,0,64)) { revert(0,0) }
++                if lt(returndatasize(),64) { revert(0,0) }
++                let cur:=mload(0)
++                if iszero(eq(cur,root)) {
++                    mstore(add(p,164),lt(root,cur))
++                    mstore(add(p,196),not(0))
++                    mstore(add(p,228),root)
++                    mstore(add(p,260),288)
++                    mstore(add(p,292),0)
++                    let m:=invoke(manager,p,0xf3cd914c,324,0,32) // swap
++                    x:=add(x,sar(128,m))
++                    y:=add(y,signextend(15,m))
++                }
++                let d:=leg(manager,p,and(shr(86,op),0x3fffffffffffffffffffff),0)
++                x:=add(x,sar(128,d))
++                y:=add(y,signextend(15,d))
+             }
+-        } else if (delta > 0) {
+-            IPoolManagerSplit(POOL_MANAGER).take(currency, address(this), uint256(delta));
+-        }
+-    }
+-
+-    function _safeTransferETH(address to, uint256 amt) internal {
+-        bool ok;
+-        assembly ("memory-safe") { ok := call(gas(), to, amt, 0, 0, 0, 0) }
+-        if (!ok) revert TransferFailed();
+-    }
+-
+-    function _safeTransfer(address token, address to, uint256 amt) internal {
+-        bool ok;
+-        assembly ("memory-safe") {
+-            let ptr := mload(0x40)
+-            mstore(ptr, 0xa9059cbb00000000000000000000000000000000000000000000000000000000)
+-            mstore(add(ptr, 4), to)
+-            mstore(add(ptr, 36), amt)
+-            ok := call(gas(), token, 0, ptr, 68, 0, 32)
+-            if ok { if gt(returndatasize(), 0) { ok := and(gt(returndatasize(), 31), iszero(iszero(mload(0)))) } }
++            settle(manager,p,0,x)
++            settle(manager,p,token,y)
+         }
+-        if (!ok) revert TransferFailed();
++        return "";
+     }
+ 
+-    function _safeTransferFrom(address token, address from, address to, uint256 amt) internal {
+-        bool ok;
++    function _pay(address to,uint256 amount) private {
++        address token=usd;
+         assembly ("memory-safe") {
+-            let ptr := mload(0x40)
+-            mstore(ptr, 0x23b872dd00000000000000000000000000000000000000000000000000000000)
+-            mstore(add(ptr, 4), from)
+-            mstore(add(ptr, 36), to)
+-            mstore(add(ptr, 68), amt)
+-            ok := call(gas(), token, 0, ptr, 100, 0, 32)
+-            if ok { if gt(returndatasize(), 0) { ok := and(gt(returndatasize(), 31), iszero(iszero(mload(0)))) } }
++            let p:=mload(0x40)
++            mstore(p,shl(224,0xa9059cbb))
++            mstore(add(p,4),and(to,0xffffffffffffffffffffffffffffffffffffffff))
++            mstore(add(p,36),amount)
++            if iszero(call(gas(),token,0,p,68,0,32)) { revert(0,0) }
++            if returndatasize() {
++                if or(lt(returndatasize(),32),iszero(eq(mload(0),1))) { revert(0,0) }
++            }
+         }
+-        if (!ok) revert TransferFailed();
+     }
+ }

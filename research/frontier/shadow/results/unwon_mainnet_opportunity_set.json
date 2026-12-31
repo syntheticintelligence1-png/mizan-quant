@@ -1,0 +1,1450 @@
+{
+  "network": "Ethereum Mainnet",
+  "window_blocks": [
+    26616500,
+    26616750
+  ],
+  "note": "Real external WETH/USDC swaps ($50-$5,000) executed on Uni v3 1bp or CanonV4 5bp during the live MIZAN v3.1 canary window that MIZAN NEVER WON.",
+  "orders": [
+    {
+      "order_index": 1,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616501,
+      "pre_blk": 26616500,
+      "tx_index": 2,
+      "tx": "0x9016fa3e551ebf227222284025c7d77c378a92e2ea4113099236f911bd16074c",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 749.2135,
+      "eff_gas_price_gwei": 0.2613,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070698435328383008878004159924158",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9473
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071141666606304160706015770517165",
+        "tick": 203435,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.3208
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031361549004150832679103",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.9165
+      },
+      "p60_v3_1bp": 1463.5991
+    },
+    {
+      "order_index": 2,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616501,
+      "pre_blk": 26616500,
+      "tx_index": 55,
+      "tx": "0x682d9c39c9de70f2240c6e347ad80dd2b70738f8fc127e90e42c9f157d770a46",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 223.0061,
+      "eff_gas_price_gwei": 0.1113,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070698435328383008878004159924158",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9473
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071141666606304160706015770517165",
+        "tick": 203435,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.3208
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031361549004150832679103",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.9165
+      },
+      "p60_v3_1bp": 1463.5991
+    },
+    {
+      "order_index": 3,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616505,
+      "pre_blk": 26616504,
+      "tx_index": 3,
+      "tx": "0x319033653d2e02085c41fcc34da6bdebcec64d1aa98f4d5ca8bf71ad93a5a67a",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 100.0,
+      "eff_gas_price_gwei": 2.1606,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071050391688298496426316943721637",
+        "tick": 203434,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.4498
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071182200120477676277506317689304",
+        "tick": 203436,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.2636
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031361549004150832679103",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.9165
+      },
+      "p60_v3_1bp": 1464.1721
+    },
+    {
+      "order_index": 4,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616520,
+      "pre_blk": 26616519,
+      "tx_index": 182,
+      "tx": "0xf6c7cd9f29e797733c5e8b859a7efaf5afe26711397126260a10e54cc0b29216",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 142.4304,
+      "eff_gas_price_gwei": 0.1238,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070663937199635735225359309261201",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9961
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070776566874049493394146682584818",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.8369
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031744581962080269445669",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2865
+      },
+      "p60_v3_1bp": 1462.9793
+    },
+    {
+      "order_index": 5,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616528,
+      "pre_blk": 26616527,
+      "tx_index": 153,
+      "tx": "0x974c5804d07a73fbdc37cdaaa65984336eaee25fd19980cc0c3d751d0b38910d",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 202.6701,
+      "eff_gas_price_gwei": 0.6637,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071323668799848605666234325081750",
+        "tick": 203437,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.0637
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071063041747806148209316339952349",
+        "tick": 203434,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.4319
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031689531998434490187704",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2333
+      },
+      "p60_v3_1bp": 1463.1463
+    },
+    {
+      "order_index": 6,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616533,
+      "pre_blk": 26616532,
+      "tx_index": 57,
+      "tx": "0xf6e64fcb50b0c41a4ba0904a70029074b8f9b95cc41117d6764ed39363be507f",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 80.9897,
+      "eff_gas_price_gwei": 0.5158,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071350774599362426460022587071196",
+        "tick": 203437,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.0254
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071021870125364944393975629851459",
+        "tick": 203434,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.4901
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031689531998434490187704",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2333
+      },
+      "p60_v3_1bp": 1463.4365
+    },
+    {
+      "order_index": 7,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616547,
+      "pre_blk": 26616546,
+      "tx_index": 453,
+      "tx": "0x717186c747ab7a3c0aaef56966f4b5aa78a8fbdae68c03d38602672bc511996e",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 62.6664,
+      "eff_gas_price_gwei": 0.0733,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070764601377177153586827314802248",
+        "tick": 203432,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.8538
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070694676013724414979560033119781",
+        "tick": 203431,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.9527
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031689531998434490187704",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2333
+      },
+      "p60_v3_1bp": 1463.8879
+    },
+    {
+      "order_index": 8,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616557,
+      "pre_blk": 26616556,
+      "tx_index": 242,
+      "tx": "0x28870322cae8a11346a2f3634ce7160a429643d7086a01e0119e2145742c748b",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 184.9531,
+      "eff_gas_price_gwei": 0.0571,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070740502698514333661336206588193",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.8879
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070694676013724414979560033119781",
+        "tick": 203431,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.9527
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031770638752386012998295",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3117
+      },
+      "p60_v3_1bp": 1463.5325
+    },
+    {
+      "order_index": 9,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616561,
+      "pre_blk": 26616560,
+      "tx_index": 213,
+      "tx": "0xb0432cfb8fac08e1bb7a345d92d76e407941f8b0c7c7cca6e30c3789bf8ba9b6",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 217.0841,
+      "eff_gas_price_gwei": 0.0933,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071221238603352792474877406005001",
+        "tick": 203436,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.2084
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070846850760410915772237653732963",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7375
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031770638752386012998295",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3117
+      },
+      "p60_v3_1bp": 1463.3683
+    },
+    {
+      "order_index": 10,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616571,
+      "pre_blk": 26616570,
+      "tx_index": 257,
+      "tx": "0xe06ffac1931defbe933d1c12262ae88f608852bc3e1ee0957d88c9681b57c6c5",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 249.8992,
+      "eff_gas_price_gwei": 0.56,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070383813008324981752245578091758",
+        "tick": 203428,
+        "liquidity": "51248391522700573",
+        "px_usd": 1464.3923
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070850935988571655455626669393860",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7317
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031770638752386012998295",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3117
+      },
+      "p60_v3_1bp": 1463.6541
+    },
+    {
+      "order_index": 11,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616575,
+      "pre_blk": 26616574,
+      "tx_index": 218,
+      "tx": "0xf3a7ad5f314a75eaed0c27f13e182db077589f8633c0cc070352d45fe0bef759",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 503.4741,
+      "eff_gas_price_gwei": 0.0631,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070810716201682180844820180485650",
+        "tick": 203432,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.7886
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070851637899084360838464986135493",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7307
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031770638752386012998295",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3117
+      },
+      "p60_v3_1bp": 1463.5985
+    },
+    {
+      "order_index": 12,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616581,
+      "pre_blk": 26616580,
+      "tx_index": 312,
+      "tx": "0xfa78083bfe9a9ad3847a9c4c460a71d73905b819e925b8fa07d11173f0ff98c2",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 130.087,
+      "eff_gas_price_gwei": 0.0677,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070945172104979407735399625857161",
+        "tick": 203433,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.5985
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070565182460845240310287394548406",
+        "tick": 203430,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1464.1358
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031770638752386012998295",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3117
+      },
+      "p60_v3_1bp": 1463.4444
+    },
+    {
+      "order_index": 13,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616593,
+      "pre_blk": 26616592,
+      "tx_index": 254,
+      "tx": "0x4d8ab20e002f8d37b08a31ec77c4c767fd94c0818769284d71a9091f6f30ea55",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 537.4286,
+      "eff_gas_price_gwei": 0.0606,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071243188580257289934618141689095",
+        "tick": 203436,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.1774
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070951111699469093544163095501661",
+        "tick": 203433,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.5901
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031772142932898946255530",
+        "tick": -203429,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.3131
+      },
+      "p60_v3_1bp": 1462.995
+    },
+    {
+      "order_index": 14,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616604,
+      "pre_blk": 26616603,
+      "tx_index": 53,
+      "tx": "0xb972efbaf6794168790f120a1c7ab37fa4ba67ceba20bcde1dcf65298580f5fd",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 145.841,
+      "eff_gas_price_gwei": 1.0533,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071147233075555521589478660188410",
+        "tick": 203435,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.313
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071333380901226224644336906338781",
+        "tick": 203437,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.05
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031700073513326403366291",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2435
+      },
+      "p60_v3_1bp": 1462.672
+    },
+    {
+      "order_index": 15,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616609,
+      "pre_blk": 26616608,
+      "tx_index": 3,
+      "tx": "0x1dbae995653faedde530540a4ba703e0fe9cfe2e034b9b43c9cba72a3e52ca41",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 275.2104,
+      "eff_gas_price_gwei": 0.1318,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071236169540042556814301300329240",
+        "tick": 203436,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.1873
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071311947849366318202180405823316",
+        "tick": 203437,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.0802
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031525063463286432981821",
+        "tick": -203431,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0744
+      },
+      "p60_v3_1bp": 1461.5786
+    },
+    {
+      "order_index": 16,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616616,
+      "pre_blk": 26616615,
+      "tx_index": 492,
+      "tx": "0xd93d995c92d9be5ac4c51786eff89d556963c86aa0e13a9c5dada6d2ebc4d0a3",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 272.626,
+      "eff_gas_price_gwei": 0.204,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2072375735774629316447274909528952",
+        "tick": 203447,
+        "liquidity": "51248391522700573",
+        "px_usd": 1461.5786
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071998946566750489973778493050191",
+        "tick": 203444,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1462.1102
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030815273317688651284480",
+        "tick": -203436,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.3889
+      },
+      "p60_v3_1bp": 1461.6916
+    },
+    {
+      "order_index": 17,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616618,
+      "pre_blk": 26616617,
+      "tx_index": 92,
+      "tx": "0xdb5a16725494d9442a8a13960cef3da6943c165baef3220808c176b0a2a43eb5",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 244.0524,
+      "eff_gas_price_gwei": 0.0635,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071757324854292537676112258840464",
+        "tick": 203441,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.4513
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071999882353768770455692504066230",
+        "tick": 203444,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1462.1089
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029924246085166793693174",
+        "tick": -203442,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.5286
+      },
+      "p60_v3_1bp": 1461.9266
+    },
+    {
+      "order_index": 18,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616624,
+      "pre_blk": 26616623,
+      "tx_index": 45,
+      "tx": "0xd5b87939bd07a1b2aad076acbb770150824e1682766dd116a2441e991ac24de2",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 126.0,
+      "eff_gas_price_gwei": 2.0608,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2072129076924612666664727775223972",
+        "tick": 203445,
+        "liquidity": "51248391522700573",
+        "px_usd": 1461.9266
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072154483830976521583851214653389",
+        "tick": 203445,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1461.8907
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029924246085166793693174",
+        "tick": -203442,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.5286
+      },
+      "p60_v3_1bp": 1462.3505
+    },
+    {
+      "order_index": 19,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616626,
+      "pre_blk": 26616625,
+      "tx_index": 168,
+      "tx": "0xd3b2983aa13a7c5daaeae748f6611a0330aab8f12e725a48bd7cbbe7af435c26",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 214.8065,
+      "eff_gas_price_gwei": 0.108,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071852864727473607002947656390102",
+        "tick": 203442,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.3164
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072154483830976521583851214653389",
+        "tick": 203445,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1461.8907
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029924246085166793693174",
+        "tick": -203442,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.5286
+      },
+      "p60_v3_1bp": 1462.4184
+    },
+    {
+      "order_index": 20,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616634,
+      "pre_blk": 26616633,
+      "tx_index": 15,
+      "tx": "0xda1638c3f1a89511f2bb44d39d1ee78903c2047ea8d30893c1d15b8a053952ac",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 160.5179,
+      "eff_gas_price_gwei": 0.6252,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071590591591201531354822013742758",
+        "tick": 203440,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.6867
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2072008978118310129725574483465926",
+        "tick": 203444,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1462.096
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030086145580350290342925",
+        "tick": -203441,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.6849
+      },
+      "p60_v3_1bp": 1462.9351
+    },
+    {
+      "order_index": 21,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616640,
+      "pre_blk": 26616639,
+      "tx_index": 260,
+      "tx": "0x6411be7fe3e4a4c959d31ca33f5f42b5574705b3e2215666c46b8fc8646cac4e",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 413.5527,
+      "eff_gas_price_gwei": 0.057,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071414671991089388623799346588892",
+        "tick": 203438,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.9351
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071733798823361661193079298395922",
+        "tick": 203441,
+        "liquidity": "1409140213127655756",
+        "px_usd": 1462.4845
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030223578249319012684808",
+        "tick": -203440,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.8176
+      },
+      "p60_v3_1bp": 1464.2012
+    },
+    {
+      "order_index": 22,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616643,
+      "pre_blk": 26616642,
+      "tx_index": 163,
+      "tx": "0xe023fb2e65824fd9f98d66ea0cfb6b3c22bd5b837b55747ef55d9d183b38588b",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 571.0905,
+      "eff_gas_price_gwei": 0.0656,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070698177543746552923377544201309",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9477
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071186150747427691705671871670526",
+        "tick": 203436,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.258
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030719533656079584441464",
+        "tick": -203436,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.2965
+      },
+      "p60_v3_1bp": 1464.3826
+    },
+    {
+      "order_index": 23,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616651,
+      "pre_blk": 26616650,
+      "tx_index": 110,
+      "tx": "0x85a1ef3fd9337105f95d8a60b0153a95090787719faa2958f58ec8827646c992",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 55.1272,
+      "eff_gas_price_gwei": 0.0588,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070414343381346561188681519011141",
+        "tick": 203428,
+        "liquidity": "51248391522700573",
+        "px_usd": 1464.3491
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070848886762935463395039798118040",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7346
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1463.6221
+    },
+    {
+      "order_index": 24,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616658,
+      "pre_blk": 26616657,
+      "tx_index": 37,
+      "tx": "0x107558c15d846400b7b0f9e12afeb7d45c6d93bdf5b07edb0b4f1bae91ae129a",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 122.7251,
+      "eff_gas_price_gwei": 0.0698,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070928479693270533754754071061919",
+        "tick": 203433,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.6221
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070839096938722325609701637136860",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7485
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1463.2838
+    },
+    {
+      "order_index": 25,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616661,
+      "pre_blk": 26616660,
+      "tx_index": 137,
+      "tx": "0x4a0e7f675611e7084a582cf2bcc3637d29b6fb15df2a8fd228c5e1d79ccf8d72",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 153.5357,
+      "eff_gas_price_gwei": 0.0561,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070857252808968857309317653899959",
+        "tick": 203432,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.7228
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070839096938722325609701637136860",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7485
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1463.1748
+    },
+    {
+      "order_index": 26,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616672,
+      "pre_blk": 26616671,
+      "tx_index": 318,
+      "tx": "0x6dc8a148cfc3c6664418b6c148a1ae9d13218c8d539d2c5b453fb54b9e88448c",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 50.0621,
+      "eff_gas_price_gwei": 0.0783,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071208331753955023129360654294993",
+        "tick": 203436,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.2266
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071018072208300236786170846321047",
+        "tick": 203434,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.4955
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1462.8383
+    },
+    {
+      "order_index": 27,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616676,
+      "pre_blk": 26616675,
+      "tx_index": 43,
+      "tx": "0x1dec71f6167aabcb60d4e908afea64dc3985a4e4474445350287bacdacd6d180",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 100.1158,
+      "eff_gas_price_gwei": 0.0861,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071665250245430545723192033324168",
+        "tick": 203440,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.5813
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071018072208300236786170846321047",
+        "tick": 203434,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.4955
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1463.176
+    },
+    {
+      "order_index": 28,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616683,
+      "pre_blk": 26616682,
+      "tx_index": 128,
+      "tx": "0xb215dba1528c2e3832bb0b988422ebb2e8adeca288463157af7eb0a4525a6d0c",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 137.6719,
+      "eff_gas_price_gwei": 0.0597,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071302118486059619269502603316922",
+        "tick": 203437,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.0941
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071018958777030967833494858399377",
+        "tick": 203434,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.4942
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1463.1959
+    },
+    {
+      "order_index": 29,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616696,
+      "pre_blk": 26616695,
+      "tx_index": 16,
+      "tx": "0x096fc5d6466f47a0d0b7e88d9fec7ca9c5cf31a0457e298485571d4cb8b5fc0a",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 107.5626,
+      "eff_gas_price_gwei": 2.0601,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071488117803836809947740562392235",
+        "tick": 203439,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.8314
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070902711048948681302467119128225",
+        "tick": 203433,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.6586
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1462.944
+    },
+    {
+      "order_index": 30,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616699,
+      "pre_blk": 26616698,
+      "tx_index": 321,
+      "tx": "0x1e6035390d6bac60bbf156f77db374956b6eb9b72d25ef7605cf4c4e2b63d93f",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 129.1106,
+      "eff_gas_price_gwei": 0.0629,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071070484548166596163949549409272",
+        "tick": 203435,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.4214
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070693142909644490193415475891242",
+        "tick": 203431,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.9548
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1462.9362
+    },
+    {
+      "order_index": 31,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616706,
+      "pre_blk": 26616705,
+      "tx_index": 106,
+      "tx": "0xa787abb19d5ff9a89d73f3483362efd41ec2d11c22e0ac8d5c5b9c174cbccfa9",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 51.0,
+      "eff_gas_price_gwei": 0.0664,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071489771161588585330093796575867",
+        "tick": 203439,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.8291
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071232640837245161163610417372775",
+        "tick": 203436,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.1923
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031459891245363200306028",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1464.0115
+      },
+      "p60_v3_1bp": 1462.8395
+    },
+    {
+      "order_index": 32,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616711,
+      "pre_blk": 26616710,
+      "tx_index": 163,
+      "tx": "0x5d1913ad9896cebd1df298e407661e36c8d148c836c8dc617ff6e99f7cec771b",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 95.4633,
+      "eff_gas_price_gwei": 0.0618,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071501765829004477732408142783870",
+        "tick": 203439,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.8121
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071424221028662433311163750578336",
+        "tick": 203438,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1462.9217
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3029925208920338196332544",
+        "tick": -203442,
+        "liquidity": "66023164872123381",
+        "px_usd": 1462.5295
+      },
+      "p60_v3_1bp": 1463.05
+    },
+    {
+      "order_index": 33,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616713,
+      "pre_blk": 26616712,
+      "tx_index": 59,
+      "tx": "0x72e889d48293d81dc332296677b9167722f6eb266591c5ce3cc3c443b3f7fee8",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 515.9281,
+      "eff_gas_price_gwei": 0.0631,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070869002335853468425248399686802",
+        "tick": 203433,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.7062
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071424221028662433311163750578336",
+        "tick": 203438,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1462.9217
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030492641819692059896915",
+        "tick": -203438,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.0774
+      },
+      "p60_v3_1bp": 1463.0875
+    },
+    {
+      "order_index": 34,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616713,
+      "pre_blk": 26616712,
+      "tx_index": 79,
+      "tx": "0x32efb870d1f74d1c2be2de4bed62889603f40546b7188f69920203d3f6bae995",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 232.1941,
+      "eff_gas_price_gwei": 0.0641,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070869002335853468425248399686802",
+        "tick": 203433,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.7062
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071424221028662433311163750578336",
+        "tick": 203438,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1462.9217
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3030492641819692059896915",
+        "tick": -203438,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.0774
+      },
+      "p60_v3_1bp": 1463.0875
+    },
+    {
+      "order_index": 35,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616714,
+      "pre_blk": 26616713,
+      "tx_index": 90,
+      "tx": "0x59d6da8fd917055184a7dafbe007b9650afa36b1ca08ffdf73ae0ad3960e4b25",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 145.942,
+      "eff_gas_price_gwei": 0.6657,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070812489283009858321636108937143",
+        "tick": 203432,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.7861
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071131030695042577849953609796285",
+        "tick": 203435,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.3359
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031438679338069725543796",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.991
+      },
+      "p60_v3_1bp": 1463.0968
+    },
+    {
+      "order_index": 36,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616723,
+      "pre_blk": 26616722,
+      "tx_index": 108,
+      "tx": "0x69bad7d04b65388348b739222fde46c208470378c9a8e54e11a628c6ebd3250c",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 59.6882,
+      "eff_gas_price_gwei": 0.0675,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071487411575346912744061494073983",
+        "tick": 203439,
+        "liquidity": "51248391522700573",
+        "px_usd": 1462.8324
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071197072495659156140294039947720",
+        "tick": 203436,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.2425
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031438679338069725543796",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.991
+      },
+      "p60_v3_1bp": 1463.1036
+    },
+    {
+      "order_index": 37,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616734,
+      "pre_blk": 26616733,
+      "tx_index": 4,
+      "tx": "0x21d3b465b412cab06411e7f4c8073317caac74a8a56b4f83726fcaf7b63e791b",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 132.415,
+      "eff_gas_price_gwei": 0.0876,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2071033740836006062869979992520468",
+        "tick": 203434,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.4734
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071103795667026946051166950926598",
+        "tick": 203435,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.3743
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031438679338069725543796",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.991
+      },
+      "p60_v3_1bp": 1464.0681
+    },
+    {
+      "order_index": 38,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616736,
+      "pre_blk": 26616735,
+      "tx_index": 139,
+      "tx": "0x0a72854d827ad22949c1f2857a74b7d69b95df4f95cb0de6b3f2ba0f223db4f9",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 918.161,
+      "eff_gas_price_gwei": 0.0578,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070713329463375638712715750954161",
+        "tick": 203431,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.9263
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2071103795667026946051166950926598",
+        "tick": 203435,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.3743
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031438679338069725543796",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.991
+      },
+      "p60_v3_1bp": 1464.1717
+    },
+    {
+      "order_index": 39,
+      "source_venue_won": "canon_v4_5bp",
+      "blk": 26616744,
+      "pre_blk": 26616743,
+      "tx_index": 65,
+      "tx": "0xa059d2f1795f7b8f7f9b4c422677c85eaab3cef1233f4a22733e399e17cab309",
+      "side": "SELL_ETH",
+      "parent_vol_usd": 101.9657,
+      "eff_gas_price_gwei": 1.8576,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070539763892527572462028850059159",
+        "tick": 203429,
+        "liquidity": "51248391522700573",
+        "px_usd": 1464.1717
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070855312591031755604140465666254",
+        "tick": 203432,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.7256
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031438679338069725543796",
+        "tick": -203432,
+        "liquidity": "66023164872123381",
+        "px_usd": 1463.991
+      },
+      "p60_v3_1bp": 1464.2102
+    },
+    {
+      "order_index": 40,
+      "source_venue_won": "v3_1bp",
+      "blk": 26616746,
+      "pre_blk": 26616745,
+      "tx_index": 174,
+      "tx": "0x3ee28a888713a98d5cb0ec427b7bbfac0b3d60dee40deb90195173e87cbc7e1c",
+      "side": "BUY_ETH",
+      "parent_vol_usd": 57.015,
+      "eff_gas_price_gwei": 0.0755,
+      "mizan_pre": {
+        "sqrtPriceX96": "3031615491608284776559070",
+        "tick": -203431,
+        "liquidity": "22748188454054556",
+        "px_usd": 1464.1618
+      },
+      "v3_1bp_pre": {
+        "sqrtPriceX96": "2070925268959816999015671308528263",
+        "tick": 203433,
+        "liquidity": "51248391522700573",
+        "px_usd": 1463.6267
+      },
+      "v3_5bp_pre": {
+        "sqrtPriceX96": "2070727400765859869297354221588635",
+        "tick": 203431,
+        "liquidity": "1411907285106009015",
+        "px_usd": 1463.9064
+      },
+      "canon_v4_5bp_pre": {
+        "sqrtPriceX96": "3031667605635500601552799",
+        "tick": -203430,
+        "liquidity": "66023165330331335",
+        "px_usd": 1464.2121
+      },
+      "p60_v3_1bp": 1463.9434
+    }
+  ]
+}

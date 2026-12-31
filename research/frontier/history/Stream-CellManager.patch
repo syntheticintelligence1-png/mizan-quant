@@ -1,0 +1,120 @@
+--- a/contracts/CellManager.sol
++++ b/contracts/CellManager.sol
+@@ -4,7 +4,7 @@
+ import {MizanDynamicFeeHook} from "./MizanDynamicFeeHook.sol";
+ import {IPoolManagerSplit as PM,IERC20Split} from "./MizanSplitBookManager.sol";
+ 
+-/// Pulse. Isolated native ETH / six-decimal token manager, one ten-tick interval.
++/// Stream. Isolated native ETH / six-decimal token manager, one ten-tick interval.
+ /// An empty unlock carries no authority. The transient instruction authorizes exactly one callback.
+ contract CellManager {
+     address immutable owner;
+@@ -39,12 +39,12 @@
+     }
+ 
+     // Retain Relay's command ABI. Only validated single-spacing positions fit.
+-    function updateCell(uint256 w) external {
++    function updateCell(uint256 w) external payable {
+         require(!paused && (msg.sender==owner || msg.sender==keeper));
+         uint256 s=uint112(w);
+         uint256 l=uint80(w>>112);
+         int24 tick=int24(uint24(w>>192));
+-        require(s!=0 && s<=ROOT && l!=0 && l<=type(uint64).max && w>>241==10);
++        require(s>=1<<74 && s<=ROOT && l!=0 && l<=type(uint64).max && w>>241==10);
+         require(tick>=-887272 && tick<=887262);
+         (uint256 anchor,uint8 valid)=hook.readAnchorMedianPrice1e8(poolId,true);
+         if (valid!=0 && anchor!=0) {
+@@ -61,14 +61,32 @@
+     function withdrawAll(address payable to) external {
+         require(msg.sender==owner && to!=address(0));
+         if (wall!=0) {
+-            _run(wall);
++            // The 160-bit recipient and 86-bit live wall leave ten clear high bits.
++            // Every accepted update sets at least one of those bits.
++            _run(uint256(wall) | (uint256(uint160(address(to)))<<86));
+             wall=0;
+             try hook.setRebalanceMode(poolId,0) {} catch {}
+         }
+-        uint256 e=address(this).balance;
+-        if (e!=0) { (bool ok,)=to.call{value:e}(""); require(ok); }
+-        uint256 u=IERC20Split(usd).balanceOf(address(this));
+-        if(u!=0) _pay(to,u);
++        // Return residual deposits, roll credits and unsolicited transfers.
++        address token=usd;
++        assembly ("memory-safe") {
++            let p:=mload(0x40)
++            mstore(p,shl(224,0x70a08231))
++            mstore(add(p,4),address())
++            if iszero(staticcall(gas(),token,p,36,0,32)) { revert(0,0) }
++            if lt(returndatasize(),32) { revert(0,0) }
++            let u:=mload(0)
++            if u {
++                mstore(p,shl(224,0xa9059cbb))
++                mstore(add(p,4),and(to,0xffffffffffffffffffffffffffffffffffffffff))
++                mstore(add(p,36),u)
++                if iszero(call(gas(),token,0,p,68,0,32)) { revert(0,0) }
++                if or(lt(returndatasize(),32),iszero(eq(mload(0),1))) { revert(0,0) }
++            }
++            if selfbalance() {
++                if iszero(call(gas(),to,selfbalance(),0,0,0,0)) { revert(0,0) }
++            }
++        }
+     }
+ 
+     function _run(uint256 op) private {
+@@ -112,10 +130,10 @@
+                 mstore(add(p,324),0)
+                 d:=invoke(m,p,0x5a6bcfda,356,0,64) // modifyLiquidity
+             }
+-            function settle(m,p,t,d) {
++            function settle(m,p,t,d,dst) {
+                 if sgt(d,0) {
+                     mstore(add(p,4),t)
+-                    mstore(add(p,36),address())
++                    mstore(add(p,36),dst)
+                     mstore(add(p,68),d)
+                     pop(invoke(m,p,0x0b0d9c09,100,0,0)) // take
+                 }
+@@ -153,8 +171,11 @@
+                 x:=sar(128,d)
+                 y:=signextend(15,d)
+             }
+-            let root:=shr(172,op)
+-            if root {
++            let dst:=address()
++            switch shr(246,op)
++            case 0 { dst:=shr(86,op) }
++            default {
++                let root:=shr(172,op)
+                 let buf:=add(p,356)
+                 mstore(buf,slotSelector)
+                 mstore(add(buf,4),id)
+@@ -175,23 +196,13 @@
+                 x:=add(x,sar(128,d))
+                 y:=add(y,signextend(15,d))
+             }
+-            settle(manager,p,0,x)
+-            settle(manager,p,token,y)
++            // Only pay ETH directly to recipients without code. Contract receivers
++            // get one transfer after the lock closes, as in Pulse.
++            settle(manager,p,token,y,dst)
++            if or(selfbalance(), extcodesize(dst)) { dst:=address() }
++            settle(manager,p,0,x,dst)
+         }
+         return "";
+     }
+ 
+-    function _pay(address to,uint256 amount) private {
+-        address token=usd;
+-        assembly ("memory-safe") {
+-            let p:=mload(0x40)
+-            mstore(p,shl(224,0xa9059cbb))
+-            mstore(add(p,4),and(to,0xffffffffffffffffffffffffffffffffffffffff))
+-            mstore(add(p,36),amount)
+-            if iszero(call(gas(),token,0,p,68,0,32)) { revert(0,0) }
+-            if returndatasize() {
+-                if or(lt(returndatasize(),32),iszero(eq(mload(0),1))) { revert(0,0) }
+-            }
+-        }
+-    }
+ }

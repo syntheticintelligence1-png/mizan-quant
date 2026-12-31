@@ -1,0 +1,992 @@
+{
+  "10-won": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "10-unwon": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1127.120608",
+        "trade_markout_usd": "0.141740769",
+        "trade_markout_bps": "1.257547491",
+        "end_minus_hodl_usd": "0.655335779",
+        "execution_at_prior_usd": "0.196188064",
+        "mean_abs_inventory_error_pp": "2.647895629",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1499376245773172333,
+          "cash": 3004768890
+        },
+        "exact": {
+          "volume_micro": 1127120608,
+          "markout": 141740769247104195771000,
+          "end": 655335778673437529779552,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1127.120608",
+        "trade_markout_usd": "0.141740769",
+        "trade_markout_bps": "1.257547491",
+        "end_minus_hodl_usd": "0.655335779",
+        "execution_at_prior_usd": "0.196188064",
+        "mean_abs_inventory_error_pp": "2.647895629",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1499376245773172333,
+          "cash": 3004768890
+        },
+        "exact": {
+          "volume_micro": 1127120608,
+          "markout": 141740769247104195771000,
+          "end": 655335778673437529779552,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1127.120608",
+        "trade_markout_usd": "0.141740769",
+        "trade_markout_bps": "1.257547491",
+        "end_minus_hodl_usd": "0.655335779",
+        "execution_at_prior_usd": "0.196188064",
+        "mean_abs_inventory_error_pp": "2.647895629",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1499376245773172333,
+          "cash": 3004768890
+        },
+        "exact": {
+          "volume_micro": 1127120608,
+          "markout": 141740769247104195771000,
+          "end": 655335778673437529779552,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "10-joined": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1275.750932",
+        "trade_markout_usd": "0.199218615",
+        "trade_markout_bps": "1.561579222",
+        "end_minus_hodl_usd": "17.000462966",
+        "execution_at_prior_usd": "0.205489127",
+        "mean_abs_inventory_error_pp": "5.583443520",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1398575459630232103,
+          "cash": 3153399212
+        },
+        "exact": {
+          "volume_micro": 1275750932,
+          "markout": 199218614841894049199200,
+          "end": 17000462966139012673791590,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1275.750932",
+        "trade_markout_usd": "0.199218615",
+        "trade_markout_bps": "1.561579222",
+        "end_minus_hodl_usd": "17.000462966",
+        "execution_at_prior_usd": "0.205489127",
+        "mean_abs_inventory_error_pp": "5.583443520",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1398575459630232103,
+          "cash": 3153399212
+        },
+        "exact": {
+          "volume_micro": 1275750932,
+          "markout": 199218614841894049199200,
+          "end": 17000462966139012673791590,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": false,
+      "report": {
+        "fills": 6,
+        "volume_usd": "1221.220745",
+        "trade_markout_usd": "0.174190825",
+        "trade_markout_bps": "1.426366412",
+        "end_minus_hodl_usd": "14.746236934",
+        "execution_at_prior_usd": "0.204137179",
+        "mean_abs_inventory_error_pp": "5.319276548",
+        "mints": 2,
+        "taker_activation_units": 690000,
+        "taker_activation_usd": "0.070181581",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1435360095184283123,
+          "cash": 3098869025
+        },
+        "exact": {
+          "volume_micro": 1221220745,
+          "markout": 174190825258345676041200,
+          "end": 14746236933783694506215770,
+          "taker_activation": 70181580755189159105000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "20-won": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "20-unwon": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1114.920547",
+        "trade_markout_usd": "0.143298541",
+        "trade_markout_bps": "1.285280293",
+        "end_minus_hodl_usd": "0.642708388",
+        "execution_at_prior_usd": "0.193368115",
+        "mean_abs_inventory_error_pp": "2.546163028",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1491032118345369017,
+          "cash": 3016968950
+        },
+        "exact": {
+          "volume_micro": 1114920547,
+          "markout": 143298540763825207634300,
+          "end": 642708387526769284561728,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1114.920547",
+        "trade_markout_usd": "0.143298541",
+        "trade_markout_bps": "1.285280293",
+        "end_minus_hodl_usd": "0.642708388",
+        "execution_at_prior_usd": "0.193368115",
+        "mean_abs_inventory_error_pp": "2.546163028",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1491032118345369017,
+          "cash": 3016968950
+        },
+        "exact": {
+          "volume_micro": 1114920547,
+          "markout": 143298540763825207634300,
+          "end": 642708387526769284561728,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1114.920547",
+        "trade_markout_usd": "0.143298541",
+        "trade_markout_bps": "1.285280293",
+        "end_minus_hodl_usd": "0.642708388",
+        "execution_at_prior_usd": "0.193368115",
+        "mean_abs_inventory_error_pp": "2.546163028",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1491032118345369017,
+          "cash": 3016968950
+        },
+        "exact": {
+          "volume_micro": 1114920547,
+          "markout": 143298540763825207634300,
+          "end": 642708387526769284561728,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "20-joined": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1263.550871",
+        "trade_markout_usd": "0.200806358",
+        "trade_markout_bps": "1.589222585",
+        "end_minus_hodl_usd": "17.342414042",
+        "execution_at_prior_usd": "0.202699161",
+        "mean_abs_inventory_error_pp": "5.646418063",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1390231352566894821,
+          "cash": 3165599272
+        },
+        "exact": {
+          "volume_micro": 1263550871,
+          "markout": 200806358173546891675500,
+          "end": 17342414041505923345724552,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1263.550871",
+        "trade_markout_usd": "0.200806358",
+        "trade_markout_bps": "1.589222585",
+        "end_minus_hodl_usd": "17.342414042",
+        "execution_at_prior_usd": "0.202699161",
+        "mean_abs_inventory_error_pp": "5.646418063",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1390231352566894821,
+          "cash": 3165599272
+        },
+        "exact": {
+          "volume_micro": 1263550871,
+          "markout": 200806358173546891675500,
+          "end": 17342414041505923345724552,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": false,
+      "report": {
+        "fills": 6,
+        "volume_usd": "1209.020684",
+        "trade_markout_usd": "0.175760638",
+        "trade_markout_bps": "1.453743850",
+        "end_minus_hodl_usd": "15.088170812",
+        "execution_at_prior_usd": "0.201329275",
+        "mean_abs_inventory_error_pp": "5.382250351",
+        "mints": 2,
+        "taker_activation_units": 690000,
+        "taker_activation_usd": "0.070181581",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1427015976020155059,
+          "cash": 3111069085
+        },
+        "exact": {
+          "volume_micro": 1209020684,
+          "markout": 175760638399357491105300,
+          "end": 15088170812284112700375194,
+          "taker_activation": 70181580755189159105000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "50-won": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 2,
+        "volume_usd": "148.630324",
+        "trade_markout_usd": "0.057015425",
+        "trade_markout_bps": "3.836056039",
+        "end_minus_hodl_usd": "4.612757275",
+        "execution_at_prior_usd": "0.008838513",
+        "mean_abs_inventory_error_pp": "2.059588648",
+        "mints": 1,
+        "taker_activation_units": 230000,
+        "taker_activation_usd": "0.031778625",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1674679401019278790,
+          "cash": 2748630322
+        },
+        "exact": {
+          "volume_micro": 148630324,
+          "markout": 57015425196807817431100,
+          "end": 4612757274953390489972023,
+          "taker_activation": 31778624974367444345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "50-unwon": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1122.240713",
+        "trade_markout_usd": "0.142029637",
+        "trade_markout_bps": "1.265589771",
+        "end_minus_hodl_usd": "0.649950649",
+        "execution_at_prior_usd": "0.194725863",
+        "mean_abs_inventory_error_pp": "2.607203290",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1496038454620914162,
+          "cash": 3009648785
+        },
+        "exact": {
+          "volume_micro": 1122240713,
+          "markout": 142029636711279376271200,
+          "end": 649950649365094642308008,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1122.240713",
+        "trade_markout_usd": "0.142029637",
+        "trade_markout_bps": "1.265589771",
+        "end_minus_hodl_usd": "0.649950649",
+        "execution_at_prior_usd": "0.194725863",
+        "mean_abs_inventory_error_pp": "2.607203290",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1496038454620914162,
+          "cash": 3009648785
+        },
+        "exact": {
+          "volume_micro": 1122240713,
+          "markout": 142029636711279376271200,
+          "end": 649950649365094642308008,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": true,
+      "report": {
+        "fills": 5,
+        "volume_usd": "1122.240713",
+        "trade_markout_usd": "0.142029637",
+        "trade_markout_bps": "1.265589771",
+        "end_minus_hodl_usd": "0.649950649",
+        "execution_at_prior_usd": "0.194725863",
+        "mean_abs_inventory_error_pp": "2.607203290",
+        "mints": 1,
+        "taker_activation_units": 575000,
+        "taker_activation_usd": "0.059096149",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1496038454620914162,
+          "cash": 3009648785
+        },
+        "exact": {
+          "volume_micro": 1122240713,
+          "markout": 142029636711279376271200,
+          "end": 649950649365094642308008,
+          "taker_activation": 59096148627671500000000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ],
+  "50-joined": [
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 0,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1270.871037",
+        "trade_markout_usd": "0.199519426",
+        "trade_markout_bps": "1.569942350",
+        "end_minus_hodl_usd": "17.136915137",
+        "execution_at_prior_usd": "0.204038875",
+        "mean_abs_inventory_error_pp": "5.608633782",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1395237676593344264,
+          "cash": 3158279107
+        },
+        "exact": {
+          "volume_micro": 1270871037,
+          "markout": 199519426266562002998400,
+          "end": 17136915136634088598656789,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 100,
+      "same": true,
+      "report": {
+        "fills": 7,
+        "volume_usd": "1270.871037",
+        "trade_markout_usd": "0.199519426",
+        "trade_markout_bps": "1.569942350",
+        "end_minus_hodl_usd": "17.136915137",
+        "execution_at_prior_usd": "0.204038875",
+        "mean_abs_inventory_error_pp": "5.608633782",
+        "mints": 2,
+        "taker_activation_units": 805000,
+        "taker_activation_usd": "0.090874774",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1395237676593344264,
+          "cash": 3158279107
+        },
+        "exact": {
+          "volume_micro": 1270871037,
+          "markout": 199519426266562002998400,
+          "end": 17136915136634088598656789,
+          "taker_activation": 90874773602038944345000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    },
+    {
+      "extra": {
+        "own": 794,
+        "outside": 711,
+        "wide": 3070,
+        "switch": 386
+      },
+      "dispatch": 500,
+      "same": false,
+      "report": {
+        "fills": 6,
+        "volume_usd": "1216.340850",
+        "trade_markout_usd": "0.174484491",
+        "trade_markout_bps": "1.434503259",
+        "end_minus_hodl_usd": "14.882682251",
+        "execution_at_prior_usd": "0.202679779",
+        "mean_abs_inventory_error_pp": "5.344466497",
+        "mints": 2,
+        "taker_activation_units": 690000,
+        "taker_activation_usd": "0.070181581",
+        "maker_gas_usd": null,
+        "maker_net_markout_usd": null,
+        "maker_net_end_usd": null,
+        "ending": {
+          "eth": 1432022307325152398,
+          "cash": 3103748920
+        },
+        "exact": {
+          "volume_micro": 1216340850,
+          "markout": 174484491386824232569800,
+          "end": 14882682251216966553120495,
+          "taker_activation": 70181580755189159105000,
+          "denominator": 1000000000000000000000000
+        }
+      }
+    }
+  ]
+}
