@@ -1,0 +1,27 @@
+[package]
+name = "mizan-base-arb"
+version = "0.1.0"
+edition = "2021"
+description = "Engine #3 Base Mainnet (chainId = 8453) 200ms Halal Pure-Spot SwapMath Cyclic Arb & Sequencer Runner"
+license = "MIT"
+
+[lib]
+name = "mizan_base_arb"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mizan-base-arb"
+path = "src/main.rs"
+
+[dependencies]
+mizan-engine2-bnb = { path = "../.." }
+ruint = "1.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.10", features = ["json"] }
+hex = "0.4"
+k256 = { version = "0.13", default-features = false, features = ["ecdsa"] }
+tiny-keccak = { version = "2.0", features = ["keccak"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "0.26"
+url = "2.5"

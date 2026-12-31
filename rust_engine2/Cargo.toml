@@ -1,3 +1,7 @@
+[workspace]
+members = [".", "crates/mizan-base-arb"]
+resolver = "2"
+
 [package]
 name = "mizan-engine2-bnb"
 version = "2.2.0"

@@ -1,9 +1,23 @@
-# Project MIZAN v3.1 (`mizan-quant`)
+# Project MIZAN (`mizan-quant`)
 
-**Router-Native, Sovereign, Zero-LVR Uniswap v4 Dynamic-Fee PropAMM, Split-Book Dual-Wall CLOB, Non-Custodial ERC-4626 Pooled Vault, and V3-Anchored ERC-6909 Phantom Omnibus — Live-Verified on Ethereum Mainnet.**
+**Router-Native, Sovereign, Zero-LVR Uniswap v4 PropAMM, Base Mainnet (`chainId = 8453`) Singularity Stack (Engines #1–#4), Split-Book Dual-Wall CLOB, Zero-Admin Immutable ERC-4626 Alpha Vault, and `$0`-Capital `PoolManager.unlock()` Cyclic Arbitrage — 100% Strictly Halal Pure-Spot.**
 
 > **Full Live Ethereum Mainnet Performance & 42-Fill Forensic Ledger:** [`PERFORMANCE.md`](PERFORMANCE.md)  
-> **Machine-Readable Mainnet Telemetry Dataset:** [`results/canary_v31_final_report.json`](results/canary_v31_final_report.json)
+> **Machine-Readable Mainnet Telemetry Dataset:** [`results/canary_v31_final_report.json`](results/canary_v31_final_report.json)  
+> **Live Base Mainnet `200ms` Shadow Capture (`300` blocks / `24,000` cycles):** [`results/base_arb_shadow_capture.json`](results/base_arb_shadow_capture.json)
+
+---
+
+## Base Mainnet (`chainId = 8453`) Singularity Stack (Engines #1–#4, Gate 1 + Gate 2 Verified)
+
+Built and fork-verified on live Base Mainnet (`200ms` Denim, `0.005 gwei` base fee, `0%` PBS bribe, `0%` MIZAN fee vs `16.67%–25%` rival Uniswap protocol fee):
+
+| Engine / Module | Contracts / Crate | Verified Size / LOC / Gate |
+| :--- | :--- | :--- |
+| **Engines #1 + #2 (Hook & Clone Factory)** | [`MizanOmnibusV3Hook.sol`](contracts/MizanOmnibusV3Hook.sol), [`MizanCloneFactory.sol`](contracts/MizanCloneFactory.sol) | `22,443 B` runtime (`<= 24,576 B`), **`0`** `GASPRICE`/`BASEFEE`/`ORIGIN`/`COINBASE` opcodes, **`0`** `BeforeSwapDelta`, `$0/day`-keeper self-teleporting `slot0`, `Spot ⋈ 36s-TWAP`, DST-safe UTC Weekend Air-Gap (`EURC/USDC`, `PAXG/USDC`), Base meadows (`TAO`/`AERO`/`UNI`/capped `noice`; hard-excluding `VVV`/`AAVE`/`MORPHO`/`cbETH`/`wstETH`), EIP-1167 clones + `10%` `Ujrah` splitter (`4,887 B` / `1,165 B`) |
+| **Engine #3 (`$0`-Cap Cyclic Arb & Firepit)** | [`MizanZeroCapUnlockExecutor.sol`](contracts/MizanZeroCapUnlockExecutor.sol), [`rust_engine2/crates/mizan-base-arb`](rust_engine2/crates/mizan-base-arb) | `14,324 B` runtime; `0%`-fee `PoolManager.unlock()` atomic cycles + Halal-whitelisted Base Firepit Knapsack (`uniSpent` guard, `NonHalalTokenForbidden`); Rust `ws_newHeads+multicall3` engine (`7/7` tests + `300`-block live Base shadow run: `24,000` cycles in `59.33s`, `12–38 ms` solve, `tx_broadcast_count = 0`) |
+| **Engine #4 Core (Immutable Vault)** | [`MizanAlphaVaultV2.sol`](contracts/MizanAlphaVaultV2.sol), [`ERC4626.sol`](contracts/libs/ERC4626.sol), [`MizanAlphaMath.sol`](contracts/libs/MizanAlphaMath.sol) | **`250` non-empty LOC (`< 300`)**, `15,407 B` runtime, **`0`** admin/owner/upgrade ABI selectors (`46` functions), path-independent `isqrt((P_t * 1e36) / P_0)` `+0.000000%` HODL ratchet, `inventorySkewBps <= 1500` |
+| **Unified Base Deploy & Verification Gate** | [`DeployBaseSingularityStack.s.sol`](contracts/script/DeployBaseSingularityStack.s.sol), [`verify_base_stack.sh`](scripts/verify_base_stack.sh), [`check_bytecode_and_loc.py`](scripts/check_bytecode_and_loc.py) | `39/39` baseline + challenger tests, `27/27` live Base fork/fuzz/invariant suites (`10,000` fuzz runs, `4/4` invariants / `1,536` calls / `0` reverts, `IStateView.getLiquidity > 1e18`), `8/8` Rust release tests; Base fork deploy dry-run **`22.52M` gas (`0.000248 ETH`)** for all 4 engines + 4 flagship vaults |
 
 ---
 
@@ -75,14 +89,17 @@ Self-funded with `$510` on native `ETH(0)/USDC` (`tickSpacing = 10`) competing h
 ## Quickstart Verification
 
 ```bash
-# 1. Run Foundry local unit & fuzz tests (Solc 0.8.26, Cancun EVM — 26/26 PASS)
-forge test --match-contract "MizanDynamicFeeHookTest|MizanV2HookTest|MizanV4InverseRoutingTest" -vv
+# 1. Run full Base Mainnet (8453) build, fork/fuzz/invariant, opcode/LOC, Rust & shadow gate
+BASE_RPC_URL=https://mainnet.base.org bash scripts/verify_base_stack.sh
 
-# 2. Run live Ethereum Mainnet fork suites (requires ETH_RPC_URL)
-forge test --match-contract "MizanSplitBookFork|MizanSplitBookVaultFork|MizanPhantomOmnibusFork|MizanHookFactoryFork" --fork-url "$ETH_RPC_URL" -vv
+# 2. Dry-run Base Mainnet unified deployment script on live Base fork (ZERO broadcasts, ZERO secrets)
+forge script contracts/script/DeployBaseSingularityStack.s.sol:DeployBaseSingularityStack --fork-url https://mainnet.base.org -vv
 
-# 3. Run Rust Engine 2 800-shock release parity & latency benchmark + compile live keeper
+# 3. Run Foundry local unit, fuzz & challenger tests (Solc 0.8.26, Cancun EVM — 39/39 PASS)
+forge test --match-contract "MizanDynamicFeeHookTest|MizanV2HookTest|MizanV4InverseRoutingTest|MizanChallengerProbesTest" -vv
+
+# 4. Run Rust workspace tests + live Base shadow run (ZERO broadcasts)
 cd rust_engine2
-cargo test --release -- --nocapture
-cargo check --release --features eth-keeper --bin mizan-eth-keeper
+cargo test --workspace --release -- --nocapture
+cargo run --release -p mizan-base-arb -- --shadow --max-ticks 60 --timeout-sec 30
 ```

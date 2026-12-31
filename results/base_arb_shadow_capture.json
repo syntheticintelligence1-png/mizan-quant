@@ -1,0 +1,16 @@
+{
+  "chain_id": 8453,
+  "cum_gross_usd": 0.0,
+  "cum_net_surplus_usd": 0.0,
+  "elapsed_sec": 59.33,
+  "engine": "mizan-base-arb",
+  "final_feed_mode": "ws_newHeads+multicall3",
+  "max_solve_latency_us": 38166.0,
+  "positive_net_opportunities": 0,
+  "shadow_mode": true,
+  "ticks_completed": 300,
+  "total_cycles_evaluated": 24000,
+  "tx_broadcast_count": 0,
+  "sample_first_tick": "[tick=  1 | blk=77464250] feed=ws_newHeads+multicall3 ws_head=true baseFee=0.00500gwei pools=16/16 cycles=80 solve=14239.6us | bnb=$0.0000 gross=$0.0000 gas=$0.00237 net=$-0.0024 halal=PASS_100PCT_PURE_SPOT tx_broadcast=false route=none",
+  "sample_last_tick": "[tick=300 | blk=77464549] feed=ws_newHeads+multicall3 ws_head=true baseFee=0.00500gwei pools=16/16 cycles=80 solve=15084.2us | bnb=$0.0000 gross=$0.0000 gas=$0.00237 net=$-0.0024 halal=PASS_100PCT_PURE_SPOT tx_broadcast=false route=none"
+}
