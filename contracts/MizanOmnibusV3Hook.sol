@@ -68,7 +68,8 @@ contract MizanOmnibusV3Hook {
     uint256 internal constant TSLOT_INTERNAL_UNLOCK = 0x7101;
     uint256 internal constant TSLOT_JIT_STATE       = 0x7102;
     uint256 internal constant TSLOT_ANCHOR_SP       = 0x7103;
-    uint256 internal constant TSLOT_LP_OWNER        = 0x7104;
+    uint256 internal constant FLOW0 = 0x710b;
+    uint256 internal constant FLOW1 = 0x710c;
     uint256 internal constant TSLOT_ULK_META        = 0x7105;
     uint256 internal constant TSLOT_ULK_LP_OWNER    = 0x7106;
     uint256 internal constant TSLOT_ULK_PID         = 0x7107;
@@ -189,6 +190,9 @@ contract MizanOmnibusV3Hook {
     }
 
     constructor(address _poolManager, address _owner, address _keeper) {
+        // Keep the three-address Singularity constructor. Each instance
+        // owns its immutable stateless solver, with no registry or upgrade path.
+        arc = new ArcWall();
         if (_poolManager == address(0) || _owner == address(0) || _keeper == address(0) || _owner == _keeper) {
             revert InvalidConfig();
         }
@@ -235,11 +239,16 @@ contract MizanOmnibusV3Hook {
     }
 
     function readPoolSlot0(bytes32 poolId) public view returns (uint160 sqrtPriceX96, int24 tick) {
+        (sqrtPriceX96, tick,) = _mip001Slot0(poolId);
+    }
+
+    function _mip001Slot0(bytes32 poolId) internal view returns (uint160 sqrtPriceX96, int24 tick, uint24 protocol) {
         bytes32 stateSlot = keccak256(abi.encodePacked(poolId, POOLS_SLOT));
         bytes32 word = IPoolManagerV3H(POOL_MANAGER).extsload(stateSlot);
         assembly ("memory-safe") {
             sqrtPriceX96 := and(word, 0xffffffffffffffffffffffffffffffffffffffff)
             tick := signextend(2, and(shr(160, word), 0xffffff))
+            protocol := and(shr(184, word), 0xffffff)
         }
     }
 
@@ -350,7 +359,7 @@ contract MizanOmnibusV3Hook {
 
         uint256 amt = currency == address(0) ? msg.value : amount;
         if (amt == 0) revert InvalidConfig();
-        if (currency != address(0)) _safeTransferFrom(currency, msg.sender, address(this), amt);
+        // The single-use command binds this exact payer, asset and amount.
 
         address lpOwner = msg.sender;
         _unlockAction(ACT_DEPOSIT_6909, lpOwner, bytes32(0), currency, amt, address(0), 0, 0, 0);
@@ -603,7 +612,7 @@ contract MizanOmnibusV3Hook {
             : _ceilTick(refTick, key.tickSpacing);
         uint160 targetSp = _getSqrtRatioAtTick(seamTick);
 
-        (uint160 curSp, int24 curTick) = readPoolSlot0(pid);
+        (uint160 curSp, int24 curTick, uint24 protocol) = _mip001Slot0(pid);
 
         if (cfg.restingLiq > 0) {
             _modifyLiqAndSettle(
@@ -619,7 +628,7 @@ contract MizanOmnibusV3Hook {
                 key, SwapParams(targetSp < curSp, -1, targetSp), ""
             );
             _settlePair(lpOwner, key, sd);
-            (curSp, curTick) = readPoolSlot0(pid);
+            (curSp, curTick, protocol) = _mip001Slot0(pid);
         }
 
         // ── 3. MATERIALIZE 100% PURE ONE-SIDED JIT WALL FROM TENANT ERC-6909 BALANCE ──
@@ -636,9 +645,9 @@ contract MizanOmnibusV3Hook {
             matHi = matLo + cfg.halfWidthTicks;
         }
         uint128 jitL;
+        uint160 sa = _getSqrtRatioAtTick(matLo);
+        uint160 sb = _getSqrtRatioAtTick(matHi);
         {
-            uint160 sa = _getSqrtRatioAtTick(matLo);
-            uint160 sb = _getSqrtRatioAtTick(matHi);
             if (sb > sa) {
                 uint16 hc = cfg.haircutBps;
                 if (params.zeroForOne && bal1 > 0) {
@@ -651,22 +660,7 @@ contract MizanOmnibusV3Hook {
 
         if (jitL == 0) revert InsufficientOmnibusSide();
 
-        _modifyLiqAndSettle(lpOwner, key, matLo, matHi, int256(uint256(jitL)), JIT_SALT);
-
         uint256 maxPost = uint256(cfg.maxPostDriftBps);
-        assembly ("memory-safe") {
-            let packed := or(
-                1,
-                or(
-                    shl(1, and(matLo, 0xffffff)),
-                    or(shl(25, and(matHi, 0xffffff)), or(shl(49, jitL), shl(177, and(maxPost, 0xffff))))
-                )
-            )
-            tstore(TSLOT_JIT_STATE, packed)
-            tstore(TSLOT_ANCHOR_SP, refSp)
-            tstore(TSLOT_LP_OWNER, lpOwner)
-        }
-
         // ── 4. UNCONDITIONAL LVR FLOOR + SYMMETRIC EXACT-IN/EXACT-OUT SIZE-CONVEX + OVERSHOOT FEE ──
         bool spokeC0 = cfg.spokeIsCurrency0;
         bool isRecycling = spokeC0 ? (!params.zeroForOne) : params.zeroForOne;
@@ -686,6 +680,73 @@ contract MizanOmnibusV3Hook {
             fOver
         );
 
+        // MIP-001. Direct flagship V3 anchors only. Skip bitmap-word
+        // crossings. A zero-liquidity gap to the wall consumes no input.
+        bool down = params.zeroForOne;
+        if (params.amountSpecified < 0 && protocol == 0 && block.chainid == 8453
+            && !inv && !spokeC0 && !cfg.weekendOnly && !cfg.comexAirGapEnabled
+            && !blackoutConfigs[pid].enabled && key.currency0 == BASE_WETH
+            && ((key.currency1 == BASE_AERO && anchor == 0x3d5D143381916280ff91407FeBEB52f2b60f33Cf)
+                || (key.currency1 == BASE_TAO && anchor == 0x82dD34C6631C286cDD1dB16f2c232f60E402Dd5A))
+            && (down ? curSp >= sb : curSp <= sa)
+            && _mip001SameWord(matLo, matHi, key.tickSpacing)) {
+            uint256 result = arc.select(
+                ArcWall.Mip001Wall(down ? sb : sa, down ? sa : sb, jitL, uint256(-params.amountSpecified), down),
+                spotSp, feePips, cfg.maxFeePips, params.sqrtPriceLimitX96, refSp, maxPost
+            );
+            feePips = uint24(result);
+            jitL = uint128(result >> 24);
+            uint160 certified = uint160(result >> 152);
+            // Retain the shortest aligned prefix whose far boundary lies
+            // strictly past the user limit. A reachable boundary stays funded.
+            uint160 limit=params.sqrtPriceLimitX96;
+            // Each step floors net input, so the sum cannot exceed the
+            // whole-order net. In a wall with at least jitL throughout, the
+            // furthest reachable root is bounded by a single uninterrupted
+            // step using only jitL. Rounding at intermediate steps consumes
+            // extra input. Earlier trades in the gap can only reduce reach.
+            uint256 gross=uint256(-params.amountSpecified);
+            if (certified != 0) {
+                if (down ? certified>limit : certified<limit) limit=certified;
+            } else if (gross<=type(uint96).max && jitL!=0 && sb<=type(uint112).max) {
+                uint256 net=gross*(1_000_000-uint256(feePips))/1_000_000;
+                if (down) {
+                    uint256 scale=uint256(jitL)<<96;
+                    uint256 end=_mulDivUp(scale,sb,scale+net*sb);
+                    if (end>limit) limit=uint160(end);
+                } else {
+                    uint256 end=sa+(net<<96)/jitL;
+                    if (end<limit) limit=uint160(end);
+                }
+            }
+            int24 spacing=key.tickSpacing;
+            if ((down ? limit>sa : limit<sb) && matHi-matLo>spacing
+                && (matHi-matLo)%spacing==0) {
+                int24 left=1;
+                int24 right=(matHi-matLo)/spacing;
+                while (left<right) {
+                    int24 mid=(left+right)/2;
+                    uint160 edge=_getSqrtRatioAtTick(down ? matHi-mid*spacing : matLo+mid*spacing);
+                    if (down ? limit>edge : limit<edge) right=mid;
+                    else left=mid+1;
+                }
+                if (down) matLo=matHi-left*spacing;
+                else matHi=matLo+left*spacing;
+            }
+        }
+        _modifyLiqAndSettle(lpOwner, key, matLo, matHi, int256(uint256(jitL)), JIT_SALT);
+
+        assembly ("memory-safe") {
+            // Exactly 512 bits. The nonzero JIT liquidity itself is the active flag.
+            // word A = L128 | lo24 | hi24 | drift16 | low64(root)
+            // word B = high96(root) | owner160
+            let state := or(and(jitL, 0xffffffffffffffffffffffffffffffff), shl(128, and(matLo, 0xffffff)))
+            state := or(state, shl(152, and(matHi, 0xffffff)))
+            state := or(state, shl(176, and(maxPost, 0xffff)))
+            tstore(TSLOT_JIT_STATE, or(state, shl(192, refSp)))
+            tstore(TSLOT_ANCHOR_SP, or(shl(96, lpOwner), shr(64, and(refSp, 0xffffffffffffffffffffffffffffffffffffffff))))
+        }
+
         return (this.beforeSwap.selector, 0, feePips | OVERRIDE_FEE_FLAG);
     }
 
@@ -696,7 +757,6 @@ contract MizanOmnibusV3Hook {
     {
         if (sender == address(this)) return (this.afterSwap.selector, 0);
 
-        uint256 active;
         int24 matLo;
         int24 matHi;
         uint128 jitL;
@@ -705,19 +765,19 @@ contract MizanOmnibusV3Hook {
         address lpOwner;
         assembly ("memory-safe") {
             let st := tload(TSLOT_JIT_STATE)
-            active := and(st, 1)
-            matLo := signextend(2, and(shr(1, st), 0xffffff))
-            matHi := signextend(2, and(shr(25, st), 0xffffff))
-            jitL := and(shr(49, st), 0xffffffffffffffffffffffffffffffff)
-            maxPostDrift := and(shr(177, st), 0xffff)
-            anchorSp := tload(TSLOT_ANCHOR_SP)
-            lpOwner := tload(TSLOT_LP_OWNER)
+            let aux := tload(TSLOT_ANCHOR_SP)
+            jitL := and(st, 0xffffffffffffffffffffffffffffffff)
+            matLo := signextend(2, shr(128, st))
+            matHi := signextend(2, shr(152, st))
+            maxPostDrift := and(shr(176, st), 0xffff)
+            anchorSp := or(shr(192, st), shl(64, and(aux, 0xffffffffffffffffffffffff)))
+            lpOwner := shr(96, aux)
             tstore(TSLOT_JIT_STATE, 0)
-            tstore(TSLOT_LP_OWNER, 0)
+            tstore(TSLOT_ANCHOR_SP, 0)
         }
 
         bytes32 pid = computePoolId(key);
-        if (active == 1 && jitL > 0) {
+        if (jitL > 0) {
             _modifyLiqAndSettle(lpOwner, key, matLo, matHi, -int256(uint256(jitL)), JIT_SALT);
 
             (uint160 postSp, int24 postTick) = readPoolSlot0(pid);
@@ -739,12 +799,23 @@ contract MizanOmnibusV3Hook {
             }
         }
 
+        _flush(key);
         return (this.afterSwap.selector, 0);
     }
 
     // ═══════════════════════════════════════════════════════════════════════════
     //  INTERNAL RESTING ANCHOR, LVR FLOOR & PIECEWISE INVERSE-ROUTING FEE MATH
     // ═══════════════════════════════════════════════════════════════════════════
+
+    ArcWall private immutable arc;
+
+    // The manager validates positive spacing and aligned endpoints on mint.
+    function _mip001SameWord(int24 lo, int24 hi, int24 spacing) internal pure returns (bool same) {
+        assembly ("memory-safe") {
+            let k := signextend(2, spacing)
+            same := eq(sar(8, sdiv(signextend(2, lo), k)), sar(8, sdiv(signextend(2, hi), k)))
+        }
+    }
 
     function _computeBaseAndOvershootFloors(
         bytes32 pid,
@@ -1036,26 +1107,37 @@ contract MizanOmnibusV3Hook {
         int24 hi,
         uint128 rLiq
     ) internal {
+        address manager=POOL_MANAGER;
         assembly ("memory-safe") {
             let meta := or(
                 and(act, 0xff),
                 or(shl(8, and(lo, 0xffffff)), or(shl(32, and(hi, 0xffffff)), shl(56, rLiq)))
             )
-            tstore(TSLOT_ULK_META, meta)
-            tstore(TSLOT_ULK_LP_OWNER, lpOwner)
-            tstore(TSLOT_ULK_PID, pid)
-            tstore(TSLOT_ULK_CURRENCY, currency)
-            tstore(TSLOT_ULK_AMOUNT, amount)
-            tstore(TSLOT_ULK_RECIPIENT, recipient)
-            tstore(TSLOT_INTERNAL_UNLOCK, 1)
+            // Loom. PM echoes the six-word command in unlockCallback. Store
+            // only a one-use commitment. Withdrawal results keep their own slots.
+            let p:=mload(0x40)
+            mstore(p,shl(224,0x48c89491))
+            mstore(add(p,4),32)
+            mstore(add(p,36),192)
+            let q:=add(p,68)
+            mstore(q,meta)
+            mstore(add(q,32),and(lpOwner,0xffffffffffffffffffffffffffffffffffffffff))
+            mstore(add(q,64),pid)
+            mstore(add(q,96),and(currency,0xffffffffffffffffffffffffffffffffffffffff))
+            mstore(add(q,128),amount)
+            mstore(add(q,160),and(recipient,0xffffffffffffffffffffffffffffffffffffffff))
+            let ticket:=keccak256(q,192)
+            if or(iszero(ticket),tload(TSLOT_ULK_META)) { revert(0,0) }
+            tstore(TSLOT_ULK_META,ticket)
+            if iszero(call(gas(),manager,0,p,260,0,0)) {
+                returndatacopy(p,0,returndatasize())
+                revert(p,returndatasize())
+            }
+            if tload(TSLOT_ULK_META) { revert(0,0) }
         }
-        IPoolManagerV3H(POOL_MANAGER).unlock("");
-        assembly ("memory-safe") { tstore(TSLOT_INTERNAL_UNLOCK, 0) }
     }
 
     function unlockCallback(bytes calldata data) external onlyPoolManager returns (bytes memory) {
-        data;
-        uint256 ok;
         uint8 act;
         address lpOwner;
         bytes32 pid;
@@ -1066,48 +1148,73 @@ contract MizanOmnibusV3Hook {
         int24 hi;
         uint128 rLiq;
         assembly ("memory-safe") {
-            ok := tload(TSLOT_INTERNAL_UNLOCK)
-            tstore(TSLOT_INTERNAL_UNLOCK, 0)
-            let meta := tload(TSLOT_ULK_META)
+            if iszero(eq(data.length,192)) { revert(0,0) }
+            let p:=mload(0x40)
+            calldatacopy(p,data.offset,192)
+            let ticket:=tload(TSLOT_ULK_META)
+            if or(iszero(ticket),xor(ticket,keccak256(p,192))) { revert(0,0) }
+            let meta:=mload(p)
+            tstore(TSLOT_ULK_META, 0)
             act := and(meta, 0xff)
             lo := signextend(2, and(shr(8, meta), 0xffffff))
             hi := signextend(2, and(shr(32, meta), 0xffffff))
             rLiq := and(shr(56, meta), 0xffffffffffffffffffffffffffffffff)
-            lpOwner := tload(TSLOT_ULK_LP_OWNER)
-            pid := tload(TSLOT_ULK_PID)
-            currency := tload(TSLOT_ULK_CURRENCY)
-            amount := tload(TSLOT_ULK_AMOUNT)
-            recipient := tload(TSLOT_ULK_RECIPIENT)
+            lpOwner := mload(add(p,32))
+            pid := mload(add(p,64))
+            currency := mload(add(p,96))
+            amount := mload(add(p,128))
+            recipient := mload(add(p,160))
         }
-        if (ok != 1) revert Unauthorized();
+        if (act == 0) revert Unauthorized();
 
         if (act == ACT_DEPOSIT_6909) {
             if (currency == address(0)) {
                 IPoolManagerV3H(POOL_MANAGER).settle{value: amount}();
             } else {
                 IPoolManagerV3H(POOL_MANAGER).sync(currency);
-                _safeTransfer(currency, POOL_MANAGER, amount);
-                IPoolManagerV3H(POOL_MANAGER).settle();
+                _safeTransferFrom(currency, lpOwner, POOL_MANAGER, amount);
+                if (IPoolManagerV3H(POOL_MANAGER).settle() != amount) revert TransferFailed();
             }
-            IPoolManagerV3H(POOL_MANAGER).mint(address(this), uint256(uint160(currency)), amount);
+            _claim(currency, amount, true);
             vaultBalance[lpOwner][currency] += amount;
         } else if (pid == bytes32(0) && act == ACT_WITHDRAW_6909) {
-            _burnAndTake(lpOwner, currency, amount, recipient);
+            _burnAndTake(lpOwner, currency, amount, recipient, 0);
         } else {
             PoolKey memory key = _loadPoolKey(pid);
             if (act == ACT_SEED_ANCHOR) {
                 _modifyLiqAndSettle(lpOwner, key, lo, hi, int256(uint256(rLiq)), ANCHOR_SALT);
+                _flush(key);
             } else {
                 if (rLiq > 0) {
                     _modifyLiqAndSettle(lpOwner, key, lo, hi, -int256(uint256(rLiq)), ANCHOR_SALT);
                 }
                 if (act == ACT_WITHDRAW_6909) {
-                    _burnAndTake(lpOwner, currency, amount, recipient);
+                    // Split the removal credit into the requested currency and its sibling.
+                    // Only the residual after the payout needs conversion to or from claims.
+                    int256 pair;
+                    assembly ("memory-safe") {
+                        pair := tload(FLOW0)
+                        tstore(FLOW0, 0)
+                    }
+                    bool first = currency == key.currency0;
+                    _convert(first ? key.currency1 : key.currency0, first ? int128(pair) : pair >> 128);
+                    uint256 credit = uint256(first ? pair >> 128 : int256(int128(pair)));
+                    if (credit > amount) {
+                        _claim(currency, credit - amount, true);
+                        credit = amount;
+                    }
+                    _burnAndTake(lpOwner, currency, amount, recipient, credit);
                 } else if (act == ACT_WITHDRAW_ALL) {
                     uint256 amt0 = vaultBalance[lpOwner][key.currency0];
                     uint256 amt1 = vaultBalance[lpOwner][key.currency1];
-                    if (amt0 > 0) _burnAndTake(lpOwner, key.currency0, amt0, recipient);
-                    if (amt1 > 0) _burnAndTake(lpOwner, key.currency1, amt1, recipient);
+                    // A positive anchor payout is already a PM credit. Only free claims need burning.
+                    int256 pair;
+                    assembly ("memory-safe") {
+                        pair := tload(FLOW0)
+                        tstore(FLOW0,0)
+                    }
+                    if (amt0 > 0) _burnAndTake(lpOwner, key.currency0, amt0, recipient, uint128(int128(pair >> 128)));
+                    if (amt1 > 0) _burnAndTake(lpOwner, key.currency1, amt1, recipient, uint128(int128(pair)));
                     assembly ("memory-safe") {
                         tstore(TSLOT_ULK_CURRENCY, amt0)
                         tstore(TSLOT_ULK_AMOUNT, amt1)
@@ -1126,48 +1233,109 @@ contract MizanOmnibusV3Hook {
         int256 liqDelta,
         bytes32 salt
     ) internal {
-        (int256 d, ) = IPoolManagerV3H(POOL_MANAGER).modifyLiquidity(
-            key, ModifyLiquidityParams(lo, hi, liqDelta, salt), ""
-        );
+        // Same ABI prefix as the Ethereum single-cell manager. Copy the five
+        // canonical in-memory key words, followed by four parameters and empty bytes.
+        address manager = POOL_MANAGER;
+        int256 d;
+        assembly ("memory-safe") {
+            let p:=mload(0x40)
+            mstore(p,shl(224,0x5a6bcfda))
+            mcopy(add(p,4),key,160)
+            mstore(add(p,164),signextend(2,lo))
+            mstore(add(p,196),signextend(2,hi))
+            mstore(add(p,228),liqDelta)
+            mstore(add(p,260),salt)
+            mstore(add(p,292),320)
+            mstore(add(p,324),0)
+            if iszero(call(gas(),manager,0,p,356,0,64)) {
+                returndatacopy(p,0,returndatasize())
+                revert(p,returndatasize())
+            }
+            if lt(returndatasize(),64) { revert(0,0) }
+            d:=mload(0)
+        }
         _settlePair(lpOwner, key, d);
     }
 
     function _settlePair(address lpOwner, PoolKey memory key, int256 d) internal {
-        _settle6909ForTenant(lpOwner, key.currency0, int256(int128(d >> 128)));
-        _settle6909ForTenant(lpOwner, key.currency1, int256(int128(d)));
+        // Both lanes belong to the same JIT frame. Issue one snapshot and one publish.
+        int256 prior;
+        assembly ("memory-safe") { prior := tload(FLOW0) }
+        int256 x = _stage(prior >> 128, lpOwner, key.currency0, d >> 128);
+        int256 y = _stage(int128(prior), lpOwner, key.currency1, int128(d));
+        assembly ("memory-safe") {
+            tstore(FLOW0, or(shl(128, x), and(y, 0xffffffffffffffffffffffffffffffff)))
+        }
     }
 
-    function _burnAndTake(address lpOwner, address currency, uint256 amount, address recipient) internal {
+    function _burnAndTake(address lpOwner, address currency, uint256 amount, address recipient, uint256 credit) internal {
         if (vaultBalance[lpOwner][currency] < amount) revert InsufficientOmnibusSide();
         vaultBalance[lpOwner][currency] -= amount;
-        IPoolManagerV3H(POOL_MANAGER).burn(address(this), uint256(uint160(currency)), amount);
-        IPoolManagerV3H(POOL_MANAGER).take(currency, recipient, amount);
-    }
-
-    function _settle6909ForTenant(address lpOwner, address currency, int256 delta) internal {
-        if (delta < 0) {
-            uint256 owed = uint256(-delta);
-            if (vaultBalance[lpOwner][currency] < owed) revert InsufficientOmnibusSide();
-            vaultBalance[lpOwner][currency] -= owed;
-            IPoolManagerV3H(POOL_MANAGER).burn(address(this), uint256(uint160(currency)), owed);
-        } else if (delta > 0) {
-            uint256 gained = uint256(delta);
-            vaultBalance[lpOwner][currency] += gained;
-            IPoolManagerV3H(POOL_MANAGER).mint(address(this), uint256(uint160(currency)), gained);
+        if (amount != credit) _claim(currency, amount-credit, false);
+        address manager=POOL_MANAGER;
+        assembly ("memory-safe") {
+            let p:=mload(0x40)
+            mstore(p,shl(224,0x0b0d9c09))
+            mstore(add(p,4),and(currency,0xffffffffffffffffffffffffffffffffffffffff))
+            mstore(add(p,36),and(recipient,0xffffffffffffffffffffffffffffffffffffffff))
+            mstore(add(p,68),amount)
+            if iszero(call(gas(),manager,0,p,100,0,0)) {
+                returndatacopy(p,0,returndatasize())
+                revert(p,returndatasize())
+            }
         }
     }
 
-    function _safeTransfer(address token, address to, uint256 amt) internal {
-        bool success;
+    // Check and update each tenant at every prefix. Net only physical claim conversions.
+    function _stage(int256 prior, address owner, address token, int256 delta) internal returns (int256) {
+        if (delta == 0) return prior;
+        if (delta == type(int128).min) revert InsufficientOmnibusSide();
+        uint256 available = vaultBalance[owner][token];
+        // delta is an int128 lane. Unsigned wrap must agree with its sign.
+        unchecked {
+            uint256 next = available + uint256(delta);
+            if ((next < available) != (delta < 0)) revert InsufficientOmnibusSide();
+            vaultBalance[owner][token] = next;
+            int256 net = prior + delta;
+            if (net != int128(net) || net == type(int128).min) {
+                _convert(token, prior);
+                net = delta;
+            }
+            return net;
+        }
+    }
+
+    function _flush(PoolKey memory k) internal {
+        int256 pair;
+        assembly ("memory-safe") {
+            pair := tload(FLOW0)
+            tstore(FLOW0, 0)
+        }
+        _convert(k.currency0, pair >> 128);
+        _convert(k.currency1, int128(pair));
+    }
+
+    function _convert(address token, int256 d) internal {
+        unchecked {
+            if (d != 0) _claim(token, uint256(d > 0 ? d : -d), d > 0);
+        }
+    }
+
+    function _claim(address currency, uint256 amount, bool credit) internal {
+        address pm = POOL_MANAGER;
+        bytes4 selector = credit ? IPoolManagerV3H.mint.selector : IPoolManagerV3H.burn.selector;
         assembly ("memory-safe") {
             let ptr := mload(0x40)
-            mstore(ptr, 0xa9059cbb00000000000000000000000000000000000000000000000000000000)
-            mstore(add(ptr, 4), to)
-            mstore(add(ptr, 36), amt)
-            let ok := call(gas(), token, 0, ptr, 68, 0x00, 0x20)
-            success := and(ok, or(iszero(returndatasize()), and(gt(returndatasize(), 31), eq(mload(0x00), 1))))
+            mstore(ptr, selector)
+            mstore(add(ptr, 4), address())
+            mstore(add(ptr, 36), and(currency, 0xffffffffffffffffffffffffffffffffffffffff))
+            mstore(add(ptr, 68), amount)
+            if iszero(extcodesize(pm)) { revert(0, 0) }
+            if iszero(call(gas(), pm, 0, ptr, 100, 0, 0)) {
+                returndatacopy(ptr, 0, returndatasize())
+                revert(ptr, returndatasize())
+            }
         }
-        if (!success) revert TransferFailed();
     }
 
     function _safeTransferFrom(address token, address from, address to, uint256 amt) internal {
@@ -1252,50 +1420,248 @@ contract MizanOmnibusV3Hook {
         unchecked {
             uint256 absTick = tick < 0 ? uint256(-int256(tick)) : uint256(int256(tick));
             uint256 ratio = (absTick & 0x1) != 0 ? 0xfffcb933bd6fad37aa2d162d1a594001 : 0x100000000000000000000000000000000;
+            // Same Q128 factors and multiply order, unrolled to free space for the fee solver.
             assembly ("memory-safe") {
-                for { let i := 1 } lt(i, 20) { i := add(i, 1) } {
-                    if and(absTick, shl(i, 1)) {
-                        let c := 0
-                        switch i
-                        case 1 { c := 0xfff97272373d413259a46990580e213a }
-                        case 2 { c := 0xfff2e50f5f656932ef12357cf3c7fdcc }
-                        case 3 { c := 0xffe5caca7e10e4e61c3624eaa0941cd0 }
-                        case 4 { c := 0xffcb9843d60f6159c9db58835c926644 }
-                        case 5 { c := 0xff973b41fa98c081472e6896dfb254c0 }
-                        case 6 { c := 0xff2ea16466c96a3843ec78b326b52861 }
-                        case 7 { c := 0xfe5dee046a99a2a811c461f1969c3053 }
-                        case 8 { c := 0xfcbe86c7900a88aedcffc83b479aa3a4 }
-                        case 9 { c := 0xf987a7253ac413176f2b074cf7815e54 }
-                        case 10 { c := 0xf3392b0822b70005940c7a398e4b70f3 }
-                        case 11 { c := 0xe7159475a2c29b7443b29c7fa6e889d9 }
-                        case 12 { c := 0xd097f3bdfd2022b8845ad8f792aa5825 }
-                        case 13 { c := 0xa9f746462d870fdf8a65dc1f90e061e5 }
-                        case 14 { c := 0x70d869a156d2a1b890bb3df62baf32f7 }
-                        case 15 { c := 0x31be135f97d08fd981231505542fcfa6 }
-                        case 16 { c := 0x9aa508b5b7a84e1c677de54f3e99bc9 }
-                        case 17 { c := 0x5d6af8dedb81196699c329225ee604 }
-                        case 18 { c := 0x2216e584f5fa1ea926041bedfe98 }
-                        case 19 { c := 0x48a170391f7dc42444e8fa2 }
-                        ratio := shr(128, mul(ratio, c))
-                    }
-                }
+                if and(absTick, 0x2) { ratio := shr(128, mul(ratio, 0xfff97272373d413259a46990580e213a)) }
+                if and(absTick, 0x4) { ratio := shr(128, mul(ratio, 0xfff2e50f5f656932ef12357cf3c7fdcc)) }
+                if and(absTick, 0x8) { ratio := shr(128, mul(ratio, 0xffe5caca7e10e4e61c3624eaa0941cd0)) }
+                if and(absTick, 0x10) { ratio := shr(128, mul(ratio, 0xffcb9843d60f6159c9db58835c926644)) }
+                if and(absTick, 0x20) { ratio := shr(128, mul(ratio, 0xff973b41fa98c081472e6896dfb254c0)) }
+                if and(absTick, 0x40) { ratio := shr(128, mul(ratio, 0xff2ea16466c96a3843ec78b326b52861)) }
+                if and(absTick, 0x80) { ratio := shr(128, mul(ratio, 0xfe5dee046a99a2a811c461f1969c3053)) }
+                if and(absTick, 0x100) { ratio := shr(128, mul(ratio, 0xfcbe86c7900a88aedcffc83b479aa3a4)) }
+                if and(absTick, 0x200) { ratio := shr(128, mul(ratio, 0xf987a7253ac413176f2b074cf7815e54)) }
+                if and(absTick, 0x400) { ratio := shr(128, mul(ratio, 0xf3392b0822b70005940c7a398e4b70f3)) }
+                if and(absTick, 0x800) { ratio := shr(128, mul(ratio, 0xe7159475a2c29b7443b29c7fa6e889d9)) }
+                if and(absTick, 0x1000) { ratio := shr(128, mul(ratio, 0xd097f3bdfd2022b8845ad8f792aa5825)) }
+                if and(absTick, 0x2000) { ratio := shr(128, mul(ratio, 0xa9f746462d870fdf8a65dc1f90e061e5)) }
+                if and(absTick, 0x4000) { ratio := shr(128, mul(ratio, 0x70d869a156d2a1b890bb3df62baf32f7)) }
+                if and(absTick, 0x8000) { ratio := shr(128, mul(ratio, 0x31be135f97d08fd981231505542fcfa6)) }
+                if and(absTick, 0x10000) { ratio := shr(128, mul(ratio, 0x9aa508b5b7a84e1c677de54f3e99bc9)) }
+                if and(absTick, 0x20000) { ratio := shr(128, mul(ratio, 0x5d6af8dedb81196699c329225ee604)) }
+                if and(absTick, 0x40000) { ratio := shr(128, mul(ratio, 0x2216e584f5fa1ea926041bedfe98)) }
+                if and(absTick, 0x80000) { ratio := shr(128, mul(ratio, 0x48a170391f7dc42444e8fa2)) }
             }
-            if (tick > 0) ratio = type(uint256).max / ratio;
-            sqrtPriceX96 = uint160((ratio >> 32) + (ratio % (1 << 32) == 0 ? 0 : 1));
+            assembly ("memory-safe") {
+                if sgt(signextend(2, tick), 0) { ratio := div(not(0), ratio) }
+                sqrtPriceX96 := add(shr(32, ratio), iszero(iszero(and(ratio, 0xffffffff))))
+            }
         }
     }
 
-    function _getTickAtSqrtRatio(uint160 sqrtPriceX96) internal pure returns (int24) {
-        int24 lo = -887272;
-        int24 hi = 887272;
-        while (lo < hi) {
-            int24 mid = lo + ((hi - lo + 1) / 2);
-            if (_getSqrtRatioAtTick(mid) <= sqrtPriceX96) {
-                lo = mid;
+    /// Find the tick by a Q16 log2 estimate and certify against the exact forward map.
+    /// Both extreme sentinel ranges retain the previous saturating inverse.
+    function _getTickAtSqrtRatio(uint160 sqrtPriceX96) internal pure returns (int24 tick) {
+        assembly ("memory-safe") {
+            let x := and(sqrtPriceX96,0xffffffffffffffffffffffffffffffffffffffff)
+            let r := x
+            let k := 0
+            for {let step := 128} step {step := shr(1,step)} {
+                if shr(step,r) { r := shr(step,r) k := add(k,step) }
+            }
+            // 127-bit binary point keeps every square below 2^256.
+            r := shr(32,shl(sub(159,k),x))
+            let z := sub(k,96)
+            for {let i := 16} i {i := sub(i,1)} {
+                r := shr(127,mul(r,r))
+                let bit := shr(128,r)
+                z := add(add(z,z),bit)
+                r := shr(bit,r)
+            }
+            // floor(2^64 * 2 / log2(1.0001)). Arithmetic shift floors negatives.
+            tick := sar(80,mul(z,255738958999603826347140))
+            if slt(tick,sub(0,887272)) { tick := sub(0,887272) }
+            if sgt(tick,887272) { tick := 887272 }
+        }
+        unchecked {
+            while (tick > -887272 && _getSqrtRatioAtTick(tick) > sqrtPriceX96) --tick;
+            while (tick < 887272 && _getSqrtRatioAtTick(tick+1) <= sqrtPriceX96) ++tick;
+        }
+    }
+}
+
+/// Isolated Base research. Immutable stateless solver. No token access.
+import {Dividend} from "./libs/Dividend.sol";
+import {TicketMath} from "./libs/TicketMath.sol";
+
+contract ArcWall {
+    uint256 constant Q96=1<<96;
+    uint256 constant PIP_DENOM=1_000_000;
+    struct Mip001Wall {
+        uint256 start;
+        uint256 edge;
+        uint256 liquidity;
+        uint256 gross;
+        bool down;
+    }
+
+    function _mip001Step(Mip001Wall memory w, uint256 fee)
+        internal pure returns (uint256 out, uint256 post)
+    {
+        unchecked {
+            uint256 n = w.gross * (PIP_DENOM - fee) / PIP_DENOM;
+            uint256 a = w.liquidity << 96;
+            uint256 s = w.start;
+            if (w.down) {
+                post = _mulDivUp(a, s, a + n * s);
+                if (post > w.edge) out = _mulDiv(w.liquidity, s - post, Q96);
             } else {
-                hi = mid - 1;
+                post = s + (n << 96) / w.liquidity;
+                if (post < w.edge) out = _mulDiv(a, post - s, post) / s;
             }
         }
-        return lo;
+    }
+
+    // Greatest pip fee still reaching a raw output known to be achievable.
+    function _mip001Ceiling(Mip001Wall memory w, uint256 target) internal pure returns (uint256) {
+        unchecked {
+            uint256 s = w.start;
+            uint256 a = w.liquidity << 96;
+            uint256 net;
+            if (w.down) {
+                uint256 dz = _mulDivUp(target, Q96, w.liquidity);
+                net = _mulDivUp(a, dz, s * (s - dz));
+            } else {
+                uint256 next = _mulDivUp(a, s, a - target * s);
+                net = _mulDivUp(w.liquidity, next - s, Q96);
+            }
+            return (w.gross - net) * PIP_DENOM / w.gross;
+        }
+    }
+
+    // Maximize (Y-y)(y-R) by comparing the neighbors of the raw midpoint.
+    function _mip001Fee(
+        Mip001Wall memory w, uint160 spot, uint24 base, uint24 cap,
+        uint160 limit, uint160 refSp, uint256 maxDrift
+    ) internal pure returns (uint24) {
+        // Caller supplies aligned nonzero TickMath roots, registered fee cap,
+        // nonzero uint128 liquidity, positive exact input and live reference.
+        unchecked {
+            if (base >= cap || w.gross > type(uint112).max
+                || (w.start | uint256(spot)) >> 128 != 0 || w.start >> 64 == 0 || spot >> 64 == 0) return base;
+            (uint256 original, uint256 end) = _mip001Step(w, base);
+            if (original == 0 || original > uint256(uint128(type(int128).max))
+                || (w.down ? end <= limit : end >= limit)
+                || _driftBps(uint160(end), refSp) > maxDrift) return base;
+
+            uint256 net = w.gross * 997 / 1000;
+            uint256 square = uint256(spot) * spot;
+            uint256 rival = w.down ? _mulDiv(net, square, 1 << 192) : _mulDiv(net, 1 << 192, square);
+            if (rival + 1 >= original) return base;
+            uint256 sum = original + rival;
+            uint256 f = _mip001Ceiling(w, (sum + 1) >> 1);
+            if (f > cap) f = cap;
+            (uint256 paid, uint256 post) = _mip001Step(w, f);
+            if (f < cap) {
+                (uint256 other, uint256 next) = _mip001Step(w, f + 1);
+                if (other > rival && paid + other > sum) {
+                    ++f;
+                    paid = other;
+                    post = next;
+                }
+            }
+            if (paid >= original || paid <= rival
+                || _driftBps(uint160(post), refSp) > maxDrift) return base;
+            return uint24(f);
+        }
+    }
+
+    function _driftBps(uint160 spA, uint160 spB) internal pure returns (uint256) {
+        if (spB == 0) return type(uint256).max;
+        uint256 diff = spA > spB ? uint256(spA - spB) : uint256(spB - spA);
+        return (diff * 20_000) / uint256(spB);
+    }
+    function _mulDivUp(uint256 a, uint256 b, uint256 d) internal pure returns (uint256 z) {
+        z = _mulDiv(a, b, d);
+        assembly ("memory-safe") {
+            if mulmod(a, b, d) { z := add(z, 1) }
+        }
+    }
+
+    function _mulDiv(uint256 a, uint256 b, uint256 d) internal pure returns (uint256 result) {
+        assembly ("memory-safe") {
+            let prod0
+            let prod1
+            let mm := mulmod(a, b, not(0))
+            prod0 := mul(a, b)
+            prod1 := sub(sub(mm, prod0), lt(mm, prod0))
+            if iszero(prod1) {
+                if iszero(d) { revert(0, 0) }
+                result := div(prod0, d)
+            }
+            if prod1 {
+                if iszero(gt(d, prod1)) { revert(0, 0) }
+                let remainder := mulmod(a, b, d)
+                prod1 := sub(prod1, gt(remainder, prod0))
+                prod0 := sub(prod0, remainder)
+                let twos := and(sub(0, d), d)
+                d := div(d, twos)
+                prod0 := div(prod0, twos)
+                twos := add(div(sub(0, twos), twos), 1)
+                prod0 := or(prod0, mul(prod1, twos))
+                let inv := xor(mul(3, d), 2)
+                for { let k := 0 } lt(k, 6) { k := add(k, 1) } {
+                    inv := mul(inv, sub(2, mul(d, inv)))
+                }
+                result := mul(prod0, inv)
+            }
+        }
+    }
+
+
+    // Keep the Bargain output and shift as much of its spread as possible
+    // into wall curvature. Recheck the discrete swap before changing anything.
+    // The upper field certifies a whole-order bound for this exact (fee, L).
+    // Unrepresentable endpoints and early returns use the independent bound.
+    function _pack(uint24 fee, uint128 liquidity, uint256 end) internal pure returns (uint256) {
+        return uint256(fee) | (uint256(liquidity) << 24)
+            | (end <= type(uint104).max ? end << 152 : 0);
+    }
+
+    function select(Mip001Wall memory w, uint160 spot, uint24 base, uint24 cap,
+                    uint160 limit, uint160 refSp, uint256 maxDrift)
+        external pure returns (uint256)
+    {
+        uint24 f = _mip001Fee(w,spot,base,cap,limit,refSp,maxDrift);
+        uint128 l = uint128(w.liquidity);
+        uint256 x = w.gross;
+        uint256 s = w.start;
+        if (f<=base || x>=1<<70 || l>=1<<80 || s>=1<<104 || w.edge>=1<<104)
+            return _pack(f,l,0);
+        (uint256 target,uint256 post) = _mip001Step(w,f);
+        // At equal continuous output the final root scales with the net
+        // input (ascending) or its reciprocal (descending).
+        uint256 m = x*(PIP_DENOM-f)/PIP_DENOM;
+        uint256 edge = w.down ? (w.edge>limit ? w.edge : limit)
+                              : (w.edge<limit ? w.edge : limit);
+        uint256 bound = w.down ? (m*post-1)/edge : (m*edge-1)/post;
+        if (bound<=m) return _pack(f,l,post);
+        uint256 g = bound>=x ? base : PIP_DENOM-(bound*PIP_DENOM/x);
+        if (g<base) g=base;
+        if (g>=f) return _pack(f,l,post);
+        uint256 n = x*(PIP_DENOM-g)/PIP_DENOM;
+        if (n<=m) return _pack(f,l,post);
+        // m,n < 2^70, l < 2^80, s < 2^104. Denominator fits 255 bits.
+        uint256 a = m*n*(w.down ? s : Q96);
+        uint256 b = (n-m)*l*(w.down ? Q96 : s);
+        uint256 v = _mulDivUp(l,a,a+b);
+        if (! (v>0 && v<l)) return _pack(f,l,post);
+        w.liquidity=v;
+        (uint256 paid,uint256 end) = _mip001Step(w,g);
+        if (paid!=target || (w.down ? end<=edge : end>=edge) ||
+            _driftBps(uint160(end),refSp)>maxDrift) return _pack(f,l,post);
+        // A successful ArcWall quote is the control. Keep its wall, and
+        // protect strict surplus over the direct fee-adjusted spot ceiling.
+        (uint24 projected,uint256 t) = Dividend.quote(
+            TicketMath.Quote(uint160(s),uint128(v),x,paid,uint24(g),cap,w.down),cap);
+        if (projected>g) {
+            (uint256 out,uint256 z)=_mip001Step(w,projected);
+            uint256 square=uint256(spot)*spot;
+            uint256 net=x*997/1000;
+            uint256 rival=w.down ? _mulDiv(net,square,1<<192) : _mulDiv(net,1<<192,square);
+            if (out>rival && out<paid && paid-out<=t && (w.down ? z>edge : z<edge)
+                && _driftBps(uint160(z),refSp)<=maxDrift) return _pack(projected,uint128(v),z);
+        }
+        return _pack(uint24(g),uint128(v),end);
     }
 }

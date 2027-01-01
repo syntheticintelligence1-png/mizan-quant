@@ -1,0 +1,16 @@
+[profile.default]
+src = "contracts"
+test = "contracts/test"
+script = "contracts/script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 400
+via_ir = true
+fs_permissions = [{ access = "read", path = "./fixtures" }]
+
+[fuzz]
+runs = 10000
+max_test_rejects = 65536

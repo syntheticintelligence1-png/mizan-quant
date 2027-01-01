@@ -1,0 +1,482 @@
+{
+  "AeroDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575212,
+      "fee pips": 700,
+      "output": 1104268658167417687,
+      "exit gas": 106018,
+      "withdrawn token0": 10999999999999999996,
+      "withdrawn token1": 8895731341832582311
+    },
+    "review": {
+      "wall": 1050245424251321053663,
+      "width": 20,
+      "unlock gas": 500616,
+      "fee pips": 1152,
+      "output": 1102789649844837107,
+      "exit gas": 94953,
+      "withdrawn token0": 10999999999999999996,
+      "withdrawn token1": 8897210350155162891
+    },
+    "output_change": -1479008322580580,
+    "unlock_saved": 74596
+  },
+  "SmallAeroDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575195,
+      "fee pips": 700,
+      "output": 110437946372690236,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889562053627309762
+    },
+    "review": {
+      "wall": 105039801584968135782,
+      "width": 20,
+      "unlock gas": 500579,
+      "fee pips": 1101,
+      "output": 110284606076933387,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889715393923066610
+    },
+    "output_change": -153340295756849,
+    "unlock_saved": 74616
+  },
+  "LimitAeroDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575195,
+      "fee pips": 700,
+      "output": 110437946372690236,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889562053627309762
+    },
+    "review": {
+      "wall": 420540387443544227097,
+      "width": 10,
+      "unlock gas": 494728,
+      "fee pips": 1666,
+      "output": 110304890585576124,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889695109414423873
+    },
+    "output_change": -133055787114112,
+    "unlock_saved": 80467
+  },
+  "MidAeroDown": {
+    "main": {
+      "wall": 4713543014796003775368,
+      "width": 40,
+      "unlock gas": 574537,
+      "fee pips": 700,
+      "output": 110436716320587460,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889563283679412538
+    },
+    "review": {
+      "wall": 140084863328843857624,
+      "width": 20,
+      "unlock gas": 501658,
+      "fee pips": 1295,
+      "output": 110290759698824133,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889709240301175864
+    },
+    "output_change": -145956621763327,
+    "unlock_saved": 72879
+  },
+  "ExactAeroDown": {
+    "main": {
+      "wall": 4713543014796003775368,
+      "width": 40,
+      "unlock gas": 574537,
+      "fee pips": 700,
+      "output": 110436716320587460,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889563283679412538
+    },
+    "review": {
+      "wall": 210324785521077442554,
+      "width": 10,
+      "unlock gas": 494975,
+      "fee pips": 1484,
+      "output": 110297484427734725,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889702515572265272
+    },
+    "output_change": -139231892852735,
+    "unlock_saved": 79562
+  },
+  "AeroUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 564473,
+      "fee pips": 1800,
+      "output": 903130875802364146,
+      "exit gas": 105986,
+      "withdrawn token0": 9096869124197635850,
+      "withdrawn token1": 10999999999999999997
+    },
+    "review": {
+      "wall": 1466453983328031482313,
+      "width": 20,
+      "unlock gas": 487416,
+      "fee pips": 1957,
+      "output": 902486903657282117,
+      "exit gas": 94985,
+      "withdrawn token0": 9097513096342717879,
+      "withdrawn token1": 10999999999999999997
+    },
+    "output_change": -643972145082029,
+    "unlock_saved": 77057
+  },
+  "SmallAeroUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 565294,
+      "fee pips": 1800,
+      "output": 90320499069799175,
+      "exit gas": 105991,
+      "withdrawn token0": 9909679500930200821,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 156803667548310608004,
+      "width": 20,
+      "unlock gas": 486526,
+      "fee pips": 1947,
+      "output": 90253376872396324,
+      "exit gas": 94990,
+      "withdrawn token0": 9909746623127603672,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -67122197402851,
+    "unlock_saved": 78768
+  },
+  "LimitAeroUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 565294,
+      "fee pips": 1800,
+      "output": 90320499069799175,
+      "exit gas": 105991,
+      "withdrawn token0": 9909679500930200821,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 380142178211565553013,
+      "width": 10,
+      "unlock gas": 486887,
+      "fee pips": 2215,
+      "output": 90261235614202986,
+      "exit gas": 94926,
+      "withdrawn token0": 9909738764385797011,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -59263455596189,
+    "unlock_saved": 78407
+  },
+  "MidAeroUp": {
+    "main": {
+      "wall": 5209244616499250578291,
+      "width": 40,
+      "unlock gas": 563440,
+      "fee pips": 1800,
+      "output": 90319676333986995,
+      "exit gas": 105991,
+      "withdrawn token0": 9909680323666013001,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 155494772777884513650,
+      "width": 20,
+      "unlock gas": 493551,
+      "fee pips": 1948,
+      "output": 90252826802227715,
+      "exit gas": 94990,
+      "withdrawn token0": 9909747173197772281,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -66849531759280,
+    "unlock_saved": 69889
+  },
+  "ExactAeroUp": {
+    "main": {
+      "wall": 5209244616499250578291,
+      "width": 40,
+      "unlock gas": 563440,
+      "fee pips": 1800,
+      "output": 90319676333986995,
+      "exit gas": 105991,
+      "withdrawn token0": 9909680323666013001,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 190120073118221973234,
+      "width": 10,
+      "unlock gas": 487912,
+      "fee pips": 2032,
+      "output": 90255264462649765,
+      "exit gas": 94926,
+      "withdrawn token0": 9909744735537350231,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -64411871337230,
+    "unlock_saved": 75528
+  },
+  "TaoDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575212,
+      "fee pips": 600,
+      "output": 1104379150065837988,
+      "exit gas": 106018,
+      "withdrawn token0": 10999999999999999996,
+      "withdrawn token1": 8895620849934162010
+    },
+    "review": {
+      "wall": 1050338870056668935921,
+      "width": 20,
+      "unlock gas": 500680,
+      "fee pips": 1102,
+      "output": 1102844895786926362,
+      "exit gas": 94953,
+      "withdrawn token0": 10999999999999999996,
+      "withdrawn token1": 8897155104213073635
+    },
+    "output_change": -1534254278911626,
+    "unlock_saved": 74532
+  },
+  "SmallTaoDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575195,
+      "fee pips": 600,
+      "output": 110448997780170778,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889551002219829220
+    },
+    "review": {
+      "wall": 105050202765446134168,
+      "width": 20,
+      "unlock gas": 500643,
+      "fee pips": 1051,
+      "output": 110290131778185182,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889709868221814815
+    },
+    "output_change": -158866001985596,
+    "unlock_saved": 74552
+  },
+  "LimitTaoDown": {
+    "main": {
+      "wall": 9422375077989227145493,
+      "width": 20,
+      "unlock gas": 575195,
+      "fee pips": 600,
+      "output": 110448997780170778,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889551002219829220
+    },
+    "review": {
+      "wall": 420580634775967862918,
+      "width": 10,
+      "unlock gas": 494792,
+      "fee pips": 1616,
+      "output": 110310416289309661,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889689583710690336
+    },
+    "output_change": -138581490861117,
+    "unlock_saved": 80403
+  },
+  "MidTaoDown": {
+    "main": {
+      "wall": 4713543014796003775368,
+      "width": 40,
+      "unlock gas": 574537,
+      "fee pips": 600,
+      "output": 110447767481877052,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889552232518122946
+    },
+    "review": {
+      "wall": 140098475881595747387,
+      "width": 20,
+      "unlock gas": 501722,
+      "fee pips": 1245,
+      "output": 110296285278338548,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889703714721661449
+    },
+    "output_change": -151482203538504,
+    "unlock_saved": 72815
+  },
+  "ExactTaoDown": {
+    "main": {
+      "wall": 4713543014796003775368,
+      "width": 40,
+      "unlock gas": 574537,
+      "fee pips": 600,
+      "output": 110447767481877052,
+      "exit gas": 106023,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889552232518122946
+    },
+    "review": {
+      "wall": 210344912138651297937,
+      "width": 10,
+      "unlock gas": 495039,
+      "fee pips": 1434,
+      "output": 110303010008058379,
+      "exit gas": 94958,
+      "withdrawn token0": 10099999999999999996,
+      "withdrawn token1": 9889696989991941619
+    },
+    "output_change": -144757473818673,
+    "unlock_saved": 79498
+  },
+  "TaoUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 564473,
+      "fee pips": 1805,
+      "output": 903126352417606141,
+      "exit gas": 105986,
+      "withdrawn token0": 9096873647582393855,
+      "withdrawn token1": 10999999999999999997
+    },
+    "review": {
+      "wall": 1473287375884866349942,
+      "width": 20,
+      "unlock gas": 487443,
+      "fee pips": 1962,
+      "output": 902485093450728288,
+      "exit gas": 94985,
+      "withdrawn token0": 9097514906549271708,
+      "withdrawn token1": 10999999999999999997
+    },
+    "output_change": -641258966877853,
+    "unlock_saved": 77030
+  },
+  "SmallTaoUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 565294,
+      "fee pips": 1800,
+      "output": 90320499069799175,
+      "exit gas": 105991,
+      "withdrawn token0": 9909679500930200821,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 156803667548310608004,
+      "width": 20,
+      "unlock gas": 486590,
+      "fee pips": 1947,
+      "output": 90253376872396324,
+      "exit gas": 94990,
+      "withdrawn token0": 9909746623127603672,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -67122197402851,
+    "unlock_saved": 78704
+  },
+  "LimitTaoUp": {
+    "main": {
+      "wall": 10413282852320879521688,
+      "width": 20,
+      "unlock gas": 565294,
+      "fee pips": 1800,
+      "output": 90320499069799175,
+      "exit gas": 105991,
+      "withdrawn token0": 9909679500930200821,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 380142178211565553013,
+      "width": 10,
+      "unlock gas": 486951,
+      "fee pips": 2215,
+      "output": 90261235614202986,
+      "exit gas": 94926,
+      "withdrawn token0": 9909738764385797011,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -59263455596189,
+    "unlock_saved": 78343
+  },
+  "MidTaoUp": {
+    "main": {
+      "wall": 5209244616499250578291,
+      "width": 40,
+      "unlock gas": 563440,
+      "fee pips": 1800,
+      "output": 90319676333986995,
+      "exit gas": 105991,
+      "withdrawn token0": 9909680323666013001,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 155494772777884513650,
+      "width": 20,
+      "unlock gas": 493615,
+      "fee pips": 1948,
+      "output": 90252826802227715,
+      "exit gas": 94990,
+      "withdrawn token0": 9909747173197772281,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -66849531759280,
+    "unlock_saved": 69825
+  },
+  "ExactTaoUp": {
+    "main": {
+      "wall": 5209244616499250578291,
+      "width": 40,
+      "unlock gas": 563440,
+      "fee pips": 1800,
+      "output": 90319676333986995,
+      "exit gas": 105991,
+      "withdrawn token0": 9909680323666013001,
+      "withdrawn token1": 10099999999999999997
+    },
+    "review": {
+      "wall": 190120073118221973234,
+      "width": 10,
+      "unlock gas": 487976,
+      "fee pips": 2032,
+      "output": 90255264462649765,
+      "exit gas": 94926,
+      "withdrawn token0": 9909744735537350231,
+      "withdrawn token1": 10099999999999999997
+    },
+    "output_change": -64411871337230,
+    "unlock_saved": 75464
+  }
+}
